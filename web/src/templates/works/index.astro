@@ -1,0 +1,144 @@
+---
+/**
+ * /works/ template (Task 6, mockup works.html; localisation S5). Routes: pages/works/index.astro
+ * and pages/[locale]/works/index.astro (a language with a `pages` record at its twin, e.g.
+ * /mm/works/). Navy head with search and tag filter, then every work grouped by year, newest
+ * first. The Type row (one chip per type with works) stays visible; the topic groups sit behind
+ * the Topics toggle. Rendered works link to their page; the others link to their best outside
+ * source. Another language translates the chrome only: the works and their pages stay English
+ * (R13), so the list carries the default language's lang.
+ */
+import Base from "../../layouts/Base.astro";
+import "../../styles/works.css";
+import { commas, type Site } from "../../lib/pb";
+import { t as tr } from "../../i18n/catalog";
+import { defaultLanguage, type Language } from "../../i18n/languages";
+import { pageVersions, twinUrl } from "../../i18n/versions";
+import {
+  TYPE_SHORT, authorNames, citationCounts, citationText, doiOf, entryHref, filterTags,
+  isFirstAuthor, pdfHref, tagsOf, year, filterGroups, filterTypes,
+} from "../../lib/works";
+
+interface Props { lang: Language; site: Site }
+const { lang, site } = Astro.props;
+const main = defaultLanguage(site.settings);
+const page = lang.default ? undefined : site.pages.find((p) => p.url === twinUrl("/works/", lang));
+const description = page?.data?.description || tr(lang, "works.description");
+const note = lang.default ? "" : tr(lang, "works.note");
+const counts = await citationCounts(site);
+const groups = filterGroups(site, lang);
+const types = filterTypes(site.works);
+const years: { year: string; works: typeof site.works }[] = [];
+for (const w of site.works) {
+  const y = year(w);
+  if (years.at(-1)?.year !== y) years.push({ year: y, works: [] });
+  years.at(-1)!.works.push(w);
+}
+const entries = site.works.map((w) => {
+  const doi = doiOf(w);
+  const names = authorNames(w, site.researchers).map((a) => a.name);
+  const t = tagsOf(w);
+  return {
+    w,
+    doi,
+    link: entryHref(w),
+    pdf: pdfHref(w),
+    cites: doi && doi in counts ? counts[doi] : null,
+    search: [w.title, w.short_title, w.venue, ...names, ...t, year(w), w.type].join(" ").toLowerCase(),
+    tags: t.map((x) => x.trim().toLowerCase()).join("|"),
+  };
+});
+const byId = new Map(entries.map((e) => [e.w.id, e]));
+const total = site.works.length;
+---
+<Base title={tr(lang, "works.title")} description={description} lang={lang.hreflang} versions={pageVersions(site, "/works/")}>
+  <section class="works-head on-dark" data-head="navy" aria-labelledby="works-h">
+    <div>
+      <h1 id="works-h">{tr(lang, "works.title")}</h1>
+      <p class="lede">{tr(lang, "works.lede")}</p>{note && <p class="lede">{note}</p>}
+    </div>
+    <form id="works-filter" role="search" aria-label={tr(lang, "works.filter")}>
+      <label class="sr-only" for="works-search">{tr(lang, "works.search")}</label>
+      <input id="works-search" type="search" name="search" placeholder={tr(lang, "works.search_hint")} autocomplete="off" />
+      {types.length > 1 && (
+        <div class="filter-group filter-types" data-group="type" role="group" aria-labelledby="fg-type">
+          <p class="filter-group-h" id="fg-type">{tr(lang, "works.type")}</p>
+          <div class="filter-tags">
+            {types.map((t) => (
+              <button type="button" class="filter-tag filter-type" data-type={t.type} aria-pressed="false">
+                {t.label}<span class="n"><span class="sr-only">, </span>{commas(t.n)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <p class="works-meta">
+        {/* Shown by works-filter.js; without JS the topics stay open and the toggle stays hidden. */}
+        <button type="button" id="works-topics-toggle" class="topics-toggle" aria-expanded="true" aria-controls="works-topics" hidden>{"\n"}{tr(lang, "works.topics")}<span class="topics-n" hidden></span><svg class="chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <span id="works-count" aria-live="polite">{tr(lang, "works.count", { n: total, total })}</span>
+        <button type="button" id="works-clear" class="filter-clear" hidden>{tr(lang, "works.clear")}</button>
+      </p>
+      <div id="works-topics" class="filter-groups">
+      {groups.map((g) => {
+        const extra = g.tags.filter((t) => t.extra).length;
+        return (
+          <div class="filter-group" data-group={g.key} role="group" aria-labelledby={`fg-${g.key}`}>
+            <p class="filter-group-h" id={`fg-${g.key}`}>{g.label}</p>
+            <div class="filter-tags">
+              {g.tags.map((t) => (
+                <button type="button" class:list={["filter-tag", { "is-extra": t.extra }]} data-tag={t.tag.toLowerCase()} aria-pressed="false" hidden={t.extra}>
+                  {t.tag}<span class="n"><span class="sr-only">, </span>{commas(t.n)}</span>
+                </button>
+              ))}
+              {extra > 0 && <button type="button" class="filter-more" data-more aria-expanded="false">{tr(lang, "works.more", { n: extra })}</button>}
+            </div>
+          </div>
+        );
+      })}
+      </div>
+      <button type="submit" class="filter-submit sr-only">{tr(lang, "works.submit")}</button>
+    </form>
+  </section>
+
+  <div class="works-list" lang={lang.default ? undefined : main.hreflang}>
+    {years.map((g) => (
+      <section class="works-group" aria-labelledby={`y-${g.year}`}>
+        <h2 id={`y-${g.year}`}>{g.year}</h2>
+        <ol>
+          {g.works.map((w) => {
+            const e = byId.get(w.id)!;
+            return (
+              <li class="bib-entry" data-search={e.search} data-tags={e.tags} data-type={w.type} data-doi={e.doi || undefined}>
+                <div>
+                  <h3>
+                    {e.link.href ? (
+                      <a class="title" href={e.link.href} rel={e.link.internal ? undefined : "noreferrer noopener"}>{w.title}</a>
+                    ) : (
+                      <span class="title">{w.title}</span>
+                    )}
+                  </h3>
+                  <p class="meta">
+                    <span class="type">{TYPE_SHORT[w.type]}</span>{w.venue}{w.venue && "."}{isFirstAuthor(w) && " First author."}
+                  </p>
+                </div>
+                <div class="act">
+                  {e.pdf && <a class="btn y main" href={e.pdf}>{tr(lang, "works.download")}<span class="sr-only">: {w.title}</span></a>}
+                  <p class="count">
+                    {e.cites !== null && (
+                      <span class="cites">
+                        {e.cites > 0 ? <a href={`${w.url}#cited-by`}>{citationText(e.cites)}</a> : citationText(e.cites)}.
+                      </span>
+                    )}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+  <script is:inline slot="end" type="module" src="/js/works-filter.js"></script>
+  <script is:inline slot="end" type="module" src="/js/cited-by.js"></script>
+</Base>

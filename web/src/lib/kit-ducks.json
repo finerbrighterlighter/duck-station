@@ -1,0 +1,1278 @@
+[
+ {
+  "name": "duck",
+  "group": "Master",
+  "role": "The mark: favicons, site header, avatar",
+  "tags": []
+ },
+ {
+  "name": "station",
+  "group": "Colour",
+  "role": "The duck in the yellow and navy site palette",
+  "tags": []
+ },
+ {
+  "name": "navy",
+  "group": "Colour",
+  "role": "A navy duck for yellow backgrounds",
+  "tags": []
+ },
+ {
+  "name": "red",
+  "group": "Colour",
+  "role": "Signal: errors and outages",
+  "tags": []
+ },
+ {
+  "name": "ink",
+  "group": "Colour",
+  "role": "Greyscale: print, e-ink screens, disabled states",
+  "tags": []
+ },
+ {
+  "name": "night",
+  "group": "Colour",
+  "role": "Dark backgrounds",
+  "tags": []
+ },
+ {
+  "name": "pastel",
+  "group": "Colour",
+  "role": "Soft, personal pages",
+  "tags": []
+ },
+ {
+  "name": "white",
+  "group": "Colour",
+  "role": "A white farm duck",
+  "tags": []
+ },
+ {
+  "name": "mallard",
+  "group": "Colour",
+  "role": "A mallard: green head, white neck ring, grey-brown body",
+  "tags": []
+ },
+ {
+  "name": "gold",
+  "group": "Colour",
+  "role": "Awards and trophies",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "mint",
+  "group": "Colour",
+  "role": "Playful colour swap",
+  "tags": []
+ },
+ {
+  "name": "green",
+  "group": "Colour",
+  "role": "A green duck for yellow backgrounds and spring",
+  "tags": []
+ },
+ {
+  "name": "purple",
+  "group": "Colour",
+  "role": "A purple duck for yellow backgrounds",
+  "tags": []
+ },
+ {
+  "name": "pink",
+  "group": "Colour",
+  "role": "A pink duck for yellow backgrounds",
+  "tags": []
+ },
+ {
+  "name": "brown",
+  "group": "Colour",
+  "role": "A brown duck for yellow backgrounds and autumn",
+  "tags": []
+ },
+ {
+  "name": "invert",
+  "group": "Colour",
+  "role": "Playful colour swap",
+  "tags": []
+ },
+ {
+  "name": "between",
+  "group": "Colour",
+  "role": "Two voices: the left half in colour, the right half in greyscale",
+  "tags": []
+ },
+ {
+  "name": "between-navy",
+  "group": "Colour",
+  "role": "Two voices: the left half in colour, the right half navy",
+  "tags": []
+ },
+ {
+  "name": "tv-bars",
+  "group": "Colour",
+  "role": "Test card: the duck in the seven 75% TV colour bars, left to right",
+  "tags": []
+ },
+ {
+  "name": "blink",
+  "group": "Expressions",
+  "role": "Idle frame",
+  "tags": []
+ },
+ {
+  "name": "quack",
+  "group": "Expressions",
+  "role": "Not-found pages and the quack easter egg",
+  "tags": []
+ },
+ {
+  "name": "sleep",
+  "group": "Expressions",
+  "role": "Offline, maintenance, empty states",
+  "tags": []
+ },
+ {
+  "name": "wink",
+  "group": "Expressions",
+  "role": "Thanks, a friendly nod",
+  "tags": []
+ },
+ {
+  "name": "happy",
+  "group": "Expressions",
+  "role": "Success, done",
+  "tags": []
+ },
+ {
+  "name": "surprised",
+  "group": "Expressions",
+  "role": "Something new",
+  "tags": []
+ },
+ {
+  "name": "dizzy",
+  "group": "Expressions",
+  "role": "Errors, too much at once",
+  "tags": []
+ },
+ {
+  "name": "angry",
+  "group": "Expressions",
+  "role": "Warnings, rejected actions",
+  "tags": []
+ },
+ {
+  "name": "sad",
+  "group": "Expressions",
+  "role": "Failed actions, goodbyes",
+  "tags": []
+ },
+ {
+  "name": "love",
+  "group": "Expressions",
+  "role": "Favourites, thanks",
+  "tags": []
+ },
+ {
+  "name": "thinking",
+  "group": "Expressions",
+  "role": "Loading, questions",
+  "tags": []
+ },
+ {
+  "name": "headphones",
+  "group": "Props",
+  "role": "Listening, music",
+  "tags": []
+ },
+ {
+  "name": "book",
+  "group": "Props",
+  "role": "Reading",
+  "tags": []
+ },
+ {
+  "name": "suitcase",
+  "group": "Props",
+  "role": "Travel, next stop",
+  "tags": []
+ },
+ {
+  "name": "grad-cap",
+  "group": "Props",
+  "role": "Papers, academic work",
+  "tags": [
+   "job:academic"
+  ]
+ },
+ {
+  "name": "party-hat",
+  "group": "Props",
+  "role": "Celebrations, launches",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "sunglasses",
+  "group": "Props",
+  "role": "Holidays, sunny days",
+  "tags": [
+   "season"
+  ]
+ },
+ {
+  "name": "beanie",
+  "group": "Props",
+  "role": "Cold weather",
+  "tags": [
+   "season"
+  ]
+ },
+ {
+  "name": "crown",
+  "group": "Props",
+  "role": "Winners, top spot",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "scarf",
+  "group": "Props",
+  "role": "Cold weather",
+  "tags": [
+   "season"
+  ]
+ },
+ {
+  "name": "winter",
+  "group": "Props",
+  "role": "Winter: hat and scarf",
+  "tags": [
+   "season"
+  ]
+ },
+ {
+  "name": "coffee",
+  "group": "Props",
+  "role": "Breaks, mornings",
+  "tags": []
+ },
+ {
+  "name": "laptop",
+  "group": "Props",
+  "role": "Work, coding",
+  "tags": [
+   "job:developer"
+  ]
+ },
+ {
+  "name": "data-engineer",
+  "group": "Work",
+  "role": "Data engineering: hard hat, database, books",
+  "tags": [
+   "job:data-engineer"
+  ]
+ },
+ {
+  "name": "janitor",
+  "group": "Work",
+  "role": "Janitor: cap, mop, bucket",
+  "tags": [
+   "job:janitor"
+  ]
+ },
+ {
+  "name": "data-janitor",
+  "group": "Work",
+  "role": "Data cleaning: cap, mop, database",
+  "tags": [
+   "job:data-janitor"
+  ]
+ },
+ {
+  "name": "phd-student",
+  "group": "Work",
+  "role": "PhD student: tired eyes, a pile of papers with a coffee on top",
+  "tags": [
+   "job:phd-student"
+  ]
+ },
+ {
+  "name": "phd-defended",
+  "group": "Work",
+  "role": "PhD defended: graduation cap and diploma",
+  "tags": [
+   "job:phd",
+   "event"
+  ]
+ },
+ {
+  "name": "epidemiologist",
+  "group": "Work",
+  "role": "Epidemiology: mask and epidemic curve",
+  "tags": [
+   "job:epidemiologist"
+  ]
+ },
+ {
+  "name": "doctor",
+  "group": "Work",
+  "role": "Medicine: stethoscope",
+  "tags": [
+   "job:doctor"
+  ]
+ },
+ {
+  "name": "dentist",
+  "group": "Work",
+  "role": "Dentistry: head mirror, mask, toothbrush, molar",
+  "tags": [
+   "job:dentist"
+  ]
+ },
+ {
+  "name": "researcher",
+  "group": "Work",
+  "role": "Research: glasses and a bell curve",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "lab",
+  "group": "Work",
+  "role": "Laboratory: lab coat, goggles, flask",
+  "tags": [
+   "job:lab"
+  ]
+ },
+ {
+  "name": "reviewer-2",
+  "group": "Work",
+  "role": "Peer review: angry eyes and a red pen",
+  "tags": [
+   "job:reviewer"
+  ]
+ },
+ {
+  "name": "deadline",
+  "group": "Work",
+  "role": "Deadline crunch: dizzy eyes, laptop, coffee",
+  "tags": []
+ },
+ {
+  "name": "blood-donor",
+  "group": "Work",
+  "role": "Blood donation",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "photographer",
+  "group": "Work",
+  "role": "Photos",
+  "tags": [
+   "job:photographer"
+  ]
+ },
+ {
+  "name": "popcorn",
+  "group": "Work",
+  "role": "Watching films and series",
+  "tags": []
+ },
+ {
+  "name": "writer",
+  "group": "Work",
+  "role": "Writing, posts",
+  "tags": [
+   "job:writer"
+  ]
+ },
+ {
+  "name": "burmese",
+  "group": "Places",
+  "role": "Myanmar: gaung baung headwrap and thanaka",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "burmese-longyi",
+  "group": "Places",
+  "role": "Myanmar: full outfit with a longyi",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "burmese-flag",
+  "group": "Places",
+  "role": "Myanmar: Burmese duck with the current flag",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "burmese-flag-old",
+  "group": "Places",
+  "role": "Myanmar: Burmese duck with the former flag",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "thai",
+  "group": "Places",
+  "role": "Thailand: jasmine garland",
+  "tags": [
+   "country:th"
+  ]
+ },
+ {
+  "name": "thai-flag",
+  "group": "Places",
+  "role": "Thailand: the Thai flag",
+  "tags": [
+   "country:th"
+  ]
+ },
+ {
+  "name": "myanmar-flag",
+  "group": "Places",
+  "role": "Myanmar: the current flag",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "myanmar-flag-old",
+  "group": "Places",
+  "role": "Myanmar: the former flag (red, blue canton, cogwheel)",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "norway",
+  "group": "Places",
+  "role": "Norway: the Norwegian flag",
+  "tags": [
+   "country:no"
+  ]
+ },
+ {
+  "name": "norway-winter",
+  "group": "Places",
+  "role": "Norway in winter: hat, scarf, flag",
+  "tags": [
+   "country:no",
+   "season"
+  ]
+ },
+ {
+  "name": "viking",
+  "group": "Places",
+  "role": "Norway, for fun",
+  "tags": [
+   "country:no"
+  ]
+ },
+ {
+  "name": "thingyan",
+  "group": "Seasons",
+  "role": "Myanmar water festival: padauk flowers and water",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "songkran",
+  "group": "Seasons",
+  "role": "Thai water festival: water gun and sunglasses",
+  "tags": [
+   "country:th",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "syttende-mai",
+  "group": "Seasons",
+  "role": "Norway's Constitution Day: flag and rosette",
+  "tags": [
+   "country:no",
+   "event"
+  ]
+ },
+ {
+  "name": "santa",
+  "group": "Seasons",
+  "role": "Year-end holidays",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "halloween",
+  "group": "Seasons",
+  "role": "Halloween",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "left",
+  "group": "Poses",
+  "role": "Faces left, for a right-edge placement",
+  "tags": []
+ },
+ {
+  "name": "chonk",
+  "group": "Poses",
+  "role": "Fun filler",
+  "tags": []
+ },
+ {
+  "name": "bust",
+  "group": "Poses",
+  "role": "Head only: avatars and small icons",
+  "tags": []
+ },
+ {
+  "name": "tall",
+  "group": "Poses",
+  "role": "Stretched, for fun",
+  "tags": []
+ },
+ {
+  "name": "pancake",
+  "group": "Poses",
+  "role": "Squashed, for fun",
+  "tags": []
+ },
+ {
+  "name": "swimming",
+  "group": "Poses",
+  "role": "Water: the duck on the pond",
+  "tags": []
+ },
+ {
+  "name": "flying",
+  "group": "Poses",
+  "role": "Sky: the duck in flight",
+  "tags": []
+ },
+ {
+  "name": "sceptic",
+  "group": "Poses",
+  "role": "Sceptical questions: magnifying glass, one eye narrowed",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "counterfactual",
+  "group": "Poses",
+  "role": "Causality: the duck and its counterfactual twin",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "family",
+  "group": "Poses",
+  "role": "A duck with two ducklings: family, teams, groups",
+  "tags": []
+ },
+ {
+  "name": "imputation",
+  "group": "Work",
+  "role": "Imputation: missing parts filled in as blueprint lines",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "speaker",
+  "group": "Work",
+  "role": "Talks, journal clubs, conferences",
+  "tags": [
+   "job:speaker",
+   "event"
+  ]
+ },
+ {
+  "name": "conference",
+  "group": "Work",
+  "role": "Conferences and study visits: lanyard and name badge",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "datathon",
+  "group": "Work",
+  "role": "Datathons and hackathons: headband, laptop, energy drink",
+  "tags": [
+   "job:data-scientist",
+   "event"
+  ]
+ },
+ {
+  "name": "published",
+  "group": "Work",
+  "role": "A paper is out: holding the journal",
+  "tags": [
+   "job:researcher",
+   "event"
+  ]
+ },
+ {
+  "name": "librarian",
+  "group": "Work",
+  "role": "Knowledge keeper: glasses and a book cart",
+  "tags": [
+   "job:librarian"
+  ]
+ },
+ {
+  "name": "web-builder",
+  "group": "Work",
+  "role": "Building websites: a laptop with </> on the screen",
+  "tags": [
+   "job:developer"
+  ]
+ },
+ {
+  "name": "usage-meter",
+  "group": "Work",
+  "role": "Usage limits: a panel with rising green, yellow and orange bars, wide eyes",
+  "tags": [
+   "job:developer"
+  ]
+ },
+ {
+  "name": "archivist",
+  "group": "Work",
+  "role": "Archives: glasses and an open archive box with files",
+  "tags": [
+   "job:archivist"
+  ]
+ },
+ {
+  "name": "station-master",
+  "group": "Work",
+  "role": "Station master: conductor cap and a flip departure board that reads DUX",
+  "tags": [
+   "job:station-master"
+  ]
+ },
+ {
+  "name": "station-master-dark",
+  "group": "Work",
+  "role": "Station master for dark backgrounds: a lighter blue cap and a light board frame",
+  "tags": [
+   "job:station-master"
+  ]
+ },
+ {
+  "name": "next-stop",
+  "group": "Props",
+  "role": "Next stop: a suitcase and a flip board that reads NXT",
+  "tags": []
+ },
+ {
+  "name": "gate",
+  "group": "Props",
+  "role": "Departure gate: a flip board that reads A01",
+  "tags": []
+ },
+ {
+  "name": "cancelled",
+  "group": "Props",
+  "role": "Cancelled: sad eyes and a flip board with red flaps that read CNL; 404 pages",
+  "tags": []
+ },
+ {
+  "name": "delayed",
+  "group": "Props",
+  "role": "Delayed: dizzy eyes, coffee and a flip board with orange flaps that read DLY; slow loads",
+  "tags": []
+ },
+ {
+  "name": "boarding",
+  "group": "Props",
+  "role": "Boarding: happy eyes and a boarding pass; loading, new things",
+  "tags": []
+ },
+ {
+  "name": "ticket-inspector",
+  "group": "Work",
+  "role": "Ticket inspector: conductor cap and a ticket punch; checks, admin",
+  "tags": [
+   "job:ticket-inspector"
+  ]
+ },
+ {
+  "name": "migraine",
+  "group": "Work",
+  "role": "Migraine: an ice pack on the head, eyes shut; migraine research",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "moving",
+  "group": "Props",
+  "role": "Moving: tired eyes and a stack of taped cartons",
+  "tags": []
+ },
+ {
+  "name": "vinyl",
+  "group": "Props",
+  "role": "Vinyl: happy eyes and a turntable; listening to music",
+  "tags": []
+ },
+ {
+  "name": "rain",
+  "group": "Props",
+  "role": "Rain: an umbrella hat and rain drops, eyes up",
+  "tags": []
+ },
+ {
+  "name": "snow",
+  "group": "Props",
+  "role": "Snow: snow on the head and snowflakes",
+  "tags": []
+ },
+ {
+  "name": "hot",
+  "group": "Props",
+  "role": "Hot: tired eyes, sweat drops and a thermometer with the red line near the top",
+  "tags": []
+ },
+ {
+  "name": "heat",
+  "group": "Props",
+  "role": "Heat, 35 degrees and up: dizzy eyes, sweat, heat waves and a melting ice cream",
+  "tags": []
+ },
+ {
+  "name": "cold",
+  "group": "Props",
+  "role": "Cold: wide eyes, icicles under the beak and a thermometer with the blue line near the bottom",
+  "tags": []
+ },
+ {
+  "name": "storm",
+  "group": "Props",
+  "role": "Storm: a dark cloud with a lightning bolt and rain, wide eyes",
+  "tags": []
+ },
+ {
+  "name": "haze",
+  "group": "Props",
+  "role": "Haze and smoke: a face mask, grey smog streaks, tired eyes; poor air",
+  "tags": []
+ },
+ {
+  "name": "fog",
+  "group": "Props",
+  "role": "Fog: grey fog bands hide the legs and the lower body",
+  "tags": []
+ },
+ {
+  "name": "sleet",
+  "group": "Props",
+  "role": "Sleet: a grey wet beanie, sleet drops and slush underfoot",
+  "tags": []
+ },
+ {
+  "name": "windy",
+  "group": "Props",
+  "role": "Windy: an umbrella hat blown inside out and wind streaks",
+  "tags": []
+ },
+ {
+  "name": "icy",
+  "group": "Props",
+  "role": "Icy: a slippery ice patch under the feet, dizzy eyes",
+  "tags": []
+ },
+ {
+  "name": "sunny",
+  "group": "Props",
+  "role": "Sunny: a sun beside the head, sunglasses, happy eyes",
+  "tags": []
+ },
+ {
+  "name": "partly-cloudy",
+  "group": "Props",
+  "role": "Partly cloudy: a cloud with the sun peeking out",
+  "tags": []
+ },
+ {
+  "name": "cloudy",
+  "group": "Props",
+  "role": "Cloudy: a grey cloud over the head",
+  "tags": []
+ },
+ {
+  "name": "clear-night",
+  "group": "Props",
+  "role": "Clear night: a crescent moon and stars, sleepy eyes",
+  "tags": []
+ },
+ {
+  "name": "privacy",
+  "group": "Work",
+  "role": "Data privacy: a padlock on a database; responsible reuse of health data",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "survival",
+  "group": "Work",
+  "role": "Survival analysis: glasses and a Kaplan-Meier curve on a clipboard",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "grant",
+  "group": "Work",
+  "role": "Grant season: tired eyes, a pile of papers and a money bag",
+  "tags": [
+   "job:researcher"
+  ]
+ },
+ {
+  "name": "arrived",
+  "group": "Props",
+  "role": "Arrived: happy eyes and a flip board with green flaps that read ARR; success, done",
+  "tags": []
+ },
+ {
+  "name": "no-results",
+  "group": "Props",
+  "role": "No results: sad eyes and binoculars; an empty search",
+  "tags": []
+ },
+ {
+  "name": "lusekofte",
+  "group": "Places",
+  "role": "Norway: a navy and white lusekofte knit sweater",
+  "tags": [
+   "country:no"
+  ]
+ },
+ {
+  "name": "brunost",
+  "group": "Places",
+  "role": "Norway: brown cheese on a board with a cheese slicer",
+  "tags": [
+   "country:no"
+  ]
+ },
+ {
+  "name": "polar-night",
+  "group": "Places",
+  "role": "Norway: polar night, a navy duck with a lantern",
+  "tags": [
+   "country:no"
+  ]
+ },
+ {
+  "name": "midnight-sun",
+  "group": "Places",
+  "role": "Norway: midnight sun, sunglasses and a low sun on the horizon",
+  "tags": [
+   "country:no"
+  ]
+ },
+ {
+  "name": "bike",
+  "group": "Props",
+  "role": "Cycling: a bike beside the duck",
+  "tags": []
+ },
+ {
+  "name": "motorcycle",
+  "group": "Props",
+  "role": "Motorcycle: goggles and a red motorbike (flat side view)",
+  "tags": []
+ },
+ {
+  "name": "mohinga",
+  "group": "Places",
+  "role": "Myanmar: a bowl of mohinga, fish noodle soup",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "chinlone",
+  "group": "Places",
+  "role": "Myanmar: a woven cane chinlone ball",
+  "tags": [
+   "country:mm"
+  ]
+ },
+ {
+  "name": "mango-sticky-rice",
+  "group": "Places",
+  "role": "Thailand: mango with sticky rice",
+  "tags": [
+   "country:th"
+  ]
+ },
+ {
+  "name": "manga",
+  "group": "Props",
+  "role": "Reading manga: a small volume",
+  "tags": []
+ },
+ {
+  "name": "gamer",
+  "group": "Props",
+  "role": "Games: a controller and focused eyes",
+  "tags": []
+ },
+ {
+  "name": "ghana-visit",
+  "group": "Places",
+  "role": "Ghana: study visit",
+  "tags": [
+   "country:gh",
+   "event"
+  ]
+ },
+ {
+  "name": "home",
+  "group": "Props",
+  "role": "Home, family house",
+  "tags": []
+ },
+ {
+  "name": "sitting",
+  "group": "Poses",
+  "role": "Resting: sitting on the ground, feet tucked under",
+  "tags": []
+ },
+ {
+  "name": "thadingyut",
+  "group": "Seasons",
+  "role": "Thadingyut, the Myanmar festival of lights: a paper lantern and oil lamps",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "tazaungdaing",
+  "group": "Seasons",
+  "role": "Tazaungdaing, the Myanmar fire balloon festival",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "htamane",
+  "group": "Seasons",
+  "role": "Htamane, the Myanmar sticky rice festival: a big pot and a paddle",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "mont-lone-yay-baw",
+  "group": "Seasons",
+  "role": "Mont lone yay baw: a bowl of sticky rice balls",
+  "tags": [
+   "country:mm",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "nisse",
+  "group": "Seasons",
+  "role": "Norwegian Christmas: a julenisse cap and rice porridge",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "paaske",
+  "group": "Seasons",
+  "role": "Norwegian Easter at the cabin: skis, poles, an orange",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "sankthans",
+  "group": "Seasons",
+  "role": "Sankthans, Norwegian midsummer: a bonfire",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "russ",
+  "group": "Seasons",
+  "role": "Russ, the Norwegian end-of-school celebration: the red russ cap",
+  "tags": [
+   "country:no",
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "aurora",
+  "group": "Seasons",
+  "role": "Polar night under the northern lights",
+  "tags": [
+   "country:no",
+   "season"
+  ]
+ },
+ {
+  "name": "new-year",
+  "group": "Seasons",
+  "role": "New Year: a party hat and a sparkler",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "lunar-new-year",
+  "group": "Seasons",
+  "role": "Lunar New Year: a red envelope and a red lantern",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "valentine",
+  "group": "Seasons",
+  "role": "Valentine's Day: a heart balloon",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "womens-day",
+  "group": "Seasons",
+  "role": "International Women's Day: a mimosa bouquet",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "earth-day",
+  "group": "Seasons",
+  "role": "Earth Day: holding the Earth",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "mothers-day",
+  "group": "Seasons",
+  "role": "Mother's Day: flowers",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "fathers-day",
+  "group": "Seasons",
+  "role": "Father's Day: a necktie and a mug of coffee",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "easter",
+  "group": "Seasons",
+  "role": "Easter: bunny ears and an egg basket",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "thanksgiving",
+  "group": "Seasons",
+  "role": "Thanksgiving: a pilgrim hat and a pie",
+  "tags": [
+   "season",
+   "event"
+  ]
+ },
+ {
+  "name": "birthday",
+  "group": "Seasons",
+  "role": "Birthday: a party hat and a cake",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "summer",
+  "group": "Seasons",
+  "role": "Summer: a swim ring, a beach ball and sunglasses",
+  "tags": [
+   "season"
+  ]
+ },
+ {
+  "name": "pride",
+  "group": "Seasons",
+  "role": "Pride Month: the duck in the six rainbow flag stripes",
+  "tags": [
+   "event"
+  ]
+ },
+ {
+  "name": "train-driver",
+  "group": "Work",
+  "role": "Train driver: striped driver cap, happy eyes and a red steam locomotive; trains, travel",
+  "tags": [
+   "job:train-driver"
+  ]
+ },
+ {
+  "name": "porter",
+  "group": "Work",
+  "role": "Porter: conductor cap and happy eyes, hands free: a base for any cargo",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-luggage",
+  "group": "Work",
+  "role": "Porter with luggage: a trunk with a red suitcase on top: moves things, transfers, uploads",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-papers",
+  "group": "Work",
+  "role": "Porter with a trolley of paper stacks: paperwork, documents, data in transit",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-trolley",
+  "group": "Work",
+  "role": "Porter with a luggage trolley: a trunk, a tall red suitcase and a small case: travel, big moves",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-old-data",
+  "group": "Work",
+  "role": "Porter with old data: tired eyes, a wooden crate with a floppy disk and a tied bundle of printouts: legacy data, old versions, migrations from",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-new-data",
+  "group": "Work",
+  "role": "Porter with new data: clean white parcels with blue tape and a scan code: fresh data, new releases, migrations to",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-sealed",
+  "group": "Work",
+  "role": "Porter with sealed cargo: a steel crate with red seal tape, a wax seal and a gold padlock: private or locked data, confidential transfers",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-sealed-old",
+  "group": "Work",
+  "role": "Porter with sealed old data: a wooden crate with a floppy disk, red seal tape, a wax seal and an iron padlock: locked legacy data, closed archives",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "porter-sealed-new",
+  "group": "Work",
+  "role": "Porter with sealed new data: white parcels with cross tape, a seal band and an e-lock with a green light: locked fresh data, embargoed releases",
+  "tags": [
+   "job:porter"
+  ]
+ },
+ {
+  "name": "train-spotter",
+  "group": "Props",
+  "role": "Train spotter: green beanie, wide eyes, binoculars and a passing locomotive; hobbies, watching",
+  "tags": []
+ },
+ {
+  "name": "signal-go",
+  "group": "Props",
+  "role": "Signal at green: happy eyes and a rail signal with the green lamp lit; all clear, status OK",
+  "tags": []
+ },
+ {
+  "name": "signal-stop",
+  "group": "Props",
+  "role": "Signal at red: wide eyes and a rail signal with the red lamp lit; stop, error, outage",
+  "tags": []
+ },
+ {
+  "name": "on-time",
+  "group": "Props",
+  "role": "On time: sunglasses and a flip board with green flaps that read OK; running fine, no news",
+  "tags": []
+ },
+ {
+  "name": "departed",
+  "group": "Props",
+  "role": "Departed: a wink and a flip board with white flaps that read DEP; sent, gone, shipped",
+  "tags": []
+ },
+ {
+  "name": "maintenance",
+  "group": "Props",
+  "role": "Maintenance: white hard hat, a traffic cone and a flip board with amber flaps that read MNT; planned downtime",
+  "tags": []
+ }
+]

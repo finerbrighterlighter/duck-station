@@ -1,0 +1,3 @@
+/* MLB team (lib/feed-tiles.ts mlbHtml): record, division place, last result or the off-season line; the shared base is _feed.css */
+.t-MlbTeam .mlb-rec { line-height: 1.05; font-size: clamp(1.6rem, 12cqi, var(--step-4, 3rem)); }
+.t-MlbTeam .mlb-div { font-weight: 700; }

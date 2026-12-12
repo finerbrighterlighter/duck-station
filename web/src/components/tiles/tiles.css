@@ -1,0 +1,196 @@
+/* Tile board (Task 9; round 2: no gaps, fixed rows). Desktop: 4 columns; phone
+   (max-width 760px): 2 columns. Tiles touch edge to edge (gap 0, OsloMet style).
+   Rows have a fixed height, so a tile's size sets how much it holds: list tiles
+   show at most registry.json maxCount entries, and the publish layout check
+   (ops/check_layout.js) fails when a tile's content is taller than the tile.
+   grid-auto-flow: row dense packs the tiles; tiles.fillGaps adds Duck fillers
+   for the holes left in each layout's grid.
+   Tile templates step 1 (2026-12-04): the page has one grid per layout, each in its own
+   DOM order (screen readers follow the board on screen): .tiles-d (desktop, above 760 px)
+   and .tiles-p (phone, 760 px and below); the other grid is display: none. Each tile spans
+   --w x --h grid cells (Tile.astro, tiles.spanOf).
+   Wide screens: the row height grows with the column width (factor 0.75 keeps
+   270 px at 1440 px, the smallest desktop, where the maxima were measured),
+   up to 420 px; the board stays full bleed.
+   v3 ("OsloMet pass"): the desktop grid has 12 columns, the phone grid 2, and a
+   grid row is half a board row (--row / 2). A size gives 3 x 2 grid cells per
+   board cell on desktop and 1 x 2 on the phone, a free span any width and height.
+   Tile type follows the tile box (2026-12-03, iPad report): every tile on the board is a
+   size container (its width and height come from the grid tracks, never from its content),
+   so focal type uses cqi / cqh, not vw. --kline is the height of one small label or status
+   line (step--1 at line height 1.45; 1.8 on /mm/), for the height budgets in the tiles. */
+.tiles {
+  --kline: calc(1.45 * .89rem);
+  --row: clamp(15rem, calc((100vw - var(--safe-l) - var(--safe-r)) / 4 * 0.75), 420px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: calc(var(--row) / 2);
+  grid-auto-flow: row dense;
+  gap: 0;
+  background: var(--white);
+}
+.tiles:lang(my) { --kline: calc(1.8 * .89rem); }
+/* one grid per layout: the grid of the other width is not drawn (no cell, no image load) */
+@media (min-width: 761px) { .tiles.tiles-p { display: none; } }
+@media (max-width: 760px) { .tiles.tiles-d { display: none; } }
+.tile { --tile-pad: clamp(16px, 2.2vw, 32px); position: relative; overflow: hidden; display: flex; flex-direction: column;
+  justify-content: flex-end; gap: 6px; padding: var(--tile-pad); min-width: 0; min-height: 0; container-type: inline-size; }
+.tile[hidden] { display: none !important; }
+/* grid tiles have a definite size (row and column tracks), so size containment is safe there;
+   a tile outside the grid (none today) stays an inline-size container */
+.tiles > .tile { container-type: size; }
+/* the content wrapper */
+.lay { display: contents; background: inherit; } /* keeps "background: inherit" backings (Name tile text) working */
+.tiles > .tile { grid-column: span var(--w, 3); grid-row: span var(--h, 2); }
+@media (min-width: 761px) {
+  /* list entries past the desktop count (data-dn) */
+  [data-dn="1"] > li:nth-child(n+2), [data-dn="2"] > li:nth-child(n+3), [data-dn="3"] > li:nth-child(n+4),
+  [data-dn="4"] > li:nth-child(n+5), [data-dn="5"] > li:nth-child(n+6), [data-dn="6"] > li:nth-child(n+7),
+  [data-dn="7"] > li:nth-child(n+8), [data-dn="8"] > li:nth-child(n+9), [data-dn="9"] > li:nth-child(n+10),
+  [data-dn="10"] > li:nth-child(n+11), [data-dn="11"] > li:nth-child(n+12), [data-dn="12"] > li:nth-child(n+13) { display: none; }
+  .tile ul.entries.c2-d { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a free span sets the Works title lines per layout (spancaps.json, tiles.listPlan) */
+  .t-Works ul.entries.tl-d .e-title { -webkit-line-clamp: var(--tld, 4); line-clamp: var(--tld, 4); max-height: calc(var(--tld, 4) * 1.25em); }
+}
+/* Tile colours (owner request 2026-12-03: "Colouring tiles on mobile and desktop should be
+   independent"): each layout's tile record has its own colour, c-<colour>.
+   A colour class sets the tile's colour variables; every rule that depends on the
+   tile colour reads them:
+     --t-bg, --t-fg      background and text
+     --t-hi              values and accent links: white on a dark tile, navy on a light one
+                         (OsloMet: yellow is a fill, never a text colour; only split-flap cells are yellow)
+     --t-rule            the entry dividers
+     --t-ring, --t-ring-in  the focus outline and its inner ring; --t-ring also draws marks (bars,
+                         dots, outlines): yellow on a dark tile, navy on a light one
+     --t-sign            the signpost underline (navy on yellow, yellow elsewhere) */
+.tile { background: var(--t-bg); color: var(--t-fg); }
+.tile.c-navy, .tile.c-photo { --t-bg: var(--navy); --t-fg: var(--white); --t-hi: var(--white); --t-rule: rgba(255, 255, 255, .35);
+  --t-ring: var(--yellow); --t-ring-in: var(--navy); --t-sign: var(--yellow); }
+.tile.c-yellow { --t-bg: var(--yellow); --t-fg: var(--navy); --t-hi: var(--navy); --t-rule: rgba(0, 32, 91, .22);
+  --t-ring: var(--navy); --t-ring-in: var(--yellow); --t-sign: var(--navy); }
+.tile.c-light { --t-bg: var(--grey); --t-fg: var(--navy); --t-hi: var(--navy); --t-rule: rgba(0, 32, 91, .22);
+  --t-ring: var(--navy); --t-ring-in: var(--yellow); --t-sign: var(--yellow); }
+.tile.c-white { --t-bg: var(--white); --t-fg: var(--navy); --t-hi: var(--navy); --t-rule: rgba(0, 32, 91, .22);
+  --t-ring: var(--navy); --t-ring-in: var(--yellow); --t-sign: var(--yellow); }
+/* focus inside a tile: readable on the tile colour of the current layout */
+.tile :focus-visible { outline-color: var(--t-ring, var(--navy)); box-shadow: 0 0 0 6px var(--t-ring-in, var(--yellow)); }
+
+/* Safe areas (round 2): the board runs full bleed; a tile on the left, right or
+   bottom screen edge pads its content by the browser's inset on that side
+   (--safe-l / --safe-r / --safe-b, tokens.css). Edge classes come from
+   tiles.edgeClasses: -4 in the desktop grid, -2 in the phone grid. Never one value for both sides.
+   Bottom: only on a page without the site footer. With the footer (every page since
+   Discovery paths) the board never touches the screen bottom; the footer keeps out of
+   the inset. iOS 26 Safari reports a bottom inset of about 80 px (its floating toolbar),
+   and that padding pushed a bottom-row tile's content up out of its fixed-height box. */
+@media (min-width: 761px) {
+  .tile.edge-l-4 { padding-left: max(var(--tile-pad), var(--safe-l)); }
+  .tile.edge-r-4 { padding-right: max(var(--tile-pad), var(--safe-r)); }
+  body:not(:has(.site-foot)) .tile.edge-b-4 { padding-bottom: max(var(--tile-pad), var(--safe-b)); }
+}
+
+/* shared tile text */
+.tile .k { font-size: var(--step--1); opacity: .85; }
+.tile .k .live { margin-right: 6px; }
+/* live dot rings (owner 2026-12-06): a layout with a navy live tile rings every live dot (templates/index.astro
+   .rings): white on navy, where it carries the contrast (red on navy alone is 2.34:1), navy elsewhere */
+.rings .live { box-shadow: 0 0 0 2px var(--navy); }
+.rings .c-navy .live { box-shadow: 0 0 0 2px #fff; }
+/* a one-line label clips its overflow (for the ellipsis), and that clipped the ring's left side (2026-12-07):
+   2 px of padding gives the ring room, and the same negative margin keeps the label text in place */
+.rings .tile .k:has(> .live-now) { padding-left: 2px; margin-left: -2px; }
+.tile h2 { font-size: var(--step-2); line-height: 1.05; overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
+/* a Burmese label (/mm/) needs room for its glyphs: the list caps (spancaps.mjs) count 1.45 em */
+.tile h2:lang(my) { line-height: 1.45; }
+.tile h2.u { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.tile .v { font-family: var(--mono); color: var(--t-hi); font-size: var(--step-0); line-height: 1.3; }
+.tile .sub { font-size: var(--step--1); }
+.tile .status { font-size: var(--step--1); }
+.tile .status { color: var(--t-fg); }
+/* whole-tile link: the link's ::after covers the tile, other controls sit above it */
+.tile a.stretch { text-decoration: none; }
+.tile a.stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tile a.stretch:hover h2, .tile a.stretch:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 3px; }
+.tile:has(a.stretch:focus-visible) { outline: 3px solid var(--t-ring, var(--navy)); outline-offset: -6px; box-shadow: inset 0 0 0 9px var(--t-ring-in, var(--yellow)); }
+.tile a.stretch:focus-visible { outline: none; box-shadow: none; }
+.tile .above { position: relative; z-index: 2; }
+
+/* List tiles (Works, Posts): a fixed entry design. The size sets the most entries
+   (registry.json maxCount, per layout); "c2-d" / "c2-p" put the entries in two
+   columns, row by row, at desktop / phone width. A free span takes the maximum,
+   the columns and the Works title lines (tl-d / tl-p) from spancaps.json.
+   Between entries: 10 px, a 1 px divider, then 10 px. */
+.tile.t-Works, .tile.t-Posts { justify-content: flex-start; }
+.tile ul.entries { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr);
+  column-gap: 20px; row-gap: 10px; align-content: start; min-height: 0; }
+.tile ul.entries li { min-width: 0; padding-top: 10px; border-top: 1px solid var(--t-rule, rgba(0, 32, 91, .22)); }
+.tile ul.entries a { text-decoration: none; color: inherit; position: relative; z-index: 2; display: block; }
+.tile ul.entries a:hover .e-title, .tile ul.entries a:focus-visible .e-title { text-decoration: underline; }
+.tile ul.entries a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.tile .e-title { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; }
+.tile .e-meta { display: block; position: relative; z-index: 2; font-size: 13px; line-height: 1.3; margin-top: 3px; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.t-Works .e-title { font-size: 15px; line-height: 1.25; -webkit-line-clamp: 4; line-clamp: 4; max-height: calc(4 * 1.25em); }
+.t-Posts .e-title { font-size: 16px; line-height: 1.25; -webkit-line-clamp: 2; line-clamp: 2; max-height: calc(2 * 1.25em); }
+/* Posts entry cover (Posts.astro): a 52 x 40 px image left of the text, only in an
+   entry at least 260 px wide; 40 px = a one-line entry, so the entry never grows */
+.t-Posts ul.entries li.has-cover { container-type: inline-size; }
+.tile ul.entries a.e-thumb { display: none; }
+.e-thumb img { display: block; width: 52px; height: 40px; object-fit: cover; background: rgba(127, 127, 127, .25); }
+.e-text { min-width: 0; }
+@container (min-width: 260px) {
+  .t-Posts li.has-cover .e-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+  .tile ul.entries a.e-thumb { display: block; }
+}
+/* build-time word cuts: one for desktop width, one for phone width */
+.tile .cut-p { display: none; }
+
+@media (max-width: 760px) {
+  /* phone rows: 190 px up to 633 px wide; then 30 % of the width, at most 228 px (744 px, iPad
+     mini portrait: 223 px), so wide 2-column screens get less flat tiles. 2026-12-03. */
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr));
+    --row: clamp(190px, calc((100vw - var(--safe-l) - var(--safe-r)) * .3), 228px); }
+  .tiles { grid-auto-rows: calc(var(--row) / 2); }
+  /* list entries past the phone count (data-pn) */
+  [data-pn="1"] > li:nth-child(n+2), [data-pn="2"] > li:nth-child(n+3), [data-pn="3"] > li:nth-child(n+4),
+  [data-pn="4"] > li:nth-child(n+5), [data-pn="5"] > li:nth-child(n+6), [data-pn="6"] > li:nth-child(n+7),
+  [data-pn="7"] > li:nth-child(n+8), [data-pn="8"] > li:nth-child(n+9), [data-pn="9"] > li:nth-child(n+10),
+  [data-pn="10"] > li:nth-child(n+11), [data-pn="11"] > li:nth-child(n+12), [data-pn="12"] > li:nth-child(n+13) { display: none; }
+  .tile ul.entries.c2-p { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-Works ul.entries.tl-p .e-title { -webkit-line-clamp: var(--tlp, 4); line-clamp: var(--tlp, 4); max-height: calc(var(--tlp, 4) * 1.25em); }
+  .tile { --tile-pad: 16px; }
+  .tile.edge-l-2 { padding-left: max(var(--tile-pad), var(--safe-l)); }
+  .tile.edge-r-2 { padding-right: max(var(--tile-pad), var(--safe-r)); }
+  body:not(:has(.site-foot)) .tile.edge-b-2 { padding-bottom: max(var(--tile-pad), var(--safe-b)); }
+  .tile ul.entries { column-gap: 14px; }
+  .tile .cut-d { display: none; }
+  .tile .cut-p { display: inline; }
+  .tile[hidden] { display: none !important; }
+}
+
+/* v3 signpost headings (Text tile titles that link): a thick yellow underline, navy on
+   yellow tiles (--t-sign, per layout). Red stays a signal colour (the live dot before a tile label). */
+.tile .sign { text-decoration: underline; text-decoration-color: var(--t-sign, var(--yellow)); text-decoration-thickness: 5px;
+  text-underline-offset: 8px; text-decoration-skip-ink: none; }
+
+/* v3: the OsloMet blocks (Name, Text, Photo, big covers) breathe more on
+   desktop: 56 px at the sides, 44 px at the top and bottom (at 1440 px). After the edge rules,
+   so the bottom edge still keeps out of the safe area. */
+@media (min-width: 761px) {
+  .tile:is(.t-Name, .t-Text, .t-Photo, :has(.cov-big)) {
+    --tile-pad: clamp(16px, 3.9vw, 56px); --tile-pad-y: clamp(16px, 3.05vw, 44px);
+    padding-top: var(--tile-pad-y); padding-bottom: var(--tile-pad-y); }
+  body:not(:has(.site-foot)) .tile:is(.t-Name, .t-Text, .t-Photo, :has(.cov-big)).edge-b-4 {
+    padding-bottom: max(var(--tile-pad-y), var(--safe-b)); }
+}
+
+/* Duck pass (2026-12-04): a sleeping duck (the kit's `sleep`) in the top right corner while a
+   live tile says "Quiet for now." (Listening, Top artist). A status mark, so the one-duck rule
+   does not count it. It is an empty <i class="zz"> with a CSS background, shown only in the
+   quiet state, so a tile with data loads no duck. Absolutely placed: it never pushes text, the
+   layout check skips it, and it stays clear of the text at the bottom (axe reads no overlap).
+   No duck on a short tile (a half row): no room beside the text. */
+.tile .zz { display: none; position: absolute; top: var(--tile-pad); right: var(--tile-pad); pointer-events: none;
+  width: min(32cqi, 40cqh, 120px); aspect-ratio: 1; background: url(/ducks/sleep.svg) center / contain no-repeat; }
+.t-Listening:has(.song-t.quiet) .zz, .t-TopArtist:has(.ta-quiet:not([hidden])) .zz { display: block; }
+@container (max-height: 150px) { .tile .zz { display: none !important; } }

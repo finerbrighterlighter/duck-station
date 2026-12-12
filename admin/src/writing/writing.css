@@ -1,0 +1,59 @@
+/* Writing Phase 1: the body editor (BodyEditor.tsx), the status line, inline alt text, "/" menu. */
+.we { position: relative; }
+.we-field { position: relative; margin-top: 6px; }
+/* the Rich editor's box (plain CSS, not EditorView.theme: it stays out of the editor chunk) */
+.we-rich .cm-editor { min-height: 60vh; border: 1px solid #bbb; background: #fff; font-size: 16px; }
+.we-rich .cm-editor.cm-focused { outline: 3px solid var(--red, #c00); outline-offset: 2px; }
+.we-rich .cm-editor .cm-content { padding: 10px 12px; min-height: 60vh; font-family: inherit; line-height: 1.7; }
+.we-rich .cm-editor .cm-scroller { font-family: inherit; }
+.we-rich .cm-tooltip-autocomplete ul li { padding: 6px 10px; min-height: 36px; }
+.we-rich .cm-completionDetail { margin-left: 10px; color: #595959; font-style: normal; }
+.we-rich:lang(my) .cm-content { font-family: var(--font-my, inherit); line-height: 1.9; }
+.pe-body { resize: vertical; }
+
+/* "/" menu of the Plain editor: under the toolbar, over the text */
+.we-slash {
+  position: absolute; z-index: 20; left: 0; top: 2.2em; margin: 0; padding: 4px 0; list-style: none;
+  background: var(--white, #fff); border: 1px solid #bbb; box-shadow: 0 4px 14px rgb(0 0 0 / 15%);
+  min-width: min(320px, 100%); max-height: 50vh; overflow: auto;
+}
+.we-slash li { padding: 8px 12px; min-height: 40px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+.we-slash li.on, .we-link-list li.on { background: var(--navy, #1f2a44); color: var(--white, #fff); }
+.we-slash li.on .muted, .we-link-list li.on .muted { color: inherit; }
+
+/* Link a work / post */
+.we-link-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 50vh; overflow: auto; }
+.we-link-list li { padding: 8px 10px; min-height: 44px; cursor: pointer; overflow-wrap: anywhere; }
+.we-link-t { font-weight: 700; }
+
+/* alt text rows under the editor */
+.we-alts { display: grid; gap: 8px; margin-top: 10px; }
+.we-alt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; background: var(--white, #fff); border-left: 4px solid var(--navy, #1f2a44); }
+.we-alt img, .we-alt-noimg { width: 56px; height: 56px; object-fit: cover; flex: none; background: var(--grey, #eee); }
+.we-alt-main { flex: 1; min-width: 0; }
+.we-alt .row { display: flex; gap: 6px; }
+.we-alt .row .input { flex: 1; min-width: 0; }
+.we-alt .hint { margin: 4px 0 0; }
+.we-alt-error { border-left-color: var(--red, #c00); align-items: center; justify-content: space-between; }
+
+/* the status line: sticky at the top of the text column (desktop), a pill under the header (phone) */
+.we-status {
+  position: sticky; top: 0; z-index: 12; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center;
+  margin: 0 0 8px; padding: 6px 10px; background: var(--grey, #f2f2f2); border-left: 4px solid var(--navy, #1f2a44);
+  font-size: 14px;
+}
+.we-status .we-save { font-weight: 700; }
+.we-status-bad { border-left-color: var(--red, #c00); }
+.we-status-bad .we-save { color: var(--red, #c00); }
+.we-status .we-count { margin-left: auto; color: var(--muted, #595959); }
+.we-status .we-up { color: var(--navy, #1f2a44); }
+@media (max-width: 760px) {
+  .we-status {
+    top: 112px; width: fit-content; max-width: 100%; margin: 0 auto 8px; border-left: 0;
+    border-radius: 999px; padding: 4px 14px; box-shadow: 0 2px 8px rgb(0 0 0 / 15%); background: var(--white, #fff);
+  }
+  .we-status .we-count { margin-left: 0; }
+  .we-status .save-undo { min-height: 44px; min-width: 44px; }
+}
+.we-rich .cm-tooltip-autocomplete > ul { font-family: inherit; }
+.we-rich .cm-tooltip-autocomplete li[aria-selected] .cm-completionDetail { color: inherit; }

@@ -1,0 +1,9 @@
+---
+/** /404.html: served for unknown paths (not_found_handling). Default language; the template is templates/404.astro (localisation S5). */
+import Page from "../templates/404.astro";
+import { loadAll } from "../lib/pb";
+import { defaultLanguage } from "../i18n/languages";
+
+const site = await loadAll();
+---
+<Page lang={defaultLanguage(site.settings)} site={site} />

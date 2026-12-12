@@ -1,0 +1,25 @@
+/* WorkingOn tile (components/tiles/WorkingOn.astro): on a page only where the tile is drawn (InlineCss; page weight 2026-12-08,
+   moved from the component's global style, which every board page carried) */
+/* Fit (2026-12-03, iPad report): the detail holds at most 2 lines (1 on a tile shorter than
+   130 px, which also drops the status); the word gets the tile's height (100cqh) left after
+   the label, the detail, the status and the gaps, and fits the width too (SplitFlap). */
+.t-WorkingOn h2.detail { font-size: var(--step-0); line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-height: calc(2 * 1.25em); flex: none; }
+/* Burmese pages keep tiles.css `.tile h2:lang(my)` (same specificity; it came later while this CSS was global) */
+.t-WorkingOn h2.detail:lang(my) { line-height: 1.45; }
+.t-WorkingOn .lay { --wo-st: var(--kline); --wo-dt: calc(2 * 1.25 * 1.125rem + 6px);
+  --wo-av: calc(100cqh - var(--kline) - var(--wo-st) - var(--wo-dt) - 14px); }
+.t-WorkingOn .lay:not(:has(.status)) { --wo-st: 0px; }
+.t-WorkingOn .lay:not(:has(.detail)) { --wo-dt: 0px; }
+.t-WorkingOn .k + .flap { --flap-h: var(--wo-av); }
+.t-WorkingOn .k, .t-WorkingOn .status { flex: none; }
+/* plain view (step 3): the word in large plain type, in the same height budget as the flap */
+.t-WorkingOn .wo-plain { display: block; flex: none; font-family: var(--sans); font-weight: 800; line-height: 1.1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--t-hi, var(--navy));
+  font-size: max(12px, min(calc(100cqi / (var(--n, 5) * .72)), calc((var(--wo-av) - 2px) / 1.15), 5rem)); }
+@container (max-height: 130px) {
+  .t-WorkingOn .status { display: none; }
+  .t-WorkingOn .lay { --wo-st: 0px; }
+  .t-WorkingOn h2.detail { -webkit-line-clamp: 1; line-clamp: 1; max-height: 1.25em; }
+  .t-WorkingOn .lay:has(.detail) { --wo-dt: calc(1.25 * 1.125rem + 6px); }
+}

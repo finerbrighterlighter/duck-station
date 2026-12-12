@@ -1,0 +1,18 @@
+---
+/**
+ * IELTS tile (plan docs/plans/done/2026-12-05-hugo-tiles.md H18; sizes wide, large): a box plot per skill
+ * from settings `data.ielts.sittings` (Settings, IELTS in the admin). One drawing that scales with the
+ * tile. Hugo reference: ielts-chart.html, ielts-plot.html, stat-median.html. No sittings: a plain
+ * line and a build warning.
+ */
+import { ieltsHtml, ieltsModel } from "../../lib/hugo-tiles";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Ielts">;
+const { tile, site, lang } = Astro.props;
+const rows = ieltsModel((site.settings as any)?.ielts?.sittings);
+if (!rows.length) console.warn(`IELTS tile ${tile.id}: no sittings in Settings, IELTS`);
+const html = ieltsHtml(rows, { label: labelOf(tile, lang), lang });
+---
+<InlineCss type="Ielts" /><Fragment set:html={html} />

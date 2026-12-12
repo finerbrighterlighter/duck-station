@@ -1,0 +1,171 @@
+/* Works list, work page and cite panel (Task 6). Mockups: works.html, work.html, cite.html. */
+
+/* ---------------------------------------------------------------- list */
+.works-head { background: var(--head-bg); color: var(--head-fg); display: grid; grid-template-columns: 1fr minmax(300px, 460px);
+  gap: 40px; padding: 56px var(--pad-r) 56px var(--pad-l); align-items: end; }
+.works-head h1 { font-size: clamp(64px, 8vw, 110px); line-height: .9; letter-spacing: -.02em; }
+.works-head .lede { font-size: 20px; margin-top: 16px; max-width: 40ch; }
+.works-head > * { min-width: 0; }
+.works-head label.sr-only + input,
+.works-head input[type="search"] { width: 100%; padding: 14px 16px; font: 18px var(--sans); border: 0; color: var(--ink); background: var(--white); }
+/* Topics grouped as on hugo_between: a small heading per group, tags wrap inline,
+   "N more" per group. */
+.works-head .filter-group { margin-top: 18px; }
+.works-head .filter-group-h { font-size: 14px; font-weight: 700; opacity: .8; margin-bottom: 6px; }
+.works-head .filter-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
+.works-head .filter-tag { white-space: nowrap; padding: 6px 10px; }
+.works-head .filter-tag[hidden] { display: none; } /* keep [hidden] working */
+.works-head .filter-more { padding: 6px 4px; }
+.filter-tag, .filter-more, .filter-clear { font: 400 15px var(--sans); padding: 6px 12px; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .14); color: var(--white); }
+.filter-tag[aria-pressed="true"] { background: var(--yellow); color: var(--navy); font-weight: 800; }
+.filter-tag .n { font-family: var(--mono); font-size: 13px; margin-left: 6px; opacity: .8; }
+.filter-more, .filter-clear { background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.works-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; font-size: 15px; }
+/* "Topics" toggle: the tag groups below open in the flow, so the navy head grows to fit. */
+.topics-toggle { display: inline-flex; align-items: center; gap: 8px; font: 700 15px var(--sans); padding: 7px 12px;
+  border: 2px solid rgba(255, 255, 255, .55); background: transparent; color: var(--white); cursor: pointer; }
+.topics-toggle[hidden], .works-head .filter-groups[hidden] { display: none; }
+.topics-toggle[aria-expanded="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.topics-toggle .topics-n { font-weight: 400; }
+.topics-toggle .chev { flex: none; }
+.topics-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) { .topics-toggle .chev { transition: transform .15s ease; } }
+.works-head .filter-groups { margin-top: 4px; }
+/* Open topics make the right column tall: keep the title at the top, not at the bottom. */
+.works-head:has(.filter-groups:not([hidden])) { align-items: start; }
+
+.works-list { padding: 24px var(--pad-r) 64px var(--pad-l); }
+.works-group { display: grid; grid-template-columns: 180px 1fr; border-top: 2px solid var(--navy); padding: 22px 0; }
+.works-group h2 { font-size: 56px; color: var(--navy); line-height: 1; }
+.works-group ol { list-style: none; }
+.bib-entry { display: grid; grid-template-columns: 1fr 240px; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.bib-entry:last-child { border-bottom: 0; }
+.bib-entry h3 { font-size: 21px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+.bib-entry h3 a { text-decoration: none; }
+.bib-entry h3 a:hover { text-decoration: underline; }
+.bib-entry .meta { font-size: 15px; margin-top: 4px; color: #444; }
+.bib-entry .act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.bib-entry .count { font-size: 14px; color: #444; text-align: right; }
+.type { display: inline-block; padding: 1px 8px; background: var(--grey); font-size: 13px; margin-right: 6px; color: var(--navy); }
+
+@media (max-width: 760px) {
+  .works-head { grid-template-columns: 1fr; padding: 22px 18px; gap: 18px; }
+  .works-head .lede { font-size: 17px; }
+  .works-list { padding: 8px 0 40px; }
+  .works-group { grid-template-columns: 1fr; border-top: 0; padding: 0; gap: 4px; }
+  .works-group h2 { font-size: 36px; padding: 18px 18px 6px; }
+  .works-group ol { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .bib-entry { grid-template-columns: 1fr; gap: 10px; padding: 16px 18px; background: var(--grey); border: 0; }
+  .bib-entry h3 { font-size: 18px; }
+  .bib-entry .act { flex-direction: row; align-items: center; justify-content: space-between; }
+  .bib-entry .count { text-align: left; }
+}
+
+/* ---------------------------------------------------------------- one work */
+.work-top { display: grid; grid-template-columns: 36fr 64fr; }
+.work-top.no-facts { grid-template-columns: 1fr; }
+.work-top.no-facts .work-title { background: var(--head-bg); color: var(--head-fg); } /* the first block: data-head-d */
+.facts { background: var(--head-bg); color: var(--head-fg); padding: 48px var(--pad-r) 48px var(--pad-l); display: flex; flex-direction: column; gap: 26px; }
+.facts .kind { font-size: 18px; font-weight: 700; display: block; }
+.big { font-size: clamp(32px, 4.5vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.big + span { font-size: 16px; }
+.big.long { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; }
+/* Institution mark (decisions.md "Institution marks on work pages"): the seal of where the work
+   was done, in its own colours, centred on a flat white circle (owner, 2026-12-03) to the right
+   of the kind and venue. The circle scales with the tile: the kind box is a size container. */
+.kind-box, .work-title .eyebrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  container-type: inline-size; }
+.kind-box > div, .work-title .eyebrow > p { min-width: 0; }
+.inst-mark { flex: none; display: grid; place-items: center; width: clamp(48px, 16cqi, 88px); aspect-ratio: 1;
+  border-radius: 50%; background: var(--white); }
+.inst-mark img { display: block; width: 72%; height: 72%; object-fit: contain; }
+.work-title { background: var(--white); padding: 48px var(--pad-r) 48px var(--pad-l); }
+.work-title .eyebrow { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+.work-title h1 { font-size: clamp(27px, 3.3vw, 46px); line-height: 1.08; color: var(--navy); letter-spacing: -.01em; max-width: 24ch; }
+.authors { margin-top: 20px; font-size: 16px; color: #333; max-width: 70ch; }
+.authors b { color: var(--navy); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.actions .btn { font-family: var(--sans); font-size: inherit; cursor: pointer; }
+.actions .btn[aria-expanded="true"] { background: var(--navy); color: var(--white); }
+
+.work-body { display: grid; grid-template-columns: 36fr 64fr; }
+.side { background: var(--grey); padding: 40px var(--pad-r) 40px var(--pad-l); display: flex; flex-direction: column; gap: 26px; }
+.side h2, .work-main h2 { font-size: 20px; color: var(--navy); margin-bottom: 10px; }
+.taglist .tags { list-style: none; }
+/* topic tags stay quiet (polish 2026-12-03): a 1 px navy outline on grey; red only on hover
+   and keyboard focus, so the facts and the buttons lead */
+.tag.topic { background: transparent; border: 1px solid var(--navy); text-decoration: none; display: inline-block; }
+.tag.topic:hover, .tag.topic:focus-visible { background: var(--white); border-color: var(--red); }
+.board { background: var(--navy); color: var(--white); padding: 22px 24px; display: grid; gap: 4px; }
+.board .v { font-family: var(--mono); font-size: 20px; }
+.board .mood { font-size: 15px; }
+.work-main { padding: 40px var(--pad-r) 64px var(--pad-l); max-width: 900px; display: grid; gap: 28px; align-content: start; }
+.work-main p { max-width: 70ch; }
+.work-main details summary { font-weight: 800; color: var(--navy); font-size: 20px; cursor: pointer; }
+.work-main details .abstract { margin-top: 12px; display: grid; gap: 12px; }
+.cited-by ol { list-style: none; display: grid; gap: 12px; }
+.cited-by li { display: grid; grid-template-columns: 90px 1fr; gap: 12px; }
+.cited-by .when { font-family: var(--mono); font-size: 15px; color: #444; }
+.cited-by .venue, .cited-by .who { display: block; font-size: 15px; color: #444; }
+.cited-by .title { font-weight: 700; color: var(--navy); }
+
+@media (max-width: 760px) {
+  .work-top, .work-body { grid-template-columns: 1fr 1fr; gap: 4px; background: var(--white); }
+  .work-top.no-facts { grid-template-columns: 1fr 1fr; }
+  .work-title { order: -1; grid-column: span 2; padding: 22px 18px; background: var(--head-bg); color: var(--head-fg); }
+  .authors { font-size: 14px; }
+  .big.long { font-size: 22px; }
+  .facts { display: contents; }
+  .facts > div { background: var(--navy); color: var(--white); padding: 16px 18px; }
+  .facts > .kind-box { grid-column: span 2; background: var(--grey); color: var(--navy); }
+  .side, .work-main { grid-column: span 2; padding: 22px 18px; }
+  .actions .btn { flex: 1 1 45%; text-align: center; }
+  .cited-by li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------------------------------------------------------------- cite panel */
+.panel { background: var(--navy); color: var(--white); margin-top: 10px; max-width: 760px; }
+.fmt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: var(--navy); }
+.fmt button { font: 700 16px var(--sans); padding: 12px 8px; border: 0; background: rgba(255, 255, 255, .08); color: var(--white); cursor: pointer; }
+.fmt button[aria-pressed="true"] { background: var(--yellow); color: var(--navy); box-shadow: inset 0 0 0 3px var(--red); } /* red edge: the yellow tab must not melt into a yellow page head */
+.panel .out { padding: 20px 22px; font-size: 16px; line-height: 1.6; min-height: 120px; }
+.panel .out:empty { min-height: 0; padding: 0; }
+.panel .out.code { font-family: var(--mono); font-size: 15.5px; line-height: 1.65; background: var(--cite-bg); color: var(--white);
+  white-space: pre-wrap; word-break: break-word; }
+.panel .out .t, .panel .out .k { font-weight: 700; }
+.panel .out .s { color: var(--white); }
+.cite-status { padding: 0 22px; font-size: 15px; }
+.cite-status:not(:empty) { padding: 12px 22px; }
+.panel .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 22px 20px; }
+.panel .foot .btn { border-color: rgba(255, 255, 255, .55); color: var(--white); background: transparent; padding: 9px 14px; font: 700 16px var(--sans); cursor: pointer; }
+.panel .foot .btn:disabled { opacity: .5; cursor: default; }
+.panel .foot .btn.copy { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+.panel .foot .src { margin-left: auto; font-size: 13px; opacity: .85; }
+.toast { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--yellow); color: var(--navy); padding: 12px 22px; font-weight: 700; }
+.toast .btn { padding: 6px 12px; font: 700 15px var(--sans); border: 2px solid var(--red); background: var(--white); cursor: pointer; }
+@media (max-width: 760px) {
+  .fmt { grid-template-columns: 1fr 1fr; }
+  .panel .foot .btn { flex: 1 1 45%; text-align: center; }
+  .panel .foot .src { margin: 6px 0 0; flex-basis: 100%; }
+  .panel .out.code { font-size: 14.5px; }
+  .toast { flex-direction: column; align-items: flex-start; }
+}
+
+/* submit button for the filter form (WCAG H32): hidden until keyboard focus */
+.works-head .filter-submit:focus-visible {
+  position: static; width: auto; height: auto; clip: auto; clip-path: none;
+  padding: 6px 12px; background: var(--yellow); color: var(--navy); font-weight: 800; border: 0;
+}
+
+/* dark mode (styles/dark.css): yellow blocks keep the light palette (islands; the navy .board and .panel are .on-dark). The facts
+   block is yellow on desktop; on the phone the title is the yellow head and the facts are navy boxes. */
+@media screen and (prefers-color-scheme: dark) {
+  .toast, .topics-toggle[aria-expanded="true"], .actions .btn[aria-expanded="true"] { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); }
+  @media (min-width: 761px) { .facts { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } }
+  .authors { color: var(--ink); }
+  .bib-entry :is(.meta, .count), .cited-by :is(.when, .venue, .who) { color: var(--muted); }
+  @media (max-width: 760px) { .work-title, .facts > div:not(.kind-box) { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } }
+}
+/* print (owner, 2026-12-07): the search, the type filters, Topics and the count are screen controls */
+@media print { .works-head form { display: none; } .works-head { display: block; } }

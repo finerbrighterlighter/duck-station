@@ -1,0 +1,27 @@
+---
+/**
+ * /general/<doc>/: PIN gate for a personal document (noindex), one per default-language
+ * `pages` record with layout protected-document. Template: templates/general/[doc].astro
+ * (localisation S5).
+ */
+import type { GetStaticPaths } from "astro";
+import Doc from "../../templates/general/[doc].astro";
+import { loadAll, type Page } from "../../lib/pb";
+import { defaultLanguage } from "../../i18n/languages";
+
+export const getStaticPaths = (async () => {
+  const site = await loadAll();
+  const main = defaultLanguage(site.settings);
+  return site.pages
+    .filter((p) => p.lang === main.id && p.data?.layout === "protected-document")
+    .map((page) => {
+      const m = page.url.match(/^\/general\/([^/]+)\/$/);
+      if (!m) throw new Error(`protected document outside /general/: ${page.url}`);
+      return { params: { doc: m[1] }, props: { page } };
+    });
+}) satisfies GetStaticPaths;
+
+const site = await loadAll();
+const { page } = Astro.props as { page: Page };
+---
+<Doc lang={defaultLanguage(site.settings)} site={site} page={page} />

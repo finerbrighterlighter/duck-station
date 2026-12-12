@@ -1,0 +1,22 @@
+/* Dark mode (docs/plans/done/2026-12-05-dark-mode.md). The OS setting only (prefers-color-scheme), no
+   toggle; screen only, so print stays light. The site's own file: the admin and its board
+   look-alike never read it (admin/vite.config.ts reads tokens, base and tile CSS only).
+   Page and text tokens change role: --white is the page (near-black), --grey the light blocks
+   (graphite), --navy and --ink the text (light). Navy and yellow blocks keep the light palette
+   ("islands" below): their own colour, the text on them and anything inside them look as in light
+   mode. A new navy or yellow block joins the island list: here when the home page or every page
+   has it, else in its own page's or component's CSS (works.css, About, Posts, post Prose, CV ...),
+   so the home page carries no other page's islands (page weight budget). An island reads the light
+   palette from tokens.css (--white-b, --grey-b, ... --rule-b). */
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --white: #0B0E14; --grey: #1C212B; --navy: #CFDBF2; --ink: #E6E8EC; --muted: #A0A7B4;
+    --red: #FF5C77; --rule: #2F3542; }
+  .on-dark, [data-head="navy"], [data-head="yellow"], .c-navy, .c-photo, .c-yellow, .t-Photo, .skip, .btn.y, .btn.n {
+    color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); }
+  /* tiles on the page colour: light dividers; the faint tile duck lighter, as on navy (lib/tile-duck.ts TINT) */
+  .tiles .tile:is(.c-white, .c-light) { --t-rule: rgba(255, 255, 255, .2); --tduck-b: 1.5; --tduck-o: .16; }
+  /* kit ducks for dark surfaces (Chromium and Safari swap the file; elsewhere the light-mode duck stays):
+     the master duck becomes `night`, the Name tile's navy blueprint lines become yellow lines */
+  img[src="/duck_mascot.svg"] { content: url(/ducks/night.svg); }
+  .t-Name:is(.c-white, .c-light) img[src$="/blueprint/duck.svg"] { content: url(/ducks/blueprint-yellow/duck.svg); }
+}

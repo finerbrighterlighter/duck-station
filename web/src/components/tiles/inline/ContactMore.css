@@ -1,0 +1,11 @@
+/* Contact tile with 5 or 6 items (lib/contact-tile.ts; on a page only where a tile has them): short tiles show 4,
+   then "+N more" at the end of the label line, out of the flow; tall tiles show all */
+.t-Contact .ct-n5 { --ct-ln: 7.5; --ct-g: 30px; }
+.t-Contact .ct-more { position: absolute; top: var(--tile-pad); right: var(--tile-pad); line-height: var(--kline); margin: 0; }
+.t-Contact:has(.ct-more) .k { padding-right: 6em; }
+@container (max-height: 260px) { .t-Contact .ct .ct-x { display: none; } }
+@container (min-height: 260.1px) {
+  .t-Contact .ct-more { display: none; }
+  .t-Contact:has(.ct-more) .k { padding-right: 0; }
+  .t-Contact .ct-n5 { --ct-ln: 12.75; --ct-g: 90px; }
+}

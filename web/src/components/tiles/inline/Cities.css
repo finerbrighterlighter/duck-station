@@ -1,0 +1,29 @@
+/* Cities tile (components/tiles/Cities.astro): on a page only where the tile is drawn (InlineCss; page weight 2026-12-08,
+   moved from the component's global style, which every board page carried) */
+/* the label stays on one line (the height budgets count one line) */
+.t-Cities .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.t-Cities .cities { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.t-Cities .k { flex: none; }
+/* each row gets an equal part of the height left after the label and the gaps */
+.t-Cities .ct-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: none;
+  --ct-h: calc((100cqh - var(--kline) - 8px - (var(--rows, 3) - 1) * 6px) / var(--rows, 3)); }
+.t-Cities .ct-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+  height: var(--ct-h); --ct-nf: max(11px, min(1.2rem, calc(var(--ct-h) * .4))); }
+.t-Cities .ct-row + .ct-row { box-shadow: 0 -3px 0 -2px var(--t-rule, rgba(0, 32, 91, .22)); }
+.t-Cities .ct-city { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.t-Cities .ct-city .ct-name { font-size: var(--ct-nf); font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-Cities .ct-city .ct-utc { font-family: var(--mono); font-size: max(10px, min(.8rem, calc(var(--ct-h) * .3))); line-height: 1.25; white-space: nowrap; }
+.t-Cities .ct-row .flap { flex: none; --flap-h: var(--ct-h);
+  --flap-size: min(4.5rem, calc((62cqi - var(--n, 5) * 3px) / (var(--n, 5) * 1.2))); }
+.t-Cities .ct-t { flex: none; font-family: var(--mono); font-weight: 700; line-height: 1.15; white-space: nowrap; color: var(--t-hi, var(--navy));
+  font-size: max(11px, min(calc(var(--ct-h) / 1.2), calc(62cqi / (var(--n, 5) * .62)), 4.5rem)); }
+/* a short row: no offset line */
+@container (max-height: 150px) { .t-Cities .ct-city .ct-utc { display: none; } }
+/* a narrow tile: the name above the time, the time as wide as the tile */
+@container (max-width: 260px) {
+  .t-Cities .ct-row { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .t-Cities .ct-city { flex: none; max-width: 100%; }
+  .t-Cities .ct-city .ct-utc { display: none; }
+  .t-Cities .ct-row .flap { --flap-h: calc(var(--ct-h) - 1.2 * var(--ct-nf) - 2px); --flap-size: 3rem; }
+  .t-Cities .ct-t { font-size: max(10px, min(calc((var(--ct-h) - 1.2 * var(--ct-nf) - 2px) / 1.2), calc(100cqi / (var(--n, 5) * .62)), 3rem)); }
+}

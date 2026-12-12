@@ -1,0 +1,12 @@
+/* Quack button (lib/tiles-a.ts quackHtml): the kit duck and "Quack."; the beak turns by --qk-r (kit openDeg 18); quack-tile.js skips the class under reduced motion */
+.t-Quack .qk { display: flex; flex-direction: column; justify-content: flex-end; flex: 1; min-height: 0; gap: 4px; }
+/* vertical position (option valign): only the duck and the button move; the count stays at the bottom */
+.t-Quack .qk-v-top .qk-b { margin-bottom: auto; }
+.t-Quack .qk-v-centre .qk-b { margin-block: auto; }
+.t-Quack .qk-b { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  font-size: var(--step-1); font-weight: 700; text-align: left; cursor: pointer; }
+.t-Quack .qk-d { --qh: clamp(40px, 52cqh, 170px); flex: none; height: var(--qh); width: calc(var(--qh) * .855); }
+.t-Quack .qk-b span { border-bottom: 3px solid var(--t-sign); }
+.t-Quack .qk-b:focus-visible { outline: 3px solid var(--t-ring); outline-offset: 2px; }
+.t-Quack .qk.quacking { --qk-r: 18; --qk-o: 1; }
+.t-Quack .qk-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

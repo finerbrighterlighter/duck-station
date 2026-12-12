@@ -1,0 +1,12 @@
+[Unit]
+Description=duck_station now.json on oslo (the last song, every 5 minutes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=120
+WorkingDirectory=%h/Sandbox/duck_now
+ExecStart=%h/Sandbox/duck_now/.venv/bin/python now.py --env secrets/web.env --file public/now.json --only listening

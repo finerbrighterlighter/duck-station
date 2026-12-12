@@ -1,0 +1,685 @@
+[
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "52asd8e05ifggto",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "me-ceb",
+   "name": "Htun Teza",
+   "orcid": "0000-0002-1076-9513",
+   "self": true,
+   "short_name": "Teza",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:33.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "or8uoaj5oukdhrp",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand",
+    "Department of Surgery, Faculty of Medicine Vajira Hospital, Navamindradhiraj University, Bangkok, Thailand"
+   ],
+   "key": "amarit",
+   "name": "Amarit Tansawet",
+   "orcid": "0000-0002-2040-7970",
+   "self": false,
+   "short_name": "Tansawet",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:33.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "3cmba3ucnjn8mjk",
+  "published": {
+   "affiliations": [
+    "Research Affairs, Faculty of Medicine, Chulalongkorn University, Bangkok, Thailand"
+   ],
+   "key": "amarit-chula",
+   "name": "Amarit Tansawet",
+   "orcid": "0000-0002-2040-7970",
+   "self": false,
+   "short_name": "Tansawet",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:33.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "mffghd0pngmm4pi",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "ammarin",
+   "name": "Ammarin Thakkinstian",
+   "orcid": "0000-0001-9991-386X",
+   "self": false,
+   "short_name": "Thakkinstian",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:33.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "q6dxeo567b8vd03",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "anuchate",
+   "name": "Anuchate Pattanateepapon",
+   "orcid": "0000-0003-1246-9482",
+   "self": false,
+   "short_name": "Pattanateepapon",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:34.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "5fnuhp8c1lnbgty",
+  "published": {
+   "affiliations": [
+    "Faculty of Medicine, Khon Kaen University, Khon Kaen, Thailand"
+   ],
+   "key": "anupol",
+   "name": "Anupol Panitchoke",
+   "orcid": "0000-0001-7125-9886",
+   "self": false,
+   "short_name": "Panitchoke",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:34.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "kbsgy38ie49lpm9",
+  "published": {
+   "affiliations": [
+    "School of Medicine and Public Health, University of Newcastle, Australia",
+    "Hunter Medical Research Institute, Newcastle, Australia"
+   ],
+   "key": "attia",
+   "name": "John Attia",
+   "orcid": "0000-0001-9800-1308",
+   "self": false,
+   "short_name": "Attia",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:34.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "6awr2txfm2z9po3",
+  "published": {
+   "affiliations": [
+    "Department of Periodontology, Faculty of Dentistry, Chulalongkorn University, Bangkok, Thailand",
+    "Center of Excellence in Periodontal Disease and Dental Implant, Chulalongkorn University, Bangkok, Thailand"
+   ],
+   "key": "attawood",
+   "name": "Attawood Lertpimonchai",
+   "orcid": "0000-0003-2501-1534",
+   "self": false,
+   "short_name": "Lertpimonchai",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:34.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "e9xhx2oeixw13al",
+  "published": {
+   "affiliations": [
+    "Defence Services Medical Academy, Mingaladon, Yangon, Myanmar"
+   ],
+   "key": "aung-min",
+   "name": "Aung Min Thway",
+   "orcid": "0000-0001-7787-7247",
+   "self": false,
+   "short_name": "Thway",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:34.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "ved1imqbdlwqjv0",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "cholatid",
+   "name": "Cholatid Ratanatharathorn",
+   "orcid": "0000-0002-1439-371X",
+   "self": false,
+   "short_name": "Ratanatharathorn",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:35.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "c3pwuh94hbzz7kg",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "kunlawat",
+   "name": "Kunlawat Thadanipon",
+   "orcid": "0000-0001-6324-2312",
+   "self": false,
+   "short_name": "Thadanipon",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:35.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "n3ofayjvd6bm8iu",
+  "published": {
+   "affiliations": [
+    "Defence Services Medical Academy, Mingaladon, Yangon, Myanmar"
+   ],
+   "key": "kyaw-myo",
+   "name": "Kyaw Myo Tun",
+   "orcid": "0000-0003-1211-1034",
+   "self": false,
+   "short_name": "Tun",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:35.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "8hbgk3j1l66lx87",
+  "published": {
+   "affiliations": [
+    "Centre for Public Health, School of Medicine, Dentistry, and Biomedical Sciences, Queen's University Belfast, Northern Ireland, UK"
+   ],
+   "key": "mckay",
+   "name": "Gareth J. McKay",
+   "orcid": "0000-0001-8197-6280",
+   "self": false,
+   "short_name": "McKay",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:35.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "gd47vngnifmrxc1",
+  "published": {
+   "affiliations": [
+    "Health and Disease Control Unit, Nay Pyi Taw, Myanmar"
+   ],
+   "key": "moe-myint",
+   "name": "Moe Myint Aung",
+   "orcid": "0009-0005-3329-5057",
+   "self": false,
+   "short_name": "Aung",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:36.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "z822iq16ixslgaf",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "napaphat",
+   "name": "Napaphat Poprom",
+   "orcid": "0000-0001-9980-038X",
+   "self": false,
+   "short_name": "Poprom",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:36.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "eyce97h1nrltta5",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "nattawut",
+   "name": "Nattawut Unwanatham",
+   "orcid": "0000-0001-9174-3448",
+   "self": false,
+   "short_name": "Unwanatham",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:36.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "311wgcdji20m5zl",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "oraluck",
+   "name": "Oraluck Pattanaprateep",
+   "orcid": "0000-0001-9570-2635",
+   "self": false,
+   "short_name": "Pattanaprateep",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:36.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "jaysd9xvgbnmi3b",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "panu",
+   "name": "Panu Looareesuwan",
+   "orcid": "0000-0001-8179-9149",
+   "self": false,
+   "short_name": "Looareesuwan",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:36.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "soib1an00932r3m",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "pawin",
+   "name": "Pawin Numthavaj",
+   "orcid": "0000-0002-1369-2945",
+   "self": false,
+   "short_name": "Numthavaj",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:36.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "ab1nkc8b51ihgqe",
+  "published": {
+   "affiliations": [
+    "Information Technology Department, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "pongsathorn",
+   "name": "Pongsathorn Piebpien",
+   "orcid": "0000-0002-7701-9098",
+   "self": false,
+   "short_name": "Piebpien",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:36.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "35xipd0jh59m3nf",
+  "published": {
+   "affiliations": [
+    "Department of Surgery, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "preeda",
+   "name": "Preeda Sumritpradit",
+   "orcid": "0000-0003-2513-3961",
+   "self": false,
+   "short_name": "Sumritpradit",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:37.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "3bcfeaxmnjxh44p",
+  "published": {
+   "affiliations": [
+    "Department of Medicine, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "prin",
+   "name": "Prin Vathesatogkit",
+   "orcid": "0000-0003-0433-2072",
+   "self": false,
+   "short_name": "Vathesatogkit",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:37.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "i8co94th7s5a421",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "prut",
+   "name": "Prut Saowaprut",
+   "orcid": "0009-0005-9976-5197",
+   "self": false,
+   "short_name": "Saowaprut",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:37.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "s8b7vzyfuv5em9e",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "romen",
+   "name": "Romen Samuel Wabina",
+   "orcid": "0000-0002-6085-9576",
+   "self": false,
+   "short_name": "Wabina",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:38.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "nbfo92pgg4yj74g",
+  "published": {
+   "affiliations": [
+    "Division of Nephrology, Department of Internal Medicine, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "sarinya",
+   "name": "Sarinya Boongrid",
+   "orcid": "0000-0002-3194-1511",
+   "self": false,
+   "short_name": "Boongrid",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:38.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "5my6t9zwq351sw4",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "sermkiat",
+   "name": "Sermkiat Lolak",
+   "orcid": "0000-0002-6379-523X",
+   "self": false,
+   "short_name": "Lolak",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:38.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "7zix9v6i47jsl3x",
+  "published": {
+   "affiliations": [
+    "King Chulalongkorn Memorial Hospital, Bangkok, Thailand"
+   ],
+   "key": "sermkiat-chula",
+   "name": "Sermkiat Lolak",
+   "orcid": "0000-0002-6379-523X",
+   "self": false,
+   "short_name": "Lolak",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:38.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "5givgj9g4gfzdqn",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "sukanya",
+   "name": "Sukanya Siriyotha",
+   "orcid": "0000-0001-7905-8392",
+   "self": false,
+   "short_name": "Siriyotha",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:39.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "66ck002i9glwls0",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "suparee",
+   "name": "Suparee Boonmanunt",
+   "orcid": "0000-0003-0474-9986",
+   "self": false,
+   "short_name": "Boonmanunt",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:39.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "wn2e3deeq0fgq06",
+  "published": {
+   "affiliations": [
+    "Faculty of Medicine, Khon Kaen University, Khon Kaen, Thailand"
+   ],
+   "key": "suphachoke",
+   "name": "Suphachoke Sonsilphong",
+   "orcid": "0000-0003-4142-5534",
+   "self": false,
+   "short_name": "Sonsilphong",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:39.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "rjowau6b9vxtkit",
+  "published": {
+   "affiliations": [
+    "Department of Surgery, Faculty of Medicine Vajira Hospital, Navamindradhiraj University, Bangkok, Thailand"
+   ],
+   "key": "suphakarn",
+   "name": "Suphakarn Techapongsatorn",
+   "orcid": "0000-0001-5373-7362",
+   "self": false,
+   "short_name": "Techapongsatorn",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:39.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "jsp1k52w6flrbiq",
+  "published": {
+   "affiliations": [
+    "Division of Cardiology, Department of Medicine, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "thinnakrit",
+   "name": "Thinnakrit Sasiprapha",
+   "orcid": "0009-0008-4156-3826",
+   "self": false,
+   "short_name": "Sasiprapha",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:39.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "t9qj3p0qngdl8at",
+  "published": {
+   "affiliations": [
+    "Division of Cardiology, Department of Medicine, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "thosaphol",
+   "name": "Thosaphol Limpijankit",
+   "orcid": "0000-0002-1457-350X",
+   "self": false,
+   "short_name": "Limpijankit",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:39.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "9kvandcz2ze1mgd",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "thunyarat",
+   "name": "Thunyarat Anothaisintawee",
+   "orcid": "0000-0003-1002-8536",
+   "self": false,
+   "short_name": "Anothaisintawee",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:39.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "cq98avzliok4oah",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "tint-lwin",
+   "name": "Tint Lwin Win",
+   "orcid": "0000-0003-2644-9132",
+   "self": false,
+   "short_name": "Win",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:40.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "v106ibc18dd6lwu",
+  "published": {
+   "affiliations": [
+    "Defence Services Medical Academy, Mingaladon, Yangon, Myanmar"
+   ],
+   "key": "tun-tun",
+   "name": "Tun Tun Win",
+   "orcid": "0000-0001-9353-9766",
+   "self": false,
+   "short_name": "Win",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:40.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "nli2g4qzgvgoids",
+  "published": {
+   "affiliations": [
+    "Chulalongkorn University International Medical Program, Faculty of Medicine, Chulalongkorn University, Bangkok, Thailand"
+   ],
+   "key": "varisa",
+   "name": "Varisa Limpijankit",
+   "orcid": "0009-0002-0528-0227",
+   "self": false,
+   "short_name": "Limpijankit",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:40.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "r09svhir6df65dr",
+  "published": {
+   "affiliations": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "key": "wanchana",
+   "name": "Wanchana Ponthongmak",
+   "orcid": "0000-0002-9896-1349",
+   "self": false,
+   "short_name": "Ponthongmak",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:41.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "t2748y38xvavdve",
+  "published": {
+   "affiliations": [
+    "Health and Disease Control Unit, Nay Pyi Taw, Myanmar"
+   ],
+   "key": "yan-naung",
+   "name": "Yan Naung Win",
+   "orcid": "0000-0002-9078-5029",
+   "self": false,
+   "short_name": "Win",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:41.000Z"
+ },
+ {
+  "collectionId": "pbc_2330061954",
+  "collectionName": "researchers",
+  "id": "55zi9t1tn5e22h1",
+  "published": {
+   "affiliations": [
+    "Health and Disease Control Unit, Nay Pyi Taw, Myanmar"
+   ],
+   "key": "ye-min",
+   "name": "Ye Min Htun",
+   "orcid": "0000-0002-9706-9834",
+   "self": false,
+   "short_name": "Htun",
+   "url": ""
+  },
+  "published_at": "2026-12-02 19:36:41.000Z"
+ }
+]

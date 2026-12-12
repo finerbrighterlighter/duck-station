@@ -1,0 +1,17 @@
+---
+/**
+ * Watch of the day tile (plan docs/plans/done/2026-12-05-tiles-a.md D6-D8; sizes small, wide): one active
+ * watch of settings.data.watches, picked by the UTC day; wide shows its photo. /js/day-tiles.js picks
+ * again in the browser. With no active watch the home board leaves the tile out (tiles.dropMissingPapers).
+ */
+import { watchesOf, watchHtml } from "../../lib/tiles-a";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import PageScript from "./PageScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Watch">;
+const { tile, site, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const list = watchesOf(site.settings);
+---
+<InlineCss type="Watch" /><Fragment set:html={watchHtml(list, now, { label: labelOf(tile, lang), size: tile.size, lang })} />{list.length > 1 && <PageScript src="/js/day-tiles.js" />}

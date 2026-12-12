@@ -1,0 +1,27 @@
+/* Clock tile (components/tiles/Clock.astro): on a page only where the tile is drawn (InlineCss; page weight 2026-12-08,
+   moved from the component's global style, which every board page carried) */
+.t-Clock .clock { display: flex; flex-direction: column; gap: 8px; --ck-k: 0px; --ck-x: 0px; }
+/* Fit (2026-12-03): the time gets the tile's height (100cqh) after the label, the extra
+   lines (date, time difference; step 3) and the gaps */
+.t-Clock .clock:has(> .k) { --ck-k: calc(var(--kline) + 8px); }
+.t-Clock .clock:has(> .clock-date), .t-Clock .clock:has(> .clock-off) { --ck-x: calc(var(--kline) + 8px); }
+.t-Clock .clock:has(> .clock-date):has(> .clock-off) { --ck-x: calc(2 * (var(--kline) + 8px)); }
+.t-Clock .k + .flap { --flap-h: calc(100cqh - var(--kline) - 10px - var(--ck-x)); }
+.t-Clock .clock > .flap:first-child { --flap-h: calc(100cqh - 2px - var(--ck-x)); }
+.t-Clock .clock > .clock-date, .t-Clock .clock > .clock-off { flex: none; line-height: 1.45; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+/* a short tile (under 130 px) drops the difference line, then the date line (as Next stop drops its status) */
+@container (max-height: 130px) {
+  .t-Clock .clock > .clock-off { display: none; }
+  .t-Clock .clock:has(> .clock-date), .t-Clock .clock:has(> .clock-date):has(> .clock-off) { --ck-x: calc(var(--kline) + 8px); }
+  .t-Clock .clock:not(:has(> .clock-date)) { --ck-x: 0px; }
+}
+@container (max-height: 100px) {
+  .t-Clock .clock > .clock-date { display: none; }
+  .t-Clock .clock { --ck-x: 0px; }
+  .t-Clock .clock:has(> .clock-date) { --ck-x: 0px; }
+}
+/* plain view: the time in large plain type, as wide as the tile allows and as tall as the budget */
+.t-Clock .clock-t { display: block; flex: none; font-family: var(--mono); font-weight: 700; line-height: 1.1; white-space: nowrap;
+  color: var(--t-hi, var(--navy));
+  font-size: max(12px, min(calc(100cqi / (var(--n, 5) * .62)), calc((100cqh - var(--ck-k) - var(--ck-x) - 4px) / 1.15), 9rem)); }

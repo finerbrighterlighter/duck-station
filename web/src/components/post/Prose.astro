@@ -1,0 +1,71 @@
+---
+/**
+ * A rendered Markdown body (markdown.render output) with the styles for the
+ * directive blocks: gallery, figure, YouTube link, opening words, pull quote,
+ * section break "~", tables and KaTeX display maths.
+ */
+interface Props { html: string; lang?: string; class?: string }
+const { html, lang, class: cls } = Astro.props;
+---
+<div class:list={["prose", cls]} lang={lang} set:html={html} />
+
+<style is:global>
+  .prose { font-size: 19px; line-height: 1.65; overflow-wrap: break-word; }
+  .prose > * + * { margin-top: 20px; }
+  .prose h2 { font-size: var(--step-2); margin-top: 44px; color: var(--navy); scroll-margin-top: 16px; }
+  .prose h3 { font-size: var(--step-1); margin-top: 32px; color: var(--navy); scroll-margin-top: 16px; }
+  .prose a { color: var(--navy); text-decoration-color: var(--red); }
+  .prose ul, .prose ol { padding-left: 1.4em; }
+  .prose li + li { margin-top: 6px; }
+  .prose blockquote { border-left: 4px solid var(--navy); padding: 4px 0 4px 18px; color: var(--navy); }
+  /* body text justified (owner, 2026-12-05), with hyphenation so the gaps stay small; the page lang picks the hyphenation rules */
+  .prose > p, .prose > ul > li, .prose > ol > li, .prose > blockquote p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .prose code { font-size: 0.88em; background: var(--grey); padding: 1px 4px; }
+  .prose pre { background: var(--grey); padding: 16px 18px; overflow-x: auto; font-size: 15px; line-height: 1.5; }
+  .prose pre code { background: none; padding: 0; }
+  .prose img { max-width: 100%; height: auto; }
+  .prose .table-wrap { overflow-x: auto; }
+  .prose table { border-collapse: collapse; font-size: 16px; min-width: 100%; }
+  .prose th, .prose td { border-bottom: 1px solid #d6d6d6; padding: 8px 10px; text-align: left; vertical-align: top; }
+  .prose th { color: var(--navy); border-bottom: 2px solid var(--navy); }
+  .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+  /* section break: a visible ~ */
+  .prose .break { text-align: center; color: var(--navy); font-size: 26px; line-height: 1; margin: 34px 0; }
+
+  /* gallery: square thumbnails, 3 across (2 on phones) */
+  .prose .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .prose .gallery a { display: block; aspect-ratio: 1; background: var(--grey); }
+  .prose .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .prose .gallery a:only-child { grid-column: 1 / -1; aspect-ratio: auto; }
+  .prose .gallery a:only-child img { height: auto; object-fit: contain; }
+
+  /* numbered figure */
+  .prose .post-figure { margin: 30px 0; }
+  .prose .post-figure img { margin: 0 auto; }
+  .prose .post-figure figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  .prose .figure-label { color: var(--navy); }
+
+  /* YouTube: thumbnail link, no third-party frame */
+  .prose .youtube a { display: block; position: relative; text-decoration: none; background: var(--navy); color: var(--white); }
+  .prose .youtube img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0.85; }
+  .prose .youtube .yt-label { position: absolute; left: 0; bottom: 0; padding: 10px 16px; background: var(--yellow);
+    color: var(--navy); font-weight: 800; }
+
+  /* opening words and pull quote */
+  .prose .opening { font-size: var(--step-1); line-height: 1.5; color: var(--navy); }
+  .prose .opening-words { font-weight: 800; color: var(--navy); }
+  .prose .pull { background: var(--navy); color: var(--white); padding: 28px 32px; margin: 30px 0;
+    font-size: 26px; line-height: 1.3; font-weight: 700; }
+  .prose .pull a { color: var(--white); }
+
+  .prose:lang(my), .prose :lang(my) { line-height: 1.9; }
+
+  @media (max-width: 760px) {
+    .prose { font-size: 18px; }
+    .prose .gallery { grid-template-columns: repeat(2, 1fr); }
+    .prose .pull { font-size: 21px; padding: 22px; margin: 22px -18px; }
+  }
+  /* dark mode: a navy or yellow block keeps the light palette (an island, styles/dark.css) */
+  @media screen and (prefers-color-scheme: dark) { .prose :is(.youtube, .pull) { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } .prose img { background: #FFF; } .prose :is(th, td) { border-color: var(--rule); } /* figures in dark ink on a transparent background */ }
+</style>

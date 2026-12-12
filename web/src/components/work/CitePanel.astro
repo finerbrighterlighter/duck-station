@@ -1,0 +1,33 @@
+---
+/**
+ * Cite panel (mockup cite.html). Opened by the Cite button on the work page
+ * ([data-cite-toggle][aria-controls=cite-panel]); public/js/work-cite-v2.js fetches
+ * BibTeX from doi.org and fills it in.
+ */
+interface Props { doi: string }
+const { doi } = Astro.props;
+const formats = [
+  { id: "bibtex", label: "BibTeX" },
+  { id: "apa", label: "APA" },
+  { id: "nlm", label: "NLM" },
+  { id: "ama", label: "AMA" },
+];
+---
+<div class="panel on-dark" id="cite-panel" data-cite data-doi={doi} hidden>
+  <div class="fmt" role="group" aria-label="Citation format">
+    {formats.map((f, i) => (
+      <button type="button" data-format={f.id} aria-pressed={i === 0 ? "true" : "false"}>{f.label}</button>
+    ))}
+  </div>
+  <div class="out code" aria-live="polite"></div>
+  <p class="cite-status" role="status"></p>
+  <div class="foot">
+    <button type="button" class="btn copy" data-action="copy" disabled>Copy</button>
+    <button type="button" class="btn" data-action="bib" disabled>Download .bib</button>
+    <button type="button" class="btn" data-action="ris" disabled>Download .ris</button>
+    <span class="src">From doi.org</span>
+  </div>
+  <div class="toast" hidden>
+    <span><span class="live" aria-hidden="true"></span><span class="toast-text"></span></span>
+  </div>
+</div>

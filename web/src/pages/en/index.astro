@@ -1,0 +1,20 @@
+---
+/**
+ * /en/ (Task 10): alias of the English home, as Hugo's alias pages.
+ * A meta refresh (no script, CSP-safe) plus a canonical link to /.
+ */
+import OWNER from "../../lib/owner.json";
+const site = Astro.site ?? new URL("https://htunteza.com");
+const home = new URL("/", site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>{home}</title>
+    <link rel="canonical" href={home} />
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+  </head>
+  <body><p><a href="/">{OWNER.name}</a></p></body>
+</html>

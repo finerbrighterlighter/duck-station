@@ -1,0 +1,24 @@
+---
+/**
+ * The red dot before a tile's label (decisions "Red dot", 2026-12-04; lib/live-dot.ts). Draws
+ * nothing for a type without a dot or with the "Live dot" option off. Else a wrapper
+ * [data-live-dot=<rule>] holds the dot (aria-hidden) and the screen-reader text "Live now: ";
+ * the wrapper is `hidden` while the rule says no. The build decides at its clock (HTB_NOW) with
+ * the now.json it reads; tiles-runtime.js decides again each minute and on each now.json read.
+ * Countdown: data-live-date holds the date (the runtime counts the days from it).
+ * `on` (2026-12-07): the caller's own answer (Working hours: its state at its Based in place, with
+ * the public holidays), in place of liveNow.
+ */
+import { readNow } from "../../lib/now";
+import { DOT_RULE, liveNow } from "../../lib/live-dot";
+import { t, type LangRef } from "../../i18n/catalog";
+import { dateOnly, liveDotOf } from "../../lib/tile-options";
+interface Props { tile: { type: string; settings?: Record<string, any> | null }; lang?: LangRef; on?: boolean }
+const { tile, lang = "en" } = Astro.props;
+const may = liveDotOf(tile as any);
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const on = may && (Astro.props.on ?? liveNow(tile, readNow(), now));
+const rule = DOT_RULE[tile.type];
+---
+{may && <span class="live-now" data-live-dot={rule} data-live-date={rule === "day" ? dateOnly(tile.settings?.date) || undefined : undefined}
+  hidden={on ? undefined : true}><span class="live" aria-hidden="true"></span><span class="sr-only">{t(lang, "live.now")}</span></span>}

@@ -1,0 +1,11 @@
+[Unit]
+Description=duck_station now.json on oslo (the oslo feeds files, every 10 minutes; tiles B)
+
+[Timer]
+OnCalendar=*:2/10
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=20
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,46 @@
+// Worker `htunteza-quack`: the shared quack counter for the duck (ops/quack/worker.js).
+// GET https://htunteza.com/quack returns {"count": n}; POST adds 1 (site origins only).
+// Owner 2026-12-05: a path on the site, not a subdomain. The routes below send only /quack on
+// the apex and the beta to this Worker; a route wins over the site Worker's custom domain.
+// One SQLite-backed Durable Object (QuackCounter, name "global") holds the count.
+// QUACK_LIMIT allows 10 POSTs per 60 s per hashed client IP; the Worker never stores the IP.
+// Observability is off: Cloudflare keeps no request logs for this Worker (privacy).
+//
+// Deploy (from the repo root):
+//   wrangler deploy --config ops/quack/wrangler.jsonc
+//   openssl rand -hex 32 | wrangler secret put QUACK_SALT --config ops/quack/wrangler.jsonc
+// (the salt of the rate-limit key; without it each isolate makes its own and the limit is looser)
+// The first deploy also runs migration v1 and creates the QuackCounter class.
+//
+// Routes: if the deploy token cannot write routes on the zone, add the two routes in the
+// dashboard (Workers > htunteza-quack > Settings > Domains & Routes > Add route):
+// `htunteza.com/quack` and `beta.htunteza.com/quack`, zone htunteza.com.
+//
+// Check after deploy:
+//   curl -s https://htunteza.com/quack
+//   curl -s -X POST -H 'Origin: https://htunteza.com' https://htunteza.com/quack
+//   curl -s -o /dev/null -w '%{http_code}\n' -X POST https://htunteza.com/quack   # 403
+// workers.dev and preview URLs stay off: the counter has one address. No Access app.
+// The account comes from CLOUDFLARE_ACCOUNT_ID (~/.config/duck_station/cloudflare.env), not from this file.
+{
+  "name": "htunteza-quack",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "routes": [
+    { "pattern": "htunteza.com/quack", "zone_name": "htunteza.com" },
+    { "pattern": "beta.htunteza.com/quack", "zone_name": "htunteza.com" }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "QuackCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QuackCounter"] }],
+  // Workers Rate Limiting binding (developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+  // namespace_id: an integer, as a string, unique in the account. period must be 10 or 60.
+  // The limit applies separately in each Cloudflare location and is approximate.
+  "ratelimits": [
+    { "name": "QUACK_LIMIT", "namespace_id": "7701", "simple": { "limit": 10, "period": 60 } }
+  ]
+}

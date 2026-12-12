@@ -1,0 +1,93 @@
+/* Publish screen (Task 5). Tokens come from styles.css. */
+.publish h1 { margin: 0 0 4px; }
+.publish .chg { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; padding: 10px 12px; flex-wrap: wrap; }
+.publish .chg-main { min-width: 0; flex: 1 1 16rem; }
+.publish .chg-title { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.publish .chg small { color: var(--muted); }
+.publish .chg-side { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.publish .count { font-weight: 800; font-size: 18px; margin: 14px 0 8px; }
+.publish .go { margin-top: 16px; display: grid; gap: 6px; justify-items: start; }
+.publish .result { margin-top: 14px; padding: 12px 14px; background: var(--white); border: 2px solid var(--navy); }
+.publish .result-fail { border-color: var(--red); }
+.publish .result-fail h2 { color: var(--red); }
+.publish .result h2 { font-size: 16px; margin: 0 0 6px; }
+.publish .result ul { margin: 6px 0; padding-left: 1.2rem; }
+@media (max-width: 760px) {
+  .publish .go { justify-items: stretch; }
+}
+@media (max-width: 760px) {
+  .publish { padding-bottom: 1rem; }
+}
+
+/* warnings: amber, never red (red is for failures) */
+.publish .warnings { border-left: 4px solid #E08A00; background: #FFF4E0; padding: 8px 14px; margin: 16px 0; color: var(--navy); }
+.publish .warnings h2 { font-size: 16px; margin: 0 0 4px; }
+.publish .warnings ul, .publish .run-warnings { margin: 6px 0 0; padding-left: 20px; }
+.publish .bulk { gap: 12px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.publish .chg-pick { margin-top: 4px; width: 20px; height: 20px; flex: none; }
+/* select publish: why a row was ticked, the confirmation list, a refused selection */
+.publish .chg-note { display: block; color: var(--navy); font-style: italic; }
+.publish .ask { margin: 8px 0 12px; padding: 10px 14px; background: var(--white); border: 2px solid var(--navy); display: grid; gap: 6px; }
+.publish .ask ul { margin: 0; padding-left: 1.2rem; max-height: 40vh; overflow: auto; overflow-wrap: anywhere; }
+.publish .refused { border-left: 4px solid var(--red); padding: 6px 12px; margin: 8px 0; }
+
+/* publish progress (owner, 2026-12-03): navy bar on grey, yellow edge; red = the failed step */
+.publish .pub-progress { display: grid; gap: 6px; margin: 4px 0 8px; }
+.publish .pub-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 0; }
+.publish .pub-step { font-size: 16px; flex: 1 1 12rem; }
+.publish .pub-pct, .publish .pub-time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.publish .pub-pct { font-weight: 700; }
+.publish .pub-time { color: var(--muted); font-size: 13px; }
+.publish .pub-bar { height: 14px; background: var(--grey); border: 2px solid var(--navy); overflow: hidden; }
+.publish .pub-fill { display: block; height: 100%; background: var(--navy); border-right: 4px solid var(--yellow); transition: width 0.4s ease; }
+.publish .is-ok .pub-fill { border-right: 0; }
+.publish .is-failed .pub-bar { border-color: var(--red); }
+.publish .is-failed .pub-fill { background: var(--red); border-right: 0; }
+.publish .is-failed .pub-step { color: var(--red); }
+.publish .pub-log summary { cursor: pointer; font-weight: 700; min-height: 32px; display: list-item; }
+.publish .pub-log ol { margin: 4px 0 0; padding: 6px 10px; list-style: none; background: var(--grey); max-height: 14rem; overflow: auto;
+  font-family: var(--mono); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.publish .pub-log time { color: var(--muted); margin-right: 6px; }
+@media (prefers-reduced-motion: reduce) { .publish .pub-fill { transition: none; } }
+
+/* ---- Round B: publish history ---- */
+.publish .pub-view { margin: 10px 0 4px; }
+.ph { margin-top: 12px; display: grid; gap: 8px; }
+.ph-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ph-item { background: var(--white); border: 1px solid #e3e3e3; padding: 10px 12px; display: grid; gap: 6px; }
+.ph-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.ph-changes ul, .ph-lost { margin: 4px 0; padding-left: 1.2rem; }
+.ph-changes summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.ph-log { max-height: 60vh; overflow: auto; background: var(--grey); padding: 10px; font: 12px/1.5 var(--mono); white-space: pre-wrap; }
+
+/* ---- UX redesign Q7: one Publish button that names the count ---- */
+.publish .pub-how { margin: 10px 0 6px; max-width: 70ch; }
+.publish .pub-go { margin: 8px 0; gap: 12px; }
+.publish .pub-main { font-size: 17px; min-height: 52px; padding: 10px 22px; }
+.publish .pub-sched { margin: 16px 0; }
+.publish .pub-sched h2 { font-size: 16px; margin: 0 0 4px; }
+@media (max-width: 760px) {
+  .publish .pub-go { display: grid; }
+  .publish .pub-main { width: 100%; }
+}
+
+/* duck pass: yellow line duck on a navy chip while a publish runs; party hat / sad on the result line */
+.publish .pub-running { display: flex; gap: 12px; align-items: flex-start; }
+.publish .pub-running .pub-progress { flex: 1 1 auto; min-width: 0; }
+/* the publish-running duck: the navy blueprint drawing on the white box, no square behind it (owner, 2026-12-05) */
+.publish .pub-duck { flex: none; }
+.publish .result h2 { display: flex; align-items: center; gap: 10px; }
+/* plan A7: the same retry would fail the same way (amber like the warnings: it never blocks) */
+.publish .pub-same { border-left: 4px solid #E08A00; background: #FFF4E0; padding: 8px 14px; margin: 8px 0; color: var(--navy); }
+/* plan C2: rollback progress inside the History dialog */
+.publish .ph-progress { margin: 8px 0; }
+.publish .warnings ul.pub-warns { padding-left: 0; list-style: none; display: grid; gap: 4px; }
+.pub-warns li { display: flex; align-items: flex-start; gap: 6px; }
+.pub-warns li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* owner note under a failed check (failures.ts): what it means, what to do, who fixes it */
+.publish .pub-help { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 6px 0 10px; font-size: 0.92em; }
+.publish .pub-help dt { font-weight: 600; }
+.publish .pub-help dd { margin: 0; }
+/* What goes out (outputs.ts): the outputs of the ticked changes and when each reaches visitors */
+.publish .pub-out { margin: 8px 0; }
+.publish .pub-out-list, .publish .pub-out-each { margin: 6px 0; padding-left: 20px; }

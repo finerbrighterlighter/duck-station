@@ -1,0 +1,51 @@
+---
+/**
+ * Works tile (small, wide, tall, large): the newest rendered works, full titles.
+ * The size sets the most entries per layout (registry.json maxCount.phone and
+ * .desktop; large puts them in two columns); settings.count ("Show") means "up to N".
+ * A free span in a layout sets that layout's maximum, entry columns, title lines and
+ * cuts instead (spancaps.json, tiles.listPlan).
+ * The copy renders the larger count; CSS hides the entries past each layout's
+ * count (data-dn at desktop width, data-pn at phone width).
+ * Entry: full title (15 px, 700, at most 4 lines, cut at a word boundary with
+ * "…"), then journal and year (13 px, 1 line; the journal cut at a word boundary,
+ * META_BUDGET). The link's accessible name and
+ * its title attribute hold the full title.
+ * Step 3 (2026-12-04): `meta` false drops the journal and year line; `sort` "newest" (default)
+ * | "cited" (most cited first: OpenAlex counts at build time, lib/works citationCounts; ties and
+ * works without a count keep the newest-first order); `label` overrides "Works".
+ */
+import type { Work } from "../../lib/pb";
+import { cutWords, listPlan, venueLine, type Variant, type TileProps } from "../../lib/tiles";
+import { TYPE_LABEL, citationCounts, doiOf, isPaper } from "../../lib/works";
+import { labelOf, optionOf } from "../../lib/tile-options";
+import { t } from "../../i18n/catalog";
+type Props = TileProps<"Works">;
+const { tile, site, lang, which = "both" } = Astro.props;
+const year = (w: Work) => (w.date ? w.date.slice(0, 4) : "");
+const venue = (w: Work) => w.venue || TYPE_LABEL[w.type] || t("en", "paper.work");
+const meta = (w: Work) => [venue(w), year(w)].filter(Boolean).join(", ");
+const c = listPlan(tile, which);
+const metaBudget = c.meta!;
+const budget = c.title!;
+const papers = site.works.filter(isPaper);
+let sorted = papers;
+if (optionOf("Works", tile.settings, "sort") === "cited") {
+  const counts = await citationCounts(site);
+  const cites = (w: Work) => counts[doiOf(w)] ?? -1;
+  sorted = papers.map((w, i) => ({ w, i })).sort((a, b) => cites(b.w) - cites(a.w) || a.i - b.i).map((x) => x.w);
+}
+const list = sorted.slice(0, c.n);
+const showMeta = optionOf("Works", tile.settings, "meta") !== false;
+---
+<a class="stretch" href="/works/"><h2 class="u">{labelOf(tile, lang)}</h2></a>
+<ul class:list={["entries", ...c.cls]} style={c.style} data-dn={c.d || undefined} data-pn={c.p || undefined}>
+  {list.map((w) => (
+    <li>
+      <a href={w.url} aria-label={w.title} title={w.title}>
+        <span class="e-title"><span class="cut-d">{cutWords(w.title, budget.desktop)}</span><span class="cut-p">{cutWords(w.title, budget.phone)}</span></span>
+      </a>
+      {showMeta && <span class="e-meta" title={meta(w)}><span class="sr-only">{meta(w)}</span><span class="cut-d" aria-hidden="true">{venueLine(venue(w), year(w), metaBudget.desktop)}</span><span class="cut-p" aria-hidden="true">{venueLine(venue(w), year(w), metaBudget.phone)}</span></span>}
+    </li>
+  ))}
+</ul>

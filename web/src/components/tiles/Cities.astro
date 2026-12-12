@@ -1,0 +1,38 @@
+---
+/**
+ * Three cities tile (tile templates step 5, decision R2-Q7; sizes wide, tall, large): two or three
+ * rows of a city and its time. lib/tile-options.ts citiesModel. Settings:
+ *   view          "flap" (split-flap, default) | "plain" (plain mono type)
+ *   zone1..zone3  an IANA time zone (2026-12-04; an unknown zone shows UTC, never a build error);
+ *                 zone3 may be "none" (two rows). Defaults: Asia/Yangon, Asia/Bangkok, Europe/Oslo.
+ *   city1..city3  the name (default: the zone's last part; city 3 with the default zone: Trondheim)
+ *   hours         "24" (default) | "12";  offsets: a "UTC+6:30" line under each name
+ *   label         overrides "Three cities" (the i18n label on /mm/)
+ * Each row is a [data-clock] element, so tiles-runtime.js keeps its time current with the Clock
+ * runtime (data-tz, data-h12; data-clock-utc for the offset line).
+ * The rows share the tile's height (100cqh); on a narrow tile (under 260 px) the name sits above
+ * the time.
+ */
+import { citiesModel, pageLabel } from "../../lib/tile-options";
+import SplitFlap from "../board/SplitFlap.astro";
+type Props = TileProps<"Cities">;
+const { tile, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const c = citiesModel(tile.settings, now, lang, pageLabel(tile, lang));
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+---
+<InlineCss type="Cities" />
+<div class:list={["cities", `v-${c.view}`]}>
+  <span class="k">{c.label}</span>
+  <ul class="ct-rows" style={`--rows:${c.rows.length}`}>
+    {c.rows.map((r) => (
+      <li class="ct-row" data-clock data-tz={r.tz} data-h12={c.h12 ? "1" : undefined}>
+        <span class="ct-city"><span class="ct-name" lang="en">{r.name}</span>{c.offsets && <span class="ct-utc" data-clock-utc>{r.utc}</span>}</span>
+        {c.view === "flap"
+          ? <SplitFlap value={r.time} max={8} size="xl" />
+          : <span class="ct-t" data-clock-t style={`--n:${r.time.length}`}>{r.time}</span>}
+      </li>
+    ))}
+  </ul>
+</div>

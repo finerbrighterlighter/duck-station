@@ -1,0 +1,4 @@
+{
+  "Asia/Bangkok": { "country": "TH", "name": "Thailand", "calendar": "en.th" },
+  "Europe/Oslo": { "country": "NO", "name": "Norway", "calendar": "en.norwegian" }
+}

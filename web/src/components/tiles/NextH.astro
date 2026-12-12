@@ -1,0 +1,18 @@
+---
+/**
+ * Next h tile (plan docs/plans/done/2026-12-05-tiles-a.md D5; sizes small, wide): the h-index of the per-work
+ * citation counts (openalex.json per_work, the numbers of Cited by) and what h+1 needs. Build time only.
+ */
+import { readOpenalex } from "../../lib/build-feeds";
+import { nextHHtml, nextHModel, workCounts } from "../../lib/tiles-a";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"NextH">;
+const { tile, lang } = Astro.props;
+const feed = readOpenalex();
+const m = nextHModel(workCounts(feed));
+if (m.known && typeof feed?.h_index === "number" && feed.h_index !== m.h)
+  console.warn(`Next h tile ${tile.id}: h-index ${m.h} from the site works, OpenAlex says ${feed.h_index}; the tile shows ${m.h}`);
+---
+<InlineCss type="NextH" /><Fragment set:html={nextHHtml(m, { label: labelOf(tile, lang), size: tile.size, lang })} />

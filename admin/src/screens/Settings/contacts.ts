@@ -1,0 +1,179 @@
+/**
+ * Settings › Contacts (decisions.md "Profile: one source for identity and contacts", 2026-12-07;
+ * one data-entry system, docs/plans/done/2026-12-07-settings-ui.md), logic without UI. The form edits
+ * three keys of profile.data: identity, contacts, picks (web/src/lib/contacts.ts). Every other key
+ * of the profile stays as saved now.
+ *
+ *   contactForm(data)              the form value of profile.data
+ *   contactData(form, saved)       profile.data with the three keys from the form
+ *   contactErrors(form)            {"contacts.<i>.value": text}: bad email, bad phone, bad link
+ *   contactWarnings(form, images)  picks that name a removed entry, a vCard photo not in Media
+ *   needsLook(c)                   an entry to check: a phone or fax not read as a number yet
+ *   dropMissing(form)              the picks without removed entries
+ *   withPick(ids, id, on, order)   a pick list with one entry on or off, in list order
+ *   chipsOf(form, c) / toggleChip  the "used on" chips of a row (CV, About, vCard, Tile)
+ *   tileSummary(form)              the Contact tile row ("Work email · work phone · work address · Work site")
+ *   surfaceSummary(form, key)      one line per place ("Personal email · no phone · Website, ORCID")
+ */
+import { ADDRESS_KEYS, addressText, contactsOf, identityOf, missingPicks, picksOf, pickLabel, shownValue, tileIds,
+  type Address, type Contact, type Identity, type Picks, type SurfaceKey, type TilePick } from "@site/lib/contacts";
+import { emailProblem } from "../../forms/kit/parts";
+
+/** A row of the form: a contact, and for a phone or fax the typed text and its problem (not stored). */
+export type FormContact = Contact & { raw?: string; problem?: string };
+export type ContactForm = { identity: Identity; contacts: FormContact[]; picks: Picks };
+
+export function contactForm(data: Record<string, any> | null | undefined): ContactForm {
+  return { identity: identityOf(data), contacts: contactsOf(data), picks: picksOf(data) };
+}
+
+const isPhone = (c: Contact) => c.kind === "phone" || c.kind === "fax";
+
+/** The stored entry: trimmed text; a phone with value and display; an address as parts; an href only on a link. */
+export function storedContact(c: FormContact): Record<string, any> {
+  const base = { id: c.id, kind: c.kind, label: c.label.trim() };
+  if (c.kind === "address") {
+    const p = c.parts ?? { building: "", street: c.value, district: "", city: "", postcode: "", country: "" };
+    return { ...base, parts: Object.fromEntries(ADDRESS_KEYS.map((k) => [k, String(p[k] ?? "").trim()])) };
+  }
+  const href = c.kind === "link" ? String(c.href ?? "").trim() : "";
+  const display = isPhone(c) && c.display?.trim() ? { display: c.display.trim() } : {};
+  return { ...base, value: c.value.trim(), ...display, ...(href ? { href } : {}) };
+}
+
+/** The saved form: the entries (storedContact), the picks in list order, no empty crop. */
+export function contactData(form: ContactForm, saved: Record<string, any> | null | undefined): Record<string, any> {
+  const contacts = form.contacts.map(storedContact);
+  const order = form.contacts.map((c) => c.id);
+  const sorted = (ids: string[]) => withPick(ids, "", false, order);
+  const one = (s: Picks["about"]) => ({ email: s.email, phone: s.phone, links: sorted(s.links), ...(s.same_as_full ? { same_as_full: true } : {}) });
+  const { vcard_photo_crop, ...rest } = form.picks;
+  const picks = {
+    ...rest, cv_full: one(rest.cv_full), cv_short: one(rest.cv_short), about: one(rest.about),
+    vcard: sorted(rest.vcard), tile: { ...rest.tile, links: sorted(rest.tile.links) }, vcard_photo: rest.vcard_photo.trim(), ...(vcard_photo_crop ? { vcard_photo_crop } : {}),
+  };
+  const identity = Object.fromEntries(Object.entries(form.identity).map(([k, v]) => [k, String(v ?? "").trim()]));
+  return { ...(saved ?? {}), identity, contacts, picks };
+}
+
+export function contactErrors(form: ContactForm): Record<string, string> {
+  const e: Record<string, string> = {};
+  form.contacts.forEach((c, i) => {
+    const v = c.value.trim();
+    if (c.kind === "email" && emailProblem(v)) e[`contacts.${i}.value`] = emailProblem(v);
+    if (isPhone(c) && c.problem) e[`contacts.${i}.value`] = c.problem;
+    else if (isPhone(c) && v && !/\d/.test(v)) e[`contacts.${i}.value`] = "Write the number with digits.";
+    const h = String(c.href ?? "").trim();
+    if (c.kind === "link" && h && !/^https?:\/\/\S+$/.test(h)) e[`contacts.${i}.href`] = "Start the link with https://.";
+  });
+  return e;
+}
+
+/** A phone or fax whose number was never read (typed before 2026-12-07): open it once to check. */
+export const needsLook = (c: Contact): boolean => isPhone(c) && !!c.value && !c.display;
+
+/** Warnings for the owner: picks that name an entry that is not in the list, a vCard photo not in Media. */
+export function contactWarnings(form: ContactForm, images?: string[]): string[] {
+  const data = { contacts: form.contacts, picks: form.picks };
+  const out = missingPicks(data).map((m) => `${pickLabel(m.path)}: the picked entry is not in the list. The site skips it.`);
+  const photo = form.picks.vcard_photo || form.identity.photo;
+  if (images && photo && !images.includes(photo)) out.push(`vCard photo: ${photo} is not in Media. The vCard has no photo.`);
+  return out;
+}
+
+/** The picks without ids that are not in the list. */
+export function dropMissing(form: ContactForm): ContactForm {
+  const have = new Set(form.contacts.map((c) => c.id));
+  const p = form.picks;
+  const one = (s: Picks["about"]) => ({ ...s, email: have.has(s.email) ? s.email : "", phone: have.has(s.phone) ? s.phone : "", links: s.links.filter((i) => have.has(i)) });
+  return { ...form, picks: { ...p, cv_full: one(p.cv_full), cv_short: one(p.cv_short), about: one(p.about), vcard: p.vcard.filter((i) => have.has(i)),
+    tile: { email: have.has(p.tile.email) ? p.tile.email : "", phone: have.has(p.tile.phone) ? p.tile.phone : "", address: have.has(p.tile.address) ? p.tile.address : "", links: p.tile.links.filter((i) => have.has(i)) } } };
+}
+
+/** `ids` with `id` on or off, in the order of `order` (the list order is the display order). */
+export function withPick(ids: string[], id: string, on: boolean, order: string[]): string[] {
+  const set = new Set(ids.filter((x) => x !== id));
+  if (on && id) set.add(id);
+  const known = order.filter((x) => set.has(x));
+  return [...known, ...ids.filter((x) => set.has(x) && !order.includes(x))];
+}
+
+/** The text of an entry: a phone's display, an address joined, else the value. */
+export const valueText = (c: FormContact): string =>
+  c.kind === "address" ? addressText(c.parts ?? { building: "", street: c.value, district: "", city: "", postcode: "", country: "" }) : shownValue(c);
+
+/** One line for an entry in a picker: "Work: htun.tez@mahidol.ac.th". */
+export const entryText = (c: FormContact): string => `${c.label || c.kind}: ${valueText(c) || "(empty)"}`;
+
+// ------------------------------------------------------------------ chips
+
+export type ChipKey = "cv" | "about" | "vcard" | "tile";
+export const CHIPS: { key: ChipKey; label: string }[] = [
+  { key: "cv", label: "CV" }, { key: "about", label: "About" }, { key: "vcard", label: "vCard" }, { key: "tile", label: "Tile" },
+];
+
+/** Can this place show this kind? The CVs and About show an email, a phone and links; the Contact tile also an address. */
+export const chipFits = (k: ChipKey, c: Contact): boolean =>
+  k === "cv" || k === "about" ? ["email", "phone", "link"].includes(c.kind) : k === "tile" ? c.kind !== "fax" : true;
+
+/** The tile pick with the entry on or off: an email, phone or address replaces the tile's one; a link joins the links. */
+export function withTilePick(t: TilePick, c: Contact, on: boolean, order: string[]): TilePick {
+  if (c.kind === "link") return { ...t, links: withPick(t.links, c.id, on, order) };
+  if (c.kind === "email" || c.kind === "phone" || c.kind === "address") return { ...t, [c.kind]: on ? c.id : t[c.kind] === c.id ? "" : t[c.kind] };
+  return t;
+}
+
+const surfaceOf = (k: ChipKey): SurfaceKey => (k === "cv" ? "cv_full" : "about");
+
+/** Is the entry on that place? (CV = the full CV.) */
+export function chipOn(form: ContactForm, c: Contact, k: ChipKey): boolean {
+  if (k === "vcard") return form.picks.vcard.includes(c.id);
+  if (k === "tile") return tileIds(form.picks.tile).includes(c.id);
+  const s = form.picks[surfaceOf(k)];
+  return c.kind === "link" ? s.links.includes(c.id) : c.kind === "email" ? s.email === c.id : c.kind === "phone" ? s.phone === c.id : false;
+}
+
+/** The form with the entry on or off at that place. An email or phone replaces the place's one email or phone. */
+export function toggleChip(form: ContactForm, c: Contact, k: ChipKey): ContactForm {
+  const on = !chipOn(form, c, k);
+  const order = form.contacts.map((x) => x.id);
+  if (k === "vcard") return { ...form, picks: { ...form.picks, vcard: withPick(form.picks.vcard, c.id, on, order) } };
+  if (k === "tile") return { ...form, picks: { ...form.picks, tile: withTilePick(form.picks.tile, c, on, order) } };
+  const key = surfaceOf(k);
+  const s = form.picks[key];
+  const next = c.kind === "link" ? { ...s, links: withPick(s.links, c.id, on, order) }
+    : c.kind === "email" ? { ...s, email: on ? c.id : "" }
+    : { ...s, phone: on ? c.id : "" };
+  return { ...form, picks: { ...form.picks, [key]: next } };
+}
+
+// ------------------------------------------------------------------ summaries
+
+const lowFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const upFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** "Personal email · no phone · Website, ORCID" for a CV or About; "Same as the full CV". */
+export function surfaceSummary(form: ContactForm, key: SurfaceKey): string {
+  const s = form.picks[key];
+  if (key === "cv_short" && s.same_as_full) return "Same as the full CV";
+  const by = new Map(form.contacts.map((c) => [c.id, c]));
+  const one = (id: string, what: string) => (by.get(id) ? `${lowFirst(by.get(id)!.label || "")} ${what}`.trim() : `no ${what}`);
+  const links = form.contacts.filter((c) => s.links.includes(c.id)).map((c) => c.label || c.value);
+  return upFirst([one(s.email, "email"), one(s.phone, "phone"), links.length ? links.join(", ") : "no links"].join(" · "));
+}
+
+/** "Work email · work phone" for the vCard or the tile (list order). */
+export function setSummary(form: ContactForm, ids: string[], inPickOrder = false): string {
+  const picked = inPickOrder ? ids.map((i) => form.contacts.find((c) => c.id === i)).filter((c): c is FormContact => !!c) : form.contacts.filter((c) => ids.includes(c.id));
+  if (!picked.length) return "Nothing yet";
+  return upFirst(picked.map((c) => lowFirst(`${c.label} ${c.kind === "link" ? "" : c.kind}`.trim() || c.kind)).join(" · "));
+}
+
+/** The Contact tile row: its email, phone, address and links, in that order. */
+export const tileSummary = (form: ContactForm): string => setSummary(form, tileIds(form.picks.tile), true);
+
+/** Address parts: the labels of the six fields, in order. */
+export const ADDRESS_FIELDS: { key: keyof Address; label: string }[] = [
+  { key: "building", label: "Floor, building" }, { key: "street", label: "Street" }, { key: "district", label: "District" },
+  { key: "city", label: "City" }, { key: "postcode", label: "Postcode" }, { key: "country", label: "Country" },
+];

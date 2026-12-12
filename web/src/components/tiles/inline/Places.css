@@ -1,0 +1,11 @@
+/* Three places (lib/tiles-a.ts placesHtml): one bar of years, the names under it, "next" dashed */
+.t-Places .pl-bar { display: flex; gap: 2px; height: 22px; margin-top: auto; flex: none; }
+.t-Places .pl-bar i { min-width: 4px; flex-basis: 0; }
+.t-Places .pl-0 { --pl: var(--t-ring); }
+.t-Places .pl-1 { --pl: var(--t-fg); --plo: .55; }
+.t-Places .pl-2 { --pl: var(--t-ring); --plo: .45; }
+.t-Places .pl-bar i:not(.pl-x) { background: var(--pl); opacity: var(--plo, 1); }
+.t-Places .pl-bar .pl-x { flex: 0 0 18px; border: 2px dashed var(--t-fg); }
+.t-Places .pl { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--step--1); line-height: 1.3; }
+.t-Places .pl li { white-space: nowrap; }
+@container (max-height: 120px) { .t-Places .pl-since { display: none; } }

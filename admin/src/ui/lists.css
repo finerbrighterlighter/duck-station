@@ -1,0 +1,15 @@
+/* Lists (UX redesign 2026-12-03): one search box, a "Filters (n)" disclosure, a hint line. */
+.list-hint { margin: 0 0 10px; max-width: 70ch; }
+.lf { display: grid; gap: 6px; margin-bottom: 10px; justify-items: start; }
+.lf-search { width: 100%; max-width: 640px; }
+.lf-toggle { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.lf-caret { font-size: 11px; }
+.lf-panel { width: 100%; display: grid; gap: 6px; justify-items: start; padding: 8px 10px; border-left: 3px solid var(--navy); background: var(--white); }
+.lf-panel .lf-grid { width: 100%; margin-top: 0; }
+.lf-count { margin: 0 0 6px; }
+.lf-none { margin: 0 0 8px; }
+.list a { min-height: 44px; }
+@media (max-width: 760px) {
+  .lf-search { max-width: none; }
+  .lf-toggle { width: 100%; justify-content: space-between; }
+}

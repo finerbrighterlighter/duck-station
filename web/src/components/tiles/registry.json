@@ -1,0 +1,383 @@
+{
+  "Name": {
+    "sizes": ["wide", "large"],
+    "category": "fun",
+    "live": false,
+    "label": "Name and hidden duck"
+  },
+  "Works": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "professional",
+    "live": false,
+    "label": "Works",
+    "maxCount": {"phone": {"small": 1, "wide": 1, "tall": 2, "large": 4}, "desktop": {"small": 1, "wide": 1, "tall": 3, "large": 6}},
+    "defaultLabel": "Works",
+    "schema": [
+      {"key": "meta", "kind": "bool", "label": "Journal and year", "default": true, "help": "The line under each title."},
+      {"key": "sort", "kind": "select", "label": "Order", "default": "newest", "options": [{"value": "newest", "label": "Newest first"}, {"value": "cited", "label": "Most cited first"}]}
+    ]
+  },
+  "FeaturedPaper": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "professional",
+    "live": false,
+    "label": "Featured paper",
+    "defaultLabel": "Featured paper",
+    "schema": [
+      {"key": "facts", "kind": "bool", "label": "Facts", "default": true, "help": "The 2 facts of the work. Not on small tiles."},
+      {"key": "cited", "kind": "select", "label": "Cited-by line", "default": "", "options": [{"value": "", "label": "Large tiles only"}, {"value": "show", "label": "Tall and large tiles"}, {"value": "hide", "label": "Hide"}]}
+    ]
+  },
+  "Posts": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "personal",
+    "live": false,
+    "label": "Posts",
+    "maxCount": {"phone": {"small": 1, "wide": 2, "tall": 3, "large": 6}, "desktop": {"small": 2, "wide": 4, "tall": 5, "large": 10}},
+    "defaultLabel": "Posts",
+    "schema": [
+      {"key": "meta", "kind": "bool", "label": "Date line", "default": true, "help": "The date under each title."},
+      {"key": "lang", "kind": "select", "label": "Language", "default": "en", "options": [{"value": "en", "label": "English posts"}, {"value": "my", "label": "Burmese posts", "lang": "mm"}]}
+    ]
+  },
+  "NextStop": {
+    "sizes": ["small", "wide"],
+    "category": "personal",
+    "live": true,
+    "label": "Next stop",
+    "flapMax": {"place": 12, "when": 12},
+    "defaultLabel": "Next stop",
+    "schema": [
+      {"key": "date", "kind": "date", "label": "Date", "help": "Empty: the When text shows instead."},
+      {"key": "format", "kind": "select", "label": "Date format", "default": "mon_yyyy", "when": {"date": "*"}, "options": [{"value": "mon_yyyy", "label": "Month and year (JAN 2027)"}, {"value": "dd_mon_yyyy", "label": "Day, month and year (18 JAN 2027)"}, {"value": "countdown", "label": "Countdown (IN 45 DAYS)"}]}
+    ]
+  },
+  "Clock": {
+    "sizes": ["small", "wide", "tall"],
+    "category": "personal",
+    "live": true,
+    "label": "Clock",
+    "defaultLabel": "Time in {city}",
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "flap", "options": [{"value": "flap", "label": "Split-flap", "help": "One cell per character, as a station board."}, {"value": "plain", "label": "Plain text", "help": "The time in large plain type."}]},
+      {"key": "zone", "kind": "timezone", "label": "Time zone", "default": "", "auto": true, "help": "Fixed: a time zone name, for example Europe/Oslo."},
+      {"key": "city", "kind": "text", "label": "City name", "when": {"zone": "*"}, "help": "The {city} in the label. Empty: from the time zone (Oslo)."},
+      {"key": "show_label", "kind": "bool", "label": "Label line", "default": true, "help": "Off: no label above the time."},
+      {"key": "hours", "kind": "select", "label": "Hours", "default": "24", "options": [{"value": "24", "label": "24 hours (14:05)"}, {"value": "12", "label": "12 hours (02:05 PM)"}]},
+      {"key": "date", "kind": "bool", "label": "Date line", "default": false, "help": "The day and date in that city, under the time."},
+      {"key": "offset_from", "kind": "timezone", "label": "Time difference from", "default": "", "help": "Adds “+6 h from <city>” under the time. Empty: no line."},
+      {"key": "offset_city", "kind": "text", "label": "Time difference: city", "when": {"offset_from": "*"}, "help": "Empty: from the time zone (Bangkok)."}
+    ]
+  },
+  "Listening": {
+    "sizes": ["small", "wide"],
+    "category": "fun",
+    "live": true,
+    "label": "Listening",
+    "defaultLabel": "Listening",
+    "liveDot": true,
+    "schema": [
+      {"key": "artist", "kind": "bool", "label": "Artist", "default": true, "help": "The artist after the song title."},
+      {"key": "status_line", "kind": "bool", "label": "Status line", "default": true, "help": "“Playing” or “Last played” under the song."}
+    ]
+  },
+  "WorkingOn": {
+    "sizes": ["small", "wide"],
+    "category": "professional",
+    "live": false,
+    "label": "Working on",
+    "flapMax": {"text": 12},
+    "defaultLabel": "Working on",
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "flap", "options": [{"value": "flap", "label": "Split-flap", "help": "One cell per character, as a station board."}, {"value": "plain", "label": "Plain text", "help": "The same words in large plain type."}]}
+    ]
+  },
+  "Watching": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "fun",
+    "live": true,
+    "label": "Watching (Simkl)",
+    "maxCount": {"phone": {"small": 1, "wide": 2, "tall": 3, "large": 6}, "desktop": {"small": 2, "wide": 4, "tall": 5, "large": 10}},
+    "defaultLabel": "Watching",
+    "liveDot": true,
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "list", "options": [{"value": "list", "label": "List", "help": "Small covers beside their titles."}, {"value": "grid", "label": "Grid", "help": "Covers side by side, each with its title under it."}, {"value": "single", "label": "Single big", "help": "One large cover with its title."}, {"value": "strip", "label": "Strip", "help": "Covers only, side by side in one row; no titles."}]},
+      {"key": "meta", "kind": "bool", "label": "Details line", "default": true, "help": "The episode or chapter line under each title. Not in the Strip view."}
+    ]
+  },
+  "Reading": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "fun",
+    "live": true,
+    "label": "Reading",
+    "maxCount": {"phone": {"small": 1, "wide": 2, "tall": 3, "large": 6}, "desktop": {"small": 2, "wide": 4, "tall": 5, "large": 10}},
+    "defaultLabel": "Reading",
+    "liveDot": true,
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "list", "options": [{"value": "list", "label": "List", "help": "Small covers beside their titles."}, {"value": "grid", "label": "Grid", "help": "Covers side by side, each with its title under it."}, {"value": "single", "label": "Single big", "help": "One large cover with its title."}, {"value": "strip", "label": "Strip", "help": "Covers only, side by side in one row; no titles."}]},
+      {"key": "meta", "kind": "bool", "label": "Details line", "default": true, "help": "The episode or chapter line under each title. Not in the Strip view."},
+      {"key": "sources", "kind": "checks", "label": "Sources", "default": ["manga", "books", "audiobooks"], "options": [{"value": "manga", "label": "Manga"}, {"value": "books", "label": "Books"}, {"value": "audiobooks", "label": "Audiobooks"}], "help": "Manga, books and audiobooks in one list, newest first, each marked with its type."}
+    ]
+  },
+  "Photos": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "fun",
+    "live": true,
+    "label": "Photos (Unsplash)",
+    "maxCount": {"phone": {"small": 1, "wide": 2, "tall": 2, "large": 4}, "desktop": {"small": 1, "wide": 3, "tall": 3, "large": 6}},
+    "defaultLabel": "Photos",
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "grid", "options": [{"value": "grid", "label": "Grid", "help": "Covers side by side, each with its title under it."}, {"value": "list", "label": "List", "help": "Small covers beside their titles."}, {"value": "single", "label": "Single big", "help": "One large cover with its title."}, {"value": "strip", "label": "Strip", "help": "Covers only, side by side in one row; no titles."}]},
+      {"key": "meta", "kind": "bool", "label": "Details line", "default": true, "help": "The place or month under each photo. Not in the Strip view."}
+    ]
+  },
+  "Duck": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "fun",
+    "live": false,
+    "label": "Duck"
+  },
+  "MyPhoto": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "fun",
+    "live": false,
+    "label": "My photo"
+  },
+  "Unsplash": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "fun",
+    "live": false,
+    "label": "Unsplash"
+  },
+  "Text": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "personal",
+    "live": false,
+    "label": "Text",
+    "schema": [
+      {"key": "heading", "group": "look", "kind": "select", "label": "Title size", "default": "auto", "options": [{"value": "auto", "label": "Automatic"}, {"value": "small", "label": "Small"}, {"value": "big", "label": "Big"}]},
+      {"key": "align", "group": "look", "kind": "select", "label": "Alignment", "default": "left", "options": [{"value": "left", "label": "Left"}, {"value": "centre", "label": "Centre"}]},
+      {"key": "valign", "group": "look", "kind": "select", "label": "Vertical position", "default": "centre", "options": [{"value": "top", "label": "Top"}, {"value": "centre", "label": "Centre"}, {"value": "bottom", "label": "Bottom"}]},
+      {"key": "style", "group": "look", "kind": "select", "label": "Style", "default": "text", "help": "Big number: the title is a large figure (120+) and the text its label.", "options": [{"value": "text", "label": "Text"}, {"value": "number", "label": "Big number"}]}
+    ]
+  },
+  "Cities": {
+    "sizes": ["wide", "tall", "large"],
+    "category": "personal",
+    "live": true,
+    "label": "Three cities",
+    "defaultLabel": "Three cities",
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "flap", "options": [{"value": "flap", "label": "Split-flap", "help": "One cell per character, as a station board."}, {"value": "plain", "label": "Plain text", "help": "The times in plain mono type."}]},
+      {"key": "zone1", "kind": "timezone", "label": "City 1", "default": "Asia/Yangon", "help": "Time zone name, for example Europe/Oslo."},
+      {"key": "city1", "kind": "text", "label": "City 1: name", "help": "Empty: from the time zone (Bangkok)."},
+      {"key": "zone2", "kind": "timezone", "label": "City 2", "default": "Asia/Bangkok", "help": "Time zone name, for example Europe/Oslo."},
+      {"key": "city2", "kind": "text", "label": "City 2: name", "help": "Empty: from the time zone (Bangkok)."},
+      {"key": "zone3", "kind": "timezone", "label": "City 3", "default": "Europe/Oslo", "city": "Trondheim", "none": true, "help": "Time zone name, for example Europe/Oslo. Type none for 2 cities."},
+      {"key": "city3", "kind": "text", "label": "City 3: name", "help": "Empty: from the time zone (Bangkok)."},
+      {"key": "hours", "kind": "select", "label": "Hours", "default": "24", "options": [{"value": "24", "label": "24 hours (14:05)"}, {"value": "12", "label": "12 hours (02:05 PM)"}]},
+      {"key": "offsets", "kind": "bool", "label": "UTC offsets", "default": false, "help": "“UTC+6:30” under each city name."}
+    ]
+  },
+  "Countdown": {
+    "sizes": ["small", "wide"],
+    "category": "personal",
+    "live": true,
+    "label": "Countdown",
+    "flapMax": {"today": 12, "after_text": 12, "count_text": 12},
+    "liveDot": true,
+    "defaultLabel": "Days to go",
+    "schema": [
+      {"key": "date", "kind": "date", "label": "Date", "help": "The day to count to. The count turns over at midnight UTC."},
+      {"key": "today", "kind": "text", "label": "Text on the day", "default": "TODAY", "help": "At most 12 characters on the split-flap."},
+      {"key": "after", "kind": "select", "label": "After the day", "default": "text", "options": [{"value": "text", "label": "Show a text (ARRIVED)"}, {"value": "date", "label": "Show the date (18 JAN 2027)"}, {"value": "hide", "label": "Hide the tile"}, {"value": "count", "label": "Count up (DAY 43)"}]},
+      {"key": "after_text", "kind": "text", "label": "Text after the day", "default": "ARRIVED", "when": {"after": "text"}, "help": "At most 12 characters on the split-flap."},
+      {"key": "count_text", "kind": "text", "label": "Count text", "default": "DAY {n}", "when": {"after": "count"}, "help": "{n} is the day number, from day 1. At most 12 characters."},
+      {"key": "count_sub", "kind": "text", "label": "Line under the count", "when": {"after": "count"}, "help": "For example “in Trondheim”. Empty: no line."},
+      {"key": "count_label", "kind": "text", "label": "Label after the day", "when": {"after": "count"}, "help": "For example “Trondheim”. Empty: the label stays."}
+    ]
+  },
+  "Daylight": {
+    "sizes": ["small", "wide", "tall"],
+    "category": "fun",
+    "live": true,
+    "label": "Daylight",
+    "defaultLabel": "Daylight in {place}",
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "compact", "options": [{"value": "compact", "label": "Compact", "help": "Day length, sunrise and sunset."}, {"value": "bar", "label": "With a day bar", "help": "Adds a bar of the 24 hours with the daylight part filled."}]},
+      {"key": "place", "kind": "text", "label": "Place name", "default": "Trondheim", "help": "The {place} in the label."},
+      {"key": "lat", "kind": "number", "label": "Latitude", "default": 63.43, "min": -90, "max": 90, "help": "Degrees north (south is negative), for example 63.43."},
+      {"key": "lon", "kind": "number", "label": "Longitude", "default": 10.4, "min": -180, "max": 180, "help": "Degrees east (west is negative), for example 10.40."},
+      {"key": "zone", "kind": "timezone", "label": "Time zone", "default": "Europe/Oslo", "help": "Time zone name, for example Europe/Oslo."}
+    ]
+  },
+  "CitedBy": {
+    "sizes": ["small", "wide"],
+    "category": "professional",
+    "live": false,
+    "label": "Cited by",
+    "defaultLabel": "Cited by",
+    "schema": [
+      {"key": "scope", "kind": "select", "label": "Works counted", "default": "all", "options": [{"value": "all", "label": "All works"}, {"value": "first", "label": "First-author works only"}]},
+      {"key": "href", "kind": "url", "label": "Link", "help": "Empty: your OpenAlex page. Or an https:// link or an address such as /works/."}
+    ]
+  },
+  "WorkHours": {
+    "sizes": ["small", "wide", "large"],
+    "category": "professional",
+    "live": true,
+    "label": "Working hours",
+    "defaultLabel": "Working hours in {city}",
+    "liveDot": true,
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "clock", "options": [{"value": "clock", "label": "Clock", "help": "Place, time on split-flaps, status and the day drum."}, {"value": "bar", "label": "Day bar", "help": "Status, time and a 24 h bar with the working hours."}, {"value": "compact", "label": "Compact", "help": "Status, time and a thin bar."}]},
+      {"key": "day_bar", "kind": "bool", "label": "Day drum", "default": true, "when": {"view": "clock"}, "help": "The hours around now: work, sunlight, events. Hidden on short tiles."},
+      {"key": "ticks", "kind": "bool", "label": "Quarter-day ticks", "default": false, "help": "Marks and labels at 00, 06, 12 and 18 on the day bar."},
+      {"key": "next", "kind": "bool", "label": "Next working time", "default": true, "help": "After the status: “2 h to go.”, “Back 13:00.” or “Back Monday 09:00.”"},
+      {"key": "text_work", "kind": "text", "label": "Text at work", "default": "", "placeholder": "At work.", "help": "Empty: the text in Settings, Working hours."},
+      {"key": "text_break", "kind": "text", "label": "Text on the break", "default": "", "placeholder": "On a break."},
+      {"key": "text_before", "kind": "text", "label": "Text before work", "default": "", "placeholder": "Not yet at work."},
+      {"key": "text_after", "kind": "text", "label": "Text after work", "default": "", "placeholder": "Done for the day."},
+      {"key": "text_off", "kind": "text", "label": "Text on days off", "default": "", "placeholder": "Day off."},
+      {"key": "text_holiday", "kind": "text", "label": "Text on public holidays", "default": "", "placeholder": "Public holiday."},
+      {"key": "text_away", "kind": "text", "label": "Text while away", "default": "", "placeholder": "Away."}
+    ]
+  },
+  "TopArtist": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "fun",
+    "live": true,
+    "label": "Top artist",
+    "defaultLabel": "Most played this {period}",
+    "liveDot": true,
+    "schema": [
+      {"key": "view", "kind": "view", "label": "View", "default": "single", "options": [{"value": "single", "label": "Single", "help": "The most played artist's name, big."}, {"value": "list", "label": "List", "help": "The most played artists in order, one per line."}]},
+      {"key": "period", "kind": "select", "label": "Period", "default": "week", "options": [{"value": "week", "label": "This week"}, {"value": "month", "label": "This month"}, {"value": "year", "label": "This year"}], "help": "The time span to count."},
+      {"key": "length", "kind": "number", "label": "Artists in the list", "default": 5, "min": 1, "max": 5, "when": {"view": "list"}, "help": "1 to 5. 1 shows the top artist's name big, as the Single view."},
+      {"key": "count", "kind": "bool", "label": "Play count", "default": true, "help": "“40 plays” with each name."},
+      {"key": "flap", "kind": "bool", "label": "Split-flap", "default": false, "help": "Single view: the name on split-flap cells, up to 12 characters."},
+      {"key": "image", "kind": "bool", "label": "Artist image", "default": true, "help": "Single view: the artist's image beside the name, on wide and large tiles."}
+    ]
+  },
+  "Authorship": {
+    "sizes": ["wide", "large"],
+    "category": "professional",
+    "live": false,
+    "label": "Authorship",
+    "defaultLabel": "Authorship",
+    "schema": [
+      {"key": "scope", "kind": "select", "label": "Works counted", "default": "all", "options": [{"value": "all", "label": "All works"}, {"value": "papers", "label": "Papers only", "help": "Not talks, posters or reports."}]}
+    ]
+  },
+  "CiteYears": {
+    "sizes": ["wide", "large"],
+    "category": "professional",
+    "live": false,
+    "label": "Citations by year",
+    "defaultLabel": "Citations by year",
+    "schema": [
+      {"key": "span", "kind": "select", "label": "Years shown", "default": "8", "options": [{"value": "5", "label": "Last 5 years"}, {"value": "8", "label": "Last 8 years"}, {"value": "all", "label": "All years", "help": "A wide tile shows 8 at most."}]},
+      {"key": "href", "kind": "url", "label": "Link", "help": "Empty: your OpenAlex page. Or an https:// link or an address such as /works/."}
+    ]
+  },
+  "Ielts": {
+    "sizes": ["wide", "large"],
+    "category": "professional",
+    "live": false,
+    "label": "IELTS",
+    "defaultLabel": "IELTS",
+    "schema": []
+  },
+  "GitHub": {
+    "sizes": ["small", "wide", "tall", "large"],
+    "category": "professional",
+    "live": false,
+    "label": "GitHub",
+    "defaultLabel": "GitHub",
+    "schema": [
+      {"key": "show", "kind": "view", "label": "View", "default": "featured", "options": [{"value": "featured", "label": "Featured repo", "help": "One repo you choose: name, description, language, stars and last push."}, {"value": "list", "label": "Repo list", "help": "The repos in Settings › GitHub, in order."}, {"value": "latest", "label": "Latest repo", "help": "Your newest public repo, by last push or by creation."}, {"value": "activity", "label": "Activity", "help": "Public pushes per week, the last 12 weeks."}]},
+      {"key": "repo", "kind": "text", "label": "Repo", "when": {"show": "featured"}, "help": "owner/name, for example finerbrighterlighter/hugo_between. Empty: the first repo in Settings › GitHub."},
+      {"key": "latest_by", "kind": "select", "label": "Newest by", "default": "pushed", "when": {"show": "latest"}, "options": [{"value": "pushed", "label": "Last push"}, {"value": "created", "label": "Creation date"}]}
+    ]
+  },
+  "Collab": {
+    "sizes": ["small", "wide"],
+    "category": "professional",
+    "live": false,
+    "label": "Collaborators",
+    "defaultLabel": "Collaborators",
+    "schema": []
+  },
+  "Aurora": {
+    "sizes": ["small"],
+    "category": "fun",
+    "live": true,
+    "label": "Aurora verdict",
+    "defaultLabel": "Aurora tonight",
+    "schema": []
+  },
+  "Blood": {
+    "sizes": ["small"],
+    "category": "personal",
+    "live": false,
+    "label": "Blood donations",
+    "defaultLabel": "Blood",
+    "schema": []
+  },
+  "NextH": {
+    "sizes": ["small", "wide"],
+    "category": "professional",
+    "live": false,
+    "label": "Next h",
+    "defaultLabel": "h-index",
+    "schema": []
+  },
+  "Watch": {
+    "sizes": ["small", "wide"],
+    "category": "fun",
+    "live": false,
+    "label": "Watch of the day",
+    "defaultLabel": "On the wrist (probably)",
+    "schema": []
+  },
+  "Ord": {
+    "sizes": ["small", "wide"],
+    "category": "fun",
+    "live": false,
+    "label": "Dagens ord",
+    "defaultLabel": "Dagens ord",
+    "schema": []
+  },
+  "Places": {
+    "sizes": ["wide"],
+    "category": "personal",
+    "live": false,
+    "label": "Three places",
+    "defaultLabel": "Where I have lived",
+    "schema": []
+  },
+  "Quack": {
+    "sizes": ["small", "wide"],
+    "category": "fun",
+    "live": false,
+    "label": "Quack button",
+    "defaultLabel": "Say hello",
+    "schema": [
+      {"key": "valign", "group": "look", "kind": "select", "label": "Vertical position", "default": "bottom", "options": [{"value": "top", "label": "Top"}, {"value": "centre", "label": "Centre"}, {"value": "bottom", "label": "Bottom"}]}
+    ]
+  },
+  "Climates": {"sizes": ["wide"], "category": "personal", "live": true, "label": "Two climates", "defaultLabel": "Two climates"},
+  "LightsOut": {"sizes": ["small", "wide"], "category": "fun", "live": true, "label": "Lights out (F1)", "defaultLabel": "Lights out", "schema": [{"key": "time", "kind": "select", "label": "Time shown", "default": "visitor", "options": [{"value": "visitor", "label": "The visitor's own time"}, {"value": "base", "label": "Your time (Based in)"}], "help": "Visitor time: the visitor's browser counts. Your time: the server counts."}]},
+  "MlbTeam": {"sizes": ["small", "wide"], "category": "fun", "live": true, "label": "MLB team", "defaultLabel": "{team}", "schema": [{"key": "team", "kind": "select", "label": "Team", "default": "LAD", "options": [{"value": "ATH", "label": "Athletics (ATH)"}, {"value": "ATL", "label": "Braves (ATL)"}, {"value": "AZ", "label": "D-backs (AZ)"}, {"value": "BAL", "label": "Orioles (BAL)"}, {"value": "BOS", "label": "Red Sox (BOS)"}, {"value": "CHC", "label": "Cubs (CHC)"}, {"value": "CIN", "label": "Reds (CIN)"}, {"value": "CLE", "label": "Guardians (CLE)"}, {"value": "COL", "label": "Rockies (COL)"}, {"value": "CWS", "label": "White Sox (CWS)"}, {"value": "DET", "label": "Tigers (DET)"}, {"value": "HOU", "label": "Astros (HOU)"}, {"value": "KC", "label": "Royals (KC)"}, {"value": "LAA", "label": "Angels (LAA)"}, {"value": "LAD", "label": "Dodgers (LAD)"}, {"value": "MIA", "label": "Marlins (MIA)"}, {"value": "MIL", "label": "Brewers (MIL)"}, {"value": "MIN", "label": "Twins (MIN)"}, {"value": "NYM", "label": "Mets (NYM)"}, {"value": "NYY", "label": "Yankees (NYY)"}, {"value": "PHI", "label": "Phillies (PHI)"}, {"value": "PIT", "label": "Pirates (PIT)"}, {"value": "SD", "label": "Padres (SD)"}, {"value": "SEA", "label": "Mariners (SEA)"}, {"value": "SF", "label": "Giants (SF)"}, {"value": "STL", "label": "Cardinals (STL)"}, {"value": "TB", "label": "Rays (TB)"}, {"value": "TEX", "label": "Rangers (TEX)"}, {"value": "TOR", "label": "Blue Jays (TOR)"}, {"value": "WSH", "label": "Nationals (WSH)"}], "help": "Wins and losses, division place and last result. Winter: days to spring training."}]},
+  "Kroner": {"sizes": ["small"], "category": "personal", "live": true, "label": "Kroner and baht", "defaultLabel": "Kroner and baht"},
+  "AirToday": {"sizes": ["small"], "category": "personal", "live": true, "label": "Air today", "defaultLabel": "Air today"},
+  "PhotoReach": {"sizes": ["small"], "category": "fun", "live": true, "label": "Photo reach (Unsplash)", "defaultLabel": "Photo reach"},
+  "NewPaper": {"sizes": ["wide"], "category": "professional", "live": true, "label": "New in my field", "defaultLabel": "New in my field"},
+  "Bots": {"sizes": ["small"], "category": "fun", "live": true, "label": "Bots turned away", "defaultLabel": "Bots turned away"},
+  "Contact": {"sizes": ["small", "wide", "tall", "large"], "category": "personal", "live": false, "label": "Contact", "defaultLabel": "Contact me",
+    "schema": [
+      {"key": "show", "kind": "checks", "label": "Shows", "default": ["email", "phone", "address", "link"],
+       "options": [{"value": "email", "label": "Email"}, {"value": "phone", "label": "Phone"}, {"value": "address", "label": "Address"}, {"value": "link", "label": "Link"}],
+       "help": "Tick what this tile shows. Settings › Contacts › Contact tile picks each entry."}
+    ]}
+}

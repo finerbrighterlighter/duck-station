@@ -1,0 +1,67 @@
+---
+/**
+ * Top bar (mockups/pages.css): the house style lockup on the left, section nav on the right.
+ * The current section gets aria-current="page" and a red underline.
+ * tone "home" (v3 home pages): a taller bar, bold nav links without underlines.
+ * Its colour follows the first block under it (styles/base.css "Block tones").
+ *
+ * Localisation S5: the links come from the registry and the catalog. Works and Posts lead to
+ * the page language's own copies when it has them (i18n/versions.ts), else to the default
+ * language's (hreflang set); CV is English only. Then one link per other enabled language
+ * that has a home (its native name, lang and hreflang): on the default language's pages the
+ * others ("မြန်မာ" while Burmese is on), on another language's pages the default home first.
+ *
+ * Lockup (owner, 2026-12-07): every page shows the house style lockup (lib/lockup.ts); phones show
+ * its logo duck alone. The mascot stays in the page content and the footer, never in the bar.
+ * The bar writes only the fallback <img> (the colour navy lockup). After the build, the head-tone
+ * integration adds the <source> list for the page's first-block tone (lib/lockup.ts withBarMarks).
+ */
+import { loadAll } from "../lib/pb";
+import { LOCKUP_BOX, LOCKUP_NAVY } from "../lib/lockup";
+import { t } from "../i18n/catalog";
+import { defaultLanguage, language, languages, prefixPath } from "../i18n/languages";
+import { hasPage, homeOf, localUrl } from "../i18n/versions";
+interface Props {
+  lang?: string;
+  tone?: "home";
+  /** Layouts where the lockup hides (the home Name tile already shows the name). */
+  brandOff?: string[];
+}
+const { lang: html = "en", tone, brandOff = [] } = Astro.props;
+const path = Astro.url.pathname;
+const site = await loadAll();
+const main = defaultLanguage(site.settings);
+const lang = language(site.settings, html) ?? main;
+type Item = { href: string; label: string; match: string | null; lang?: string; hreflang?: string };
+const section = (p: string, key: "nav.works" | "nav.posts"): Item => {
+  const u = localUrl(site, lang, p);
+  return { href: u.href, label: t(lang, key), match: u.href, hreflang: u.own ? undefined : main.hreflang };
+};
+const switches: Item[] = languages(site.settings)
+  .filter((l) => l.id !== lang.id && (l.default || hasPage(site, l, "/")))
+  .map((l) => ({ href: prefixPath(l), label: l.native, match: null, lang: l.hreflang, hreflang: l.hreflang }));
+const items: Item[] = [
+  section("/works/", "nav.works"),
+  section("/posts/", "nav.posts"),
+  { href: "/cv/", label: t(lang, "nav.cv"), match: "/cv/" },
+  ...switches,
+];
+const home = homeOf(site, lang);
+---
+<header class:list={["bar", tone && `bar-${tone}`, brandOff.includes("desktop") && "brand-off-d", brandOff.includes("phone") && "brand-off-p"]}>
+  <a class="home lockup" href={home} aria-label={t(lang, "bar.home")}>
+    <picture data-bar-mark>
+      <img src={LOCKUP_NAVY} alt={t("en", "site.name")} lang="en" width={LOCKUP_BOX.width} height={LOCKUP_BOX.height} />
+    </picture>
+  </a>
+  <nav aria-label={t(lang, "bar.nav")}>
+    {items.map((it) => (
+      <a
+        href={it.href}
+        lang={it.lang}
+        hreflang={it.hreflang}
+        aria-current={it.match && path.startsWith(it.match) ? "page" : undefined}
+      >{it.label}</a>
+    ))}
+  </nav>
+</header>

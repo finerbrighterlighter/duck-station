@@ -1,0 +1,16 @@
+/* IELTS (lib/hugo-tiles.ts ieltsHtml): one row per skill on the 0-9 scale; positions in percent */
+.t-Ielts .ie { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-evenly; }
+.t-Ielts .ie-r { flex: 1 1 0; max-height: 44px; min-height: 0; line-height: 1.1; display: grid; grid-template-columns: 5.6em 1fr; align-items: center; gap: 8px; font-size: 13px; }
+.t-Ielts .ie-t { position: relative; height: 100%; margin: 0 6px; background: linear-gradient(var(--t-rule), var(--t-rule)) 0 50% / 100% 1px no-repeat; }
+.t-Ielts .ie-t > * { position: absolute; top: 50%; }
+.t-Ielts .ie-w { height: 2px; margin-top: -1px; background: var(--t-fg); opacity: .6; }
+.t-Ielts .ie-x { height: 60%; max-height: 18px; transform: translateY(-50%); border: 1px solid var(--t-fg); background: var(--t-rule); box-sizing: border-box; }
+.t-Ielts .ie-m { width: 2px; height: 60%; max-height: 18px; margin-left: -1px; transform: translateY(-50%); background: var(--t-fg); }
+.t-Ielts .ie b { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--t-ring); opacity: .45; transform: translateY(calc(var(--o) * 4px)); }
+.t-Ielts .ie b.ls { width: 10px; height: 10px; margin: -5px 0 0 -5px; opacity: 1; }
+.t-Ielts .ie b.rt { width: 10px; height: 10px; margin: -5px 0 0 -5px; opacity: 1; background: var(--t-bg); box-shadow: inset 0 0 0 2px var(--t-ring); }
+.t-Ielts .ie-a { flex: none; height: 1.3em; font-family: var(--mono); font-size: 11px; opacity: .8; }
+.t-Ielts .ie-a .ie-t { background: none; }
+.t-Ielts .ie-a span span { transform: translate(-50%, -50%); }
+.t-Ielts .ie-none { flex: none; }
+.t-Ielts .s-large .ie-r { font-size: var(--step--1); }

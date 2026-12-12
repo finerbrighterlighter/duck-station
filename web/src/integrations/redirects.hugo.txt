@@ -1,0 +1,42 @@
+# Lines copied from hugo_between static/_redirects (Task 8). The build appends
+# the redirects collection after them. Cloudflare and wrangler apply the first match.
+
+# Section feeds that briefly existed; the one real feed is /index.xml.
+/posts/index.xml /index.xml 301
+/works/index.xml /index.xml 301
+
+# Old transcript PDFs now sit behind the protected-document pages.
+/general/msc_transcript_htunteza.pdf /general/msc-transcript/ 301
+/general/bds_transcript_htunteza.pdf /general/bds-transcript/ 301
+
+# Older site layouts that Google still crawls (Search Console 404s, 2026-11-09):
+# PDFs lived under /assets/docs/, the CV sat directly in /general/, and one post
+# had no /posts/ prefix.
+/assets/docs/* /docs/:splat 301
+/general/cv_htunteza.pdf /general/cv/cv_htunteza.pdf 301
+/260515-opencode-librarian-system/* /posts/260515-Opencode-Librarian-System/:splat 301
+/260515-Opencode-Librarian-System/* /posts/260515-Opencode-Librarian-System/:splat 301
+
+# Netlify, the previous host, matched paths case-insensitively and 301ed these
+# mixed-case post URLs to lowercase, so the lowercase forms are the ones out in
+# the wild. Cloudflare matches case-sensitively; send them to the real pages.
+/posts/260515-opencode-librarian-system/* /posts/260515-Opencode-Librarian-System/:splat 301
+/posts/i_was_a_dentist/* /posts/I_was_a_dentist/:splat 301
+/posts/dschc/* /posts/DScHc/:splat 301
+
+# Not from hugo_between: old addresses that 404 on the Hugo site (docs/url-contract.md
+# audit), added before the switch (crossover plan C4, 2026-12-05).
+# /blood-records/ was a hugo_console page; its images moved into /blood/.
+# /assets/general/* is where the old GitHub Pages site linked the profile files.
+/blood-records /blood/ 301
+/blood-records/ /blood/ 301
+/assets/general/* /general/:splat 301
+
+# Old /general/ files that no page links (audit B-T8, owner 2026-12-08). The files stay in the
+# build (the URL contract); the rules go first, so a visitor gets the current file.
+# scrobbling.gif was the Last.fm widget image (Last.fm retired 2026-11-26).
+/general/duck_mascot.png /duck_mascot.svg 301
+/general/duck_mascot.webp /duck_mascot.svg 301
+/general/duck_mascot.svg /duck_mascot.svg 301
+/general/duck_quack.mp3 /sounds/duck_quack.mp3 301
+/general/scrobbling.gif /about/ 301

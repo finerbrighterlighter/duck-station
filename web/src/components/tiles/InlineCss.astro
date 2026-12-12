@@ -1,0 +1,21 @@
+---
+/**
+ * The CSS of one tile type, inline, once per page (plan 2026-12-05-hugo-tiles H12; lib/inline-css.ts).
+ * Nothing when the page has no tile of that type; the admin board reads the same files
+ * (admin/vite.config.ts virtual:site-tile-css).
+ * `base`: a block that several types share (inline/_feed.css, streamline F13), also once per page,
+ * in the same <style> before the first type that names it.
+ */
+import { miniCss } from "../../lib/inline-css";
+const files = import.meta.glob<string>("./inline/*.css", { query: "?raw", import: "default", eager: true });
+interface Props { type: string; base?: string }
+const { type, base } = Astro.props;
+const seen: Set<string> = ((Astro.locals as any).__htbInlineCss ??= new Set<string>());
+const once = (name?: string) => {
+  if (!name || seen.has(name)) return "";
+  seen.add(name);
+  return miniCss(files[`./inline/${name}.css`] ?? "");
+};
+const css = once(base) + once(type);
+---
+{css && <style is:inline set:html={css} />}

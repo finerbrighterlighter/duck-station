@@ -1,0 +1,104 @@
+# Cloudflare Workers static-assets headers (Task 8). Astro copies this file into
+# dist/; Cloudflare (and wrangler dev on the beta) apply it and do not serve it.
+# Source: hugo_between static/_headers. Changes for the beta:
+#   caching      Astro writes hashed assets to /_astro/; Hugo's `_hu_` image
+#                rules are gone.
+#
+# Matching rules worth knowing:
+# - A header set by several matching rules is joined with a comma, so a more
+#   specific rule detaches the broader Cache-Control (`! Cache-Control`) first.
+#
+# Enforced CSP. No 'unsafe-inline' for scripts: every script is an external file, except the
+# exhibition gate on the home page, allowed by its hash (web/src/lib/exhibition-gate.ts).
+#   script-src  self + GoatCounter + Mermaid ESM from jsDelivr (path-scoped)
+#   style-src   'unsafe-inline' stays: KaTeX inline style attrs, Mermaid <style> in SVG
+#   font-src    self (all fonts are self-hosted under /fonts/)
+#   connect-src self (/now.json on the beta) + now.htunteza.com (now.json on oslo; the live
+#               tiles call no other API) + OpenAlex, GitHub + doi.org content negotiation
+#               (redirects to Crossref/DataCite/mEDRA) + analytics
+#   frame-src   blob: for the protected-document PDF iframe
+#   img-src     https: because cover images come from other CDNs
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-lYVXFSUtosC35OPw0B3iBuf8E4mzmR+sCvRJGGZuhzQ=' https://gc.zgo.at https://cdn.jsdelivr.net/npm/mermaid@11/; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://now.htunteza.com https://api.github.com https://api.openalex.org https://doi.org https://api.crossref.org https://data.crossref.org https://api.datacite.org https://data.datacite.org https://data.medra.org https://gc.zgo.at https://stats.htunteza.com; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; manifest-src 'self'
+
+# Cloudflare sends bare text/plain, which shows the Burmese in llms.txt as
+# mojibake.
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+
+# The Worker drops the charset on these too (2026-12-03 comparison).
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/*.vcf
+  Content-Type: text/x-vcard; charset=utf-8
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=3600
+
+# Live tile data (py/htb/now.py rewrites it every 5 minutes; a symlink in each release)
+/now.json
+  Cache-Control: public, max-age=60
+
+# Data for the feeds collector on oslo (github-list.json); no page loads it
+/data/*
+  X-Robots-Tag: noindex
+
+# The duck_exhibition exhibition (ops/sync_exhibition.py); file names carry no hash
+/exhibition/*
+  Cache-Control: public, max-age=3600
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+# Duck screensaver showcase (ops/sync_screens.py writes this block; files from duck_screens).
+# Its own CSP: one inline script, allowed by hash; no third-party host.
+# animation-csp-begin
+/animation
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vUZyGRlaeDSHNXVLGTlmU91qHRB1aghkXGS2jQFrA+w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
+  Cache-Control: public, max-age=3600
+
+/animation.html
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vUZyGRlaeDSHNXVLGTlmU91qHRB1aghkXGS2jQFrA+w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
+  Cache-Control: public, max-age=3600
+
+/animation/*
+  Cache-Control: public, max-age=3600
+# animation-csp-end
+
+/general/cv/*
+  Cache-Control: public, max-age=86400
+
+/general/cv_short/*
+  Cache-Control: public, max-age=86400
+
+# Protected documents: the PIN gate is a deterrent, not access control.
+/general/documents/d6e5609a2d5acdbcd5627a56cdb2ea50.pdf
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, noarchive, nosnippet
+
+/general/documents/7bc4ddb932d5a4c51da057b82c090cc7.pdf
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, noarchive, nosnippet
+
+/general/documents/f352169ae815889e3481d279c88d2f66.pdf
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, noarchive, nosnippet
+
+/general/documents/4ad88c41e7c43a11d646f51448fbe218.pdf
+  Cache-Control: private, no-store
+  X-Robots-Tag: noindex, noarchive, nosnippet

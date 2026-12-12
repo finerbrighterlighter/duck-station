@@ -1,0 +1,15 @@
+---
+/** /<prefix>/works/: the works list (chrome only; the works stay English, R13) in every enabled language that has it (i18n/routes.ts); template works/index.astro (localisation S5). */
+import Page from "../../../templates/works/index.astro";
+import { loadAll } from "../../../lib/pb";
+import { routesFor } from "../../../i18n/routes";
+import type { Language } from "../../../i18n/languages";
+
+export async function getStaticPaths() {
+  return routesFor(await loadAll(), "/works/");
+}
+
+const site = await loadAll();
+const { language } = Astro.props as { language: Language };
+---
+<Page lang={language} site={site} />

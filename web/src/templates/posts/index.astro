@@ -1,0 +1,145 @@
+---
+/**
+ * Posts list template (mockup posts.html; localisation S5: any language). Routes:
+ * pages/posts/index.astro and pages/[locale]/posts/index.astro (a language with listed posts).
+ * A tile wall of the language's posts, newest first.
+ *   - The newest post (by real date) is the large yellow tile with a red dot, first on the wall.
+ *   - Year rows: a year with two or more posts starts with a full-width year heading;
+ *     a year with one post gets no heading row: its tile carries the year and joins
+ *     the row before it, so the wall has no near-empty rows. Another language writes its
+ *     years and dates in its own digits (i18n/format.ts, L8).
+ *   - Filters (posts-filter.js; hidden without JS): All and the kinds; the default language's
+ *     list adds Burmese (lib/posts.ts postFilters). ?kind=<key> selects one on load.
+ *   - Another language's list links to the full (English) list under its heading.
+ * Private posts are left out.
+ */
+import Base from "../../layouts/Base.astro";
+import type { Post, Site } from "../../lib/pb";
+import { clip, isBurmese, kindLabel, listed, postFilters, postIsBurmese, when, yearLabel } from "../../lib/posts";
+import { has, t } from "../../i18n/catalog";
+import { formatYear } from "../../i18n/format";
+import { defaultLanguage, type Language } from "../../i18n/languages";
+import { pageVersions } from "../../i18n/versions";
+
+interface Props { lang: Language; site: Site }
+const { lang, site } = Astro.props;
+const main = defaultLanguage(site.settings);
+const posts = listed(site, lang.id);
+const feature = posts[0]; // newest post by real date, any kind
+const rest = posts.filter((p) => p !== feature);
+const filters = postFilters(lang, site.settings).filter((f) => lang.default || f.key === "all" || !f.lang);
+
+const year = (p: Post) => (lang.default || (p as any).archive || !p.date ? yearLabel(p, lang) : formatYear(p.date, lang));
+const groups: { year: string; posts: Post[] }[] = [];
+for (const p of rest) {
+  const y = year(p);
+  const g = groups.at(-1);
+  if (g && g.year === y) g.posts.push(p);
+  else groups.push({ year: y, posts: [p] });
+}
+
+const SHADES = ["n", "", "w", ""];
+let n = 0;
+const shade = () => SHADES[n++ % SHADES.length];
+// Burmese titles on the default language's list (archive posts) carry lang="my"
+const titleLang = (p: Post) => (lang.default && isBurmese(p.title) ? "my" : undefined);
+const kind = (p: Post) => kindLabel(p, lang, site.settings);
+const date = (p: Post) => when(p, false, lang);
+const description = lang.default || has(lang, "posts.description") ? t(lang, "posts.description") : undefined;
+---
+<Base
+  title={t(lang, "posts.title")}
+  description={description}
+  lang={lang.hreflang}
+  versions={pageVersions(site, "/posts/")}
+>
+  <section class="head on-dark" data-head="navy">
+    <h1>{t(lang, "posts.title")}</h1>
+    {description && <p>{description}</p>}{!lang.default && <p><a href="/posts/" hreflang={main.hreflang} lang={main.hreflang}>{t(lang, "posts.all_in_english")}</a></p>}
+    <div class="filters" role="group" aria-label={t(lang, "posts.filters")} hidden>
+      {filters.map((f, i) => (
+        <button type="button" data-filter={f.key} aria-pressed={i === 0 ? "true" : "false"} lang={f.lang}>{f.label}</button>
+      ))}
+    </div>
+  </section>
+
+  <div class="wall" id="wall">
+    {feature && (
+      <a class="t feat" href={feature.url} data-kind={feature.kind} data-mm={postIsBurmese(feature) ? "1" : undefined}>
+        <span class="kind"><span class="new" aria-hidden="true"></span>{t(lang, "posts.newest", { kind: kind(feature) })}</span>
+        <h2 lang={titleLang(feature)}>{feature.title}</h2>
+        {feature.summary && <p lang={lang.default && isBurmese(feature.summary) ? "my" : undefined}>{clip(feature.summary, 140)}</p>}
+        <span class="when">{date(feature)}</span>
+      </a>
+    )}
+    {groups.map((g, gi) => (
+      <>
+        {g.posts.length > 1 && gi > 0 && <h2 class="year" data-year={g.year}>{g.year}</h2>}
+        {g.posts.map((p) => (
+          <a class:list={["t", shade(), { mm: postIsBurmese(p) }]} href={p.url} data-kind={p.kind}
+            data-mm={postIsBurmese(p) ? "1" : undefined} data-year={g.year}>
+            {g.posts.length === 1 && gi > 0 && <span class="yr">{g.year}</span>}
+            <span class="kind">{kind(p)}</span>
+            <h3 lang={titleLang(p)}>{p.title}</h3>
+            <span class="when">{date(p)}</span>
+          </a>
+        ))}
+      </>
+    ))}
+    <p class="none" hidden>{t(lang, "posts.none")}</p>
+  </div>
+  <script slot="end" type="module" src="/js/posts-filter.js"></script>
+</Base>
+
+<style>
+  .head { background: var(--head-bg); color: var(--head-fg); padding: 48px var(--pad-r) 28px var(--pad-l); }
+  .head h1 { font-size: clamp(64px, 3rem + 5vw, 110px); font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; }
+  .head p { font-size: 20px; margin-top: 14px; max-width: 46ch; }
+  .filters { display: flex; gap: var(--gap); margin-top: 26px; flex-wrap: wrap; }
+  .filters[hidden] { display: none; }
+  .filters button { padding: 9px 16px; background: rgba(255, 255, 255, 0.1); color: var(--white); font: inherit;
+    font-weight: 700; border: 0; cursor: pointer; }
+  .filters button[lang="my"] { font-family: var(--mm-body); font-weight: 400; }
+  .filters button[aria-pressed="true"] { background: var(--yellow); color: var(--navy); }
+
+  .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); padding: var(--gap); background: var(--white); }
+  .t { position: relative; padding: 20px; min-height: 180px; display: flex; flex-direction: column; justify-content: flex-end;
+    text-decoration: none; color: var(--navy); background: var(--grey); }
+  .t[hidden] { display: none; }
+  .t .kind { font-size: 14px; margin-bottom: 6px; }
+  .t h2, .t h3 { font-size: 21px; font-weight: 800; line-height: 1.15; overflow-wrap: break-word; }
+  .t :is(h2, h3):lang(my) { font-family: var(--mm-display); font-weight: 400; font-size: 22px; line-height: 1.6; }
+  .t .when { font-size: 14px; margin-top: 8px; color: var(--muted); }
+  .t .yr { margin-bottom: auto; padding-bottom: 12px; font-size: 28px; font-weight: 800; line-height: 1; }
+  .t:hover h3, .t:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .feat { grid-column: span 2; grid-row: span 2; background: var(--yellow); }
+  .feat h2 { font-size: 40px; line-height: 1.05; }
+  .feat h2:lang(my) { font-size: 36px; line-height: 1.5; }
+  .feat p { font-size: 18px; margin-top: 12px; max-width: 40ch; }
+  .n { background: var(--navy); color: var(--white); }
+  .n .when { color: #c9d2e8; }
+  .w { background: var(--white); outline: 2px solid var(--grey); outline-offset: -2px; }
+  .new { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red); margin-right: 6px; }
+  .year { grid-column: 1 / -1; padding: 26px 16px 6px; font-size: 48px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  .year[hidden] { display: none; }
+  .none { grid-column: 1 / -1; padding: 24px 16px; color: var(--muted); }
+  .none[hidden] { display: none; }
+
+  @media (max-width: 760px) {
+    .head { padding: 22px 18px 18px; }
+    .head p { font-size: 17px; }
+    /* the filters wrap onto a second line (2026-12-03): in a sideways scroll row the buttons
+       past the screen edge were cut off, and axe could not read their contrast at 390 px */
+    .filters button { white-space: nowrap; }
+    .wall { grid-template-columns: 1fr 1fr; }
+    .feat { grid-column: span 2; grid-row: auto; min-height: 260px; }
+    .feat h2 { font-size: 28px; }
+    .feat p { font-size: 16px; }
+    .t { min-height: 150px; padding: 16px; }
+    .t h3 { font-size: 18px; }
+    .t .yr { font-size: 24px; }
+    .year { font-size: 36px; padding: 18px 14px 4px; }
+  }
+  /* dark mode: a navy or yellow block keeps the light palette (an island, styles/dark.css) */
+  @media screen and (prefers-color-scheme: dark) { .feat, .n { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } }
+</style>

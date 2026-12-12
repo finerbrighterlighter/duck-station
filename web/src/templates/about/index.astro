@@ -1,0 +1,99 @@
+---
+/**
+ * About page template (Task 8; localisation S5: one template per page type, any language).
+ * Routes: pages/about/index.astro (default language), pages/[locale]/about/index.astro.
+ * The page's `pages` record at /about/ or its twin (/mm/about/), body in Markdown.
+ * Polish 2026-12-03: desktop uses the width: the body column plus a side column with
+ * a timeline (lib/about.ts: the body's "Place, years" headings and the current Next
+ * stop tile; no facts typed in here). Phone and narrow screens: one column.
+ * Duck pass (owner, 2026-12-04): each body h2 carries data-duck (lib/duck-map.ts), and the
+ * sticky timeline panel (desktop only) ends in one duck slot that shows the duck of the
+ * section in view (/js/about-duck.js). No script: the master duck.
+ * The duck starts as the place now (the last stop before the Next stop). Phone and tablet (up to
+ * 1080 px): the timeline comes after the text, so that duck stays (owner, 2026-12-04: the
+ * changing duck is for the desktop).
+ * Owner settings (2026-12-05): the record's data.timeline (admin Pages, "Timeline") shows or hides
+ * stops, sets their texts (sup label = .when, label = .place, sub label = <small class="sub">
+ * (the browser's smaller text, no CSS), or the Next stop's .tag-next) and section ducks.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/page/PageHead.astro";
+import "../../components/page/prose.css";
+import type { Site } from "../../lib/pb";
+import { renderWithToc } from "../../lib/markdown";
+import { chosenDucks, placeNowId, timeline, timelineWarnings } from "../../lib/about";
+import { t } from "../../i18n/catalog";
+import type { Language } from "../../i18n/languages";
+import { pageVersions, twinUrl } from "../../i18n/versions";
+import JsonLd from "../../components/seo/JsonLd.astro";
+import { personLd } from "../../lib/jsonld";
+import { markSections, sectionDucks, siteDucks } from "../../lib/duck-map";
+import { duckSrc, type DuckVariant } from "../../lib/ducks";
+
+interface Props { lang: Language; site: Site }
+const { lang, site } = Astro.props;
+const url = twinUrl("/about/", lang);
+const page = site.pages.find((p) => p.url === url);
+if (!page) throw new Error(`pages: no record for ${url}`);
+const { html: body, headings } = renderWithToc(page.body ?? "", {});
+const config = page.data?.timeline;
+for (const w of timelineWarnings(config, url)) console.warn(w);
+const html = markSections(body, siteDucks(), chosenDucks(config));
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const stops = timeline(headings, site.tiles, now, config);
+// the duck of the place now (the last "Place, years" stop before the Next stop, shown or not): the
+// panel's first duck, and the only one on phones, where the timeline comes after the text
+const nowId = placeNowId(headings, site.tiles, now);
+const nowDuck = (nowId && sectionDucks(html).get(nowId)) || "duck";
+import Quack from "../../components/Quack.astro";
+---
+<Base title={page.title || t(lang, "about.title")} description={page.data?.description} lang={lang.hreflang} versions={pageVersions(site, "/about/")}>
+  <JsonLd slot="head" data={personLd(site, "full")} />
+  <PageHead title={page.title || t(lang, "about.title")} intro={page.data?.description} />
+  <div class="two-col">
+    <article class="prose" set:html={html} />
+    {stops.length > 0 && (
+      <aside class="timeline" aria-labelledby="timeline-h">
+        <h2 id="timeline-h">{t(lang, "about.timeline")}</h2>
+        <ol>
+          {stops.map((s) => (
+            <li class:list={{ next: s.next }}>
+              {s.when && <span class="when">{s.when}</span>}
+              {s.href ? <a class="place" href={s.href}>{s.place}</a> : <span class="place">{s.place}</span>}
+              {s.next ? <span class="tag-next"><span class="live" aria-hidden="true"></span>{s.sub || t(lang, "about.next_stop")}</span> : s.sub && <small class="sub">{s.sub}</small>}
+            </li>
+          ))}
+        </ol>
+        <img class="tl-duck" src={duckSrc(nowDuck as DuckVariant)} data-duck={nowDuck} alt="" width="120" height="120" loading="lazy" data-quack /><Quack />
+      </aside>
+    )}
+  </div>
+  {stops.length > 0 && <script type="module" src="/js/about-duck.js" slot="end"></script>}
+</Base>
+
+<style>
+  .timeline { position: sticky; top: 24px; background: var(--navy); color: var(--white); padding: 28px 28px 32px; max-width: 30rem; }
+  .timeline h2 { font-size: var(--step-1); margin-bottom: 18px; }
+  .timeline ol { list-style: none; padding: 0; margin: 0; display: grid; }
+  .timeline li { display: grid; gap: 2px; padding: 14px 0 14px 22px; position: relative; border-left: 2px solid rgba(255, 255, 255, .35); }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 20px; width: 12px; height: 12px; background: var(--yellow); }
+  .timeline li.next { border-left-style: dashed; }
+  .timeline li.next::before { background: var(--red); border-radius: 50%; }
+  .timeline .when { font-family: var(--mono); font-size: var(--step--1); }
+  .timeline .place { font-size: var(--step-1); font-weight: 800; color: var(--white); text-decoration: none; }
+  .timeline a.place:hover, .timeline a.place:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; }
+  .timeline a.place:focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 6px var(--navy); }
+  .timeline .tag-next { font-size: var(--step--1); }
+  /* the stop of the section in view (about-duck.js), like the post contents list */
+  .timeline a.place[aria-current] { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  /* the duck slot: desktop only (the panel is sticky there), and only when the panel has room */
+  .tl-duck { display: block; width: 120px; height: auto; margin: 20px 0 -8px auto; transition: opacity .15s ease; }
+  .tl-duck.out { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .tl-duck { transition: none; } }
+  @media (min-width: 1081px) and (max-height: 699px) { .tl-duck { display: none; } }
+  /* phones and tablets: the timeline comes after the text and is not sticky, so its duck is the
+     place now and does not change */
+  @media (max-width: 1080px) { .timeline { position: static; max-width: none; } .tl-duck { width: 104px; } }
+  /* dark mode: a navy or yellow block keeps the light palette (an island, styles/dark.css) */
+  @media screen and (prefers-color-scheme: dark) { .timeline { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } }
+</style>

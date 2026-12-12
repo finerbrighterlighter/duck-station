@@ -1,0 +1,59 @@
+---
+/**
+ * Posts tile (small, wide, tall, large): the newest public English posts.
+ * The size sets the most entries per layout (registry.json maxCount.phone and
+ * .desktop; wide and large put them in two columns); settings.count ("Show")
+ * means "up to N". CSS hides the entries past each layout's count (data-dn, data-pn).
+ * A free span in a layout sets that layout's maximum, entry columns and title cut
+ * instead (spancaps.json, tiles.listPlan).
+ * Entry: title (short title if set; 16 px, at most 2 lines, cut at a word
+ * boundary with "…"), then the date (13 px, 1 line). The link's accessible
+ * name and its title attribute hold the full title.
+ * Cover (2026-12-03): an entry whose post has a cover (posts.cover, lib/posts.ts
+ * coverHref) shows it as a small 52 x 40 px image left of the text, only where
+ * the entry is at least 260 px wide (a container query on the entry; in practice
+ * desktop width), so phone entries keep their full width. 40 px is the height of
+ * a one-line entry, so the image never makes an entry taller. The image is
+ * decorative (alt=""): the title link names the post; its own link is hidden from
+ * screen readers and the tab order. Such an entry cuts its desktop title shorter
+ * (COVER_CUT), as the image takes about a fifth of the entry width.
+ * Step 3 (2026-12-04): `meta` false drops the date line; `lang` "en" (default) or another
+ * language's HTML lang ("my": Burmese posts, linked to /mm/posts/; only while that language is
+ * on, else English; localisation R11); `label` overrides "Posts".
+ */
+import type { Post } from "../../lib/pb";
+import { cutWords, listPlan, type Variant, type TileProps } from "../../lib/tiles";
+import { coverHref, fmtDate, listed } from "../../lib/posts";
+import { language } from "../../i18n/languages";
+import { localUrl } from "../../i18n/versions";
+import { labelOf, optionOf } from "../../lib/tile-options";
+type Props = TileProps<"Posts">;
+const { tile, site, lang, which = "both" } = Astro.props;
+const c = listPlan(tile, which);
+// the posts' language (the option holds an HTML lang, "my"): only while that language is on, else English
+const choice = String(optionOf("Posts", tile.settings, "lang") ?? "en");
+const pl = choice !== "en" ? language(site.settings, choice) : undefined;
+const other = pl && !pl.default && pl.enabled ? pl : undefined;
+const list = listed(site, other ? other.id : "en").slice(0, c.n);
+const showMeta = optionOf("Posts", tile.settings, "meta") !== false;
+const titleOf = (p: Post) => p.short_title || p.title;
+const budget = c.title!;
+const COVER_CUT = 0.78;
+const entries = list.map((p) => ({ p, cover: coverHref(p) }));
+---
+<a class="stretch" href={other ? localUrl(site, other, "/posts/").href : "/posts/"}><h2 class="u">{labelOf(tile, lang)}</h2></a>
+<ul lang={other && lang.hreflang !== other.hreflang ? other.hreflang : undefined} class:list={["entries", ...c.cls]} style={c.style} data-dn={c.d || undefined} data-pn={c.p || undefined}>
+  {entries.map(({ p, cover }) => (
+    <li class:list={{ "has-cover": cover }}>
+      <div class="e-row">
+        {cover && <a class="e-thumb" href={p.url} tabindex="-1" aria-hidden="true"><img src={cover} alt="" width="52" height="40" loading="lazy" decoding="async" /></a>}
+        <div class="e-text">
+          <a href={p.url} aria-label={p.title} title={p.title}>
+            <span class="e-title"><span class="cut-d">{cutWords(titleOf(p), cover ? Math.floor(budget.desktop * COVER_CUT) : budget.desktop)}</span><span class="cut-p">{cutWords(titleOf(p), budget.phone)}</span></span>
+          </a>
+          {showMeta && <span class="e-meta">{fmtDate(p.date)}</span>}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,500 @@
+/* Base styles: fonts, colour and ink tokens, header, caption type, dock.
+ * layouts.css (loaded after this file) places the scene, the latitude ruler and the caption.
+ * iOS Safari tint: never set overflow:hidden on html or body; #top-bar and #bottom-dock carry solid colours. */
+
+/* Atkinson has no arrows: a 0.5 KB cut of Adwaita Mono (Iosevka, SIL OFL 1.1) supplies → and ↗. */
+@font-face {
+  font-family: "Duck Arrows";
+  src: url("fonts/Arrows.woff2") format("woff2");
+  unicode-range: U+2192, U+2197;
+  font-display: swap;
+}
+
+/* Atkinson: the same files and rules as htunteza.com (web/src/styles/tokens.css), loaded from the site root,
+ * so a visitor who goes on to the site has them in the cache. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/AtkinsonHyperlegibleNext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("/fonts/AtkinsonHyperlegibleMono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #00205B;
+  --yellow: #FFDC00;
+  --red: #BA0C2F;
+  --paper: #FFDC00;
+
+  --sans: "Atkinson Hyperlegible Next", "Duck Arrows", Verdana, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", "Duck Arrows", ui-monospace, monospace;
+
+  --pad-x: clamp(24px, 3.0vw, 44px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* CRITICAL FOR iOS 26 SAFARI CHROME TINTING:
+ * Never apply overflow:hidden to html or body (freezes WebKit PageColorSampler).
+ * Instead use overscroll-behavior:none and solid background-color synced to top/bottom edge hexes. */
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #FFDC00;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  /* No double-tap zoom; pinch zoom stays available. */
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: #FFDC00;
+  overscroll-behavior: none;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* =========================================================================
+ * Ink tokens per zone (paper or dark ground), set from main.ts
+ * ========================================================================= */
+html[data-top-ink="paper"] {
+  --top-fg: #00205B;
+  --top-muted: rgba(0, 32, 91, 0.76);
+}
+html[data-top-ink="dark"] {
+  --top-fg: #F6F8FC;
+  --top-muted: rgba(235, 242, 255, 0.76);
+}
+
+html[data-ed-ink="paper"] {
+  --ed-fg: #00205B;
+  --ed-body: #00205B;
+  --ed-muted: rgba(0, 32, 91, 0.78);
+  --ed-accent: #BA0C2F;
+}
+html[data-ed-ink="dark"] {
+  --ed-fg: #F6F8FC;
+  --ed-body: rgba(238, 244, 255, 0.90);
+  --ed-muted: rgba(215, 228, 250, 0.74);
+  --ed-accent: #FFDC00;
+}
+
+html[data-dock-ink="paper"] {
+  --dock-muted: rgba(0, 32, 91, 0.78);
+  --dock-line: rgba(0, 32, 91, 0.22);
+  --dock-accent: #BA0C2F;
+  --dock-song: rgba(0, 32, 91, 0.84);
+}
+html[data-dock-ink="dark"] {
+  --dock-muted: rgba(224, 236, 255, 0.74);
+  --dock-line: rgba(255, 255, 255, 0.18);
+  --dock-accent: #FFDC00;
+  --dock-song: rgba(236, 243, 255, 0.84);
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 800;
+  text-decoration: none;
+}
+.skip:focus {
+  top: 16px;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--navy);
+  outline-offset: 2px;
+}
+
+html[data-ed-ink="dark"] :focus-visible,
+html[data-dock-ink="dark"] :focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* =========================================================================
+ * Full-Viewport Interactive Canvas & Edge-Safe Risograph Paper Grain
+ * ========================================================================= */
+#stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  background-color: #FFDC00;
+  cursor: crosshair;
+  /* Two-finger pinch stays with the browser so a zoomed page can always zoom back out. */
+  touch-action: pinch-zoom;
+}
+
+/* While the page is zoomed in, one finger pans the page instead of steering the loupe. */
+html.is-zoomed #stage-canvas {
+  touch-action: auto;
+}
+
+.paper-grain {
+  position: fixed;
+  top: 50px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* =========================================================================
+ * Edge-Bound Top Header (Opaque solid background-color tints iOS 26 status bar)
+ * ========================================================================= */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background-color: var(--top-bar-bg, #FFDC00);
+  box-shadow: 0 -100vh 0 100vh var(--top-bar-bg, #FFDC00);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-inline:
+    max(var(--pad-x), env(safe-area-inset-left, 0px))
+    max(var(--pad-x), env(safe-area-inset-right, 0px));
+  height: calc(52px + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* The bar mark follows htunteza.com (duck_station lib/lockup.ts): the single-line lockup, 28 px tall;
+ * at 760 px and below the logo duck alone, 27 px. Yellow ground: the one-colour navy mark (no yellow beak
+ * on yellow). Navy or dark ground: the white mark. main.ts sets data-top-ink from the ground. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.mark-img {
+  display: none;
+  width: auto;
+  height: 28px;
+}
+
+html[data-top-ink="paper"] .mark-lockup.mark-paper,
+html[data-top-ink="dark"] .mark-lockup.mark-dark {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .mark-img {
+    height: 27px;
+  }
+  html[data-top-ink="paper"] .mark-lockup.mark-paper,
+  html[data-top-ink="dark"] .mark-lockup.mark-dark {
+    display: none;
+  }
+  html[data-top-ink="paper"] .mark-duck.mark-paper,
+  html[data-top-ink="dark"] .mark-duck.mark-dark {
+    display: block;
+  }
+}
+
+/* "Enter site": the way out to htunteza.com from the first second (the home page sends first visits
+ * here; see duck_station decisions "Exhibition"). Same box as the Sound toggle. */
+.site-link {
+  margin: 0 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--top-muted);
+  color: var(--top-fg);
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.site-link:hover {
+  border-color: var(--top-fg);
+}
+
+.sound-toggle {
+  appearance: none;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--top-muted);
+  background: transparent;
+  color: var(--top-fg);
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.sound-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--top-muted);
+}
+
+.sound-toggle[aria-pressed="true"] .sound-pip {
+  background: var(--red);
+  box-shadow: 0 0 6px rgba(186, 12, 47, 0.8);
+}
+
+html[data-top-ink="dark"] .sound-toggle[aria-pressed="true"] .sound-pip {
+  background: var(--yellow);
+  box-shadow: 0 0 7px rgba(255, 220, 0, 0.85);
+}
+
+/* =========================================================================
+ * Caption (placed by layouts.css under the scene)
+ * ========================================================================= */
+.editorial-placard {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.editorial-inner {
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.chapter-kicker {
+  margin: 0 0 7px;
+  height: 16px;
+  line-height: 16px;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ed-muted);
+  white-space: nowrap;
+}
+
+.chapter-headline {
+  margin: 0 0 9px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0;
+  color: var(--ed-fg);
+  text-wrap: balance;
+}
+
+.chapter-body {
+  margin: 0;
+  color: var(--ed-body);
+}
+
+/* Acts I–III Inline Essay & Study Links */
+.chapter-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.chapter-links a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ed-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--ed-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.chapter-links a:hover {
+  text-decoration-thickness: 3.5px;
+}
+
+/* =========================================================================
+ * Edge-Bound Bottom Geodesic Latitude Scrubber Dock
+ * (Opaque solid background-color tints iOS 26 Liquid Glass bottom toolbar!)
+ * ========================================================================= */
+.bottom-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background-color: var(--dock-bg, #FFDC00);
+  box-shadow: 0 100vh 0 100vh var(--dock-bg, #FFDC00);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-inline:
+    max(var(--pad-x), env(safe-area-inset-left, 0px))
+    max(var(--pad-x), env(safe-area-inset-right, 0px));
+  display: flex;
+}
+
+.rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rail-stop {
+  position: relative;
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--sans);
+  display: flex;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stop-name {
+  font-weight: 700;
+}
+
+.dock-meta {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.gesture-hint {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.70rem;
+  color: var(--dock-muted);
+  white-space: nowrap;
+}
+
+.noscript-sheet {
+  position: relative;
+  z-index: 20;
+  max-width: 640px;
+  margin: 90px auto;
+  padding: 24px;
+  background: var(--paper);
+  color: var(--navy);
+}
+
+/* Compact Laptop Height Guard (13" MacBook Pro 1280×710) */
+@media (min-width: 861px) and (max-height: 760px) {
+  .top-bar {
+    height: 46px;
+  }
+}
+
+/* =========================================================================
+ * Mobile / iPhone Safari (<= 860px): header, caption and dock sizes
+ * (layouts.css places the scene, ruler capsule and caption)
+ * ========================================================================= */
+@media (max-width: 860px) {
+  .top-bar {
+    height: calc(42px + env(safe-area-inset-top, 0px));
+    padding-inline:
+      max(16px, env(safe-area-inset-left, 0px))
+      max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .sound-toggle,
+  .site-link {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
+
+  .chapter-kicker {
+    margin-bottom: 3px;
+    height: 14px;
+    line-height: 14px;
+    font-size: 0.65rem;
+  }
+
+  .chapter-headline {
+    margin-bottom: 4px;
+    line-height: 1.07;
+  }
+
+  .chapter-links {
+    gap: 4px 14px;
+  }
+
+  .chapter-links a {
+    font-size: 0.78rem;
+  }
+
+  .bottom-dock {
+    padding-inline:
+      max(16px, env(safe-area-inset-left, 0px))
+      max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .rail-stop {
+    justify-content: center;
+  }
+
+  .gesture-hint {
+    display: none;
+  }
+}
+
+/* Visible to screen readers only (the works list). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only:focus-within {
+  position: fixed;
+  z-index: 30;
+  top: 60px;
+  left: 16px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 14px;
+  overflow: visible;
+  clip-path: none;
+  background: var(--yellow, #FFDC00);
+  color: var(--navy, #00205B);
+}

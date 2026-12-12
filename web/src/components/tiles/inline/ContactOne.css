@@ -1,0 +1,5 @@
+/* Contact tile with one item (lib/contact-tile.ts; on a page only where a Contact tile shows one item): the label over one large value */
+.t-Contact .ct-n1 { display: block; --ct-hx: 1.4; --ct-ln: 3.5; --ct-g: 16px; --ct-lo: 14px; --ct-hi: 22px; }
+.t-Contact .ct-n1:has(.ct-address) { --ct-ln: 4.5; --ct-hx: 1; }
+.t-Contact .ct-n1 .ct-r { display: flex; flex-direction: column; gap: 2px; --ct-lw: 0px; }
+@container (min-width: 330px) { .t-Contact .ct-n1 .ct-a-s { display: none; } .t-Contact .ct-n1 .ct-a-f { display: inline; } }

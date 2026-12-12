@@ -1,0 +1,28 @@
+---
+/**
+ * Tile duck option (2026-12-04; lib/tile-duck.ts): while the tile's `duck` switch is on, a large
+ * faint duck in the tile's background, tinted to the tile colour like the Name tile's hidden duck
+ * (owner, 2026-12-05); none while the tile shows its own sleep duck. Renders nothing otherwise (no
+ * HTML, no CSS: the style is inline, once per page, with the small container query). Lazy, alt="",
+ * hidden (display: none, so not loaded) when the content box is under 120 px.
+ * A stored duck name the kit does not have prints a build warning and uses Automatic.
+ */
+import type { Tile } from "../../lib/pb";
+import { CORNER_HIDE, cornerDuck, cornerStyle, duckWarning } from "../../lib/tile-duck";
+import { readNow } from "../../lib/now";
+import { topArtistModel } from "../../lib/live-tiles";
+import { basedIn } from "../../lib/based-in";
+interface Props { tile: Tile; colour: string; site?: any }
+const { tile, colour, site } = Astro.props;
+// one duck per tile: a Top artist with no artist shows its sleep duck (Listening is quiet only at run time: CORNER_HIDE)
+// an Automatic Clock: the country duck of where the owner is based at build time (the next publish after a move changes it)
+const on = cornerDuck(tile, colour, "/", tile.type === "Clock" ? basedIn(site?.settings, process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date()) : undefined);
+const duck = on && tile.type === "TopArtist" && !topArtistModel(tile.settings, readNow(), "en").rows[0] ? null : on;
+const warn = duck || tile.type === "Duck" ? duckWarning(tile) : "";
+if (warn) console.warn(warn);
+// the corner rules once per page (page weight 2026-12-08: they were written beside every duck)
+const seen: Set<string> = ((Astro.locals as any).__htbInlineCss ??= new Set<string>());
+const css = duck && !seen.has("TileDuck");
+if (css) seen.add("TileDuck");
+---
+{duck && <><img class="tduck" src={duck.src} alt="" width="64" height="64" loading="lazy" decoding="async" style={cornerStyle(duck.tint)} />{css && <style is:inline set:html={CORNER_HIDE} />}</>}

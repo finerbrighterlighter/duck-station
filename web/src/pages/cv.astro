@@ -1,0 +1,247 @@
+---
+/**
+ * /cv/ (Task 8). Mockup: mockups/cv.html.
+ * Desktop: sticky navy sidebar with the downloads, sections on the right.
+ * Phone: sidebar on top, downloads in a 2 x 2 grid.
+ * An entry with fields.next=true is the yellow "next" row; it carries the red
+ * live dot until its fields.until date (checked at build time).
+ */
+import Base from "../layouts/Base.astro";
+import { loadAll, type CvEntry, type Work } from "../lib/pb";
+import { cvWhen } from "../lib/cvdates";
+import OWNER from "../lib/owner.json";
+
+const site = await loadAll();
+const page = site.pages.find((p) => p.url === "/cv/");
+const now = new Date();
+
+const sec = (name: CvEntry["section"]) => site.cv.filter((e) => e.section === name).map((e) => e.fields ?? {});
+
+/** CV date text: one rule with the PDF CVs (lib/cvdates.ts): "2021–2027", "2027–now";
+ * "(expected)" on a second line (`.when` keeps line breaks and never wraps). */
+function when(t: unknown): string {
+  const { main, note } = cvWhen(t);
+  return note ? `${main}\n${note}` : main;
+}
+const isLive = (f: Record<string, any>) => Boolean(f.until) && now < new Date(`${f.until}T23:59:59Z`);
+/** The PIN document link after a row (owner, 2026-12-08; audit B P4): a small text link, no icon. */
+const proofText = (f: Record<string, any>) => f.proof_label || (/transcript\/?$/.test(f.proof) ? "Transcript" : "Certificate");
+
+const experience = sec("experience");
+const education = sec("education");
+const skills = sec("skills");
+const projects = sec("projects");
+const awards = sec("awards");
+const additional = sec("additional");
+const year = (w: Work) => (w.date ?? "").slice(0, 4);
+const pubs = site.works.filter((w) => w.type === "journal" || w.type === "preprint" || w.type === "review");
+const talks = site.works.filter((w) => w.type === "conference");
+
+const stamps = site.cv.map((e) => e.published_at).filter(Boolean) as string[];
+const updated = stamps.length
+  ? new Date(stamps.sort().at(-1)!).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  : "";
+const intro = page?.data?.intro
+  ?? "Health data scientist. Dentist by training. I build hospital research cohorts and check whether they can answer the question.";
+const description = page?.data?.description ?? `Curriculum vitae of ${OWNER.name}.`;
+---
+<Base title={page?.title ?? "Curriculum vitae"} description={description} lang="en">
+  <div class="wrap">
+    <div class="left on-dark" data-head="navy">
+      <h1 id="cv-title">{page?.title ?? "Curriculum vitae"}</h1>
+      <p>{intro}</p>
+      <div class="dl">
+        <a class="btn y main" href="/general/cv/cv_htunteza.pdf">Full CV, PDF</a>
+        <a class="btn y" href="/general/cv_short/cv_short_htunteza.pdf">Short CV, PDF</a>
+        <a class="btn ghost" href="/general/cv/cv_htunteza.md">Markdown</a>
+        <a class="btn ghost" href="/general/hteza.vcf">Contact card</a>
+      </div>
+      {updated && <p class="upd">Updated {updated}</p>}
+    </div>
+
+    <div class="right">
+      {experience.length > 0 && (
+        <section class="sec" aria-labelledby="cv-exp"><h2 id="cv-exp">Experience</h2>
+          {experience.map((e) => (
+            <div class:list={["row", { next: e.next }]}>
+              <span class="when date">{when(e.time)}</span>
+              <div>
+                <h3>{isLive(e) && <><span class="live" aria-hidden="true"></span><span class="sr-only">Next: </span></>}{e.role}{e.institution && `, ${e.institution}`}</h3>
+                {(e.place || e.country) && <p>{[e.place, e.country].filter(Boolean).join(", ")}</p>}
+                {e.summary && <p>{e.summary}</p>}
+                {e.bullets?.length > 0 && (
+                  <ul>
+                    {e.bullets.map((b: any) => typeof b === "string" ? <li>{b}</li> : (
+                      <li>{b.text}{b.links?.length > 0 && (
+                        <span class="links">{b.links.map((l: any, i: number) => <>{i > 0 && " · "}<a href={l.url}>{l.label}</a></>)}</span>
+                      )}</li>
+                    ))}
+                  </ul>
+                )}
+                {e.proof && <p class="proof"><a href={e.proof}>{proofText(e)}</a></p>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {education.length > 0 && (
+        <section class="sec" aria-labelledby="cv-edu"><h2 id="cv-edu">Education</h2>
+          {education.map((e) => (
+            <div class="row">
+              <span class="when date">{when(e.time)}</span>
+              <div>
+                <h3>{/^(Master|Bachelor|Doctor)/.test(e.field ?? "") ? `${e.field}, ${e.degree}` : e.degree}</h3>
+                <p>{/^(Master|Bachelor|Doctor)/.test(e.field ?? "") ? e.university : [e.field, e.university].filter(Boolean).join(", ")}</p>
+                {e.thesis && <p class="muted">Thesis: {e.thesis}</p>}
+                {e.note && <p class="muted">{e.note}</p>}
+                {e.proof && <p class="proof"><a href={e.proof}>{proofText(e)}</a></p>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {skills.length > 0 && (
+        <section class="sec" aria-labelledby="cv-skills"><h2 id="cv-skills">Skills</h2>
+          <div class="skills">{skills.map((s) => <div><b>{s.area}</b>{(s.items ?? []).join(", ")}</div>)}</div>
+        </section>
+      )}
+
+      {projects.length > 0 && (
+        <section class="sec" aria-labelledby="cv-proj"><h2 id="cv-proj">Projects</h2>
+          {projects.map((p) => (
+            <div class="row">
+              <span class:list={["when", { date: p.time }]}>{p.time ? when(p.time) : p.role}</span>
+              <div>
+                <h3>{p.link ? <a href={p.link}>{p.title}</a> : p.title}</h3>
+                {p.tagline && <p>{p.tagline}</p>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {pubs.length > 0 && (
+        <section class="sec" aria-labelledby="cv-pubs"><h2 id="cv-pubs">Publications</h2>
+          {pubs.map((w) => (
+            <div class="row">
+              <span class="when">{year(w)}</span>
+              <div>
+                <h3><a href={w.url}>{w.title}</a></h3>
+                <p>{w.venue}{w.type === "preprint" && " (preprint)"}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {talks.length > 0 && (
+        <section class="sec" aria-labelledby="cv-conf"><h2 id="cv-conf">Conferences</h2>
+          {talks.map((w) => (
+            <div class="row">
+              <span class="when">{year(w)}</span>
+              <div>
+                <h3><a href={w.url}>{w.title}</a></h3>
+                <p>{w.venue}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {awards.length > 0 && (
+        <section class="sec" aria-labelledby="cv-awards"><h2 id="cv-awards">Awards</h2>
+          {awards.map((a) => (
+            <div class="row">
+              <span class="when">{a.year}</span>
+              <div><h3>{a.title}</h3><p>{a.institution}</p></div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {additional.length > 0 && (
+        <section class="sec" aria-labelledby="cv-add"><h2 id="cv-add">Additional experience</h2>
+          {additional.map((e) => (
+            <div class="row">
+              <span class="when date">{e.time ? when(e.time) : ""}</span>
+              <div>
+                <h3>{e.title}</h3>
+                <p>{[e.institution, e.country].filter(Boolean).join(", ")}</p>
+                {e.bullets?.length > 0 && <ul>{e.bullets.map((b: string) => <li>{b}</li>)}</ul>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .wrap { display: grid; grid-template-columns: 36fr 64fr; min-height: calc(100vh - 70px); }
+  .left { background: var(--head-bg); color: var(--head-fg); padding: 48px 56px 48px max(56px, var(--safe-l)); position: sticky; top: 0;
+    height: 100vh; overflow-y: auto; align-self: start; }
+  .left h1 { font-size: clamp(44px, 4.4vw, 64px); font-weight: 800; line-height: 0.95; }
+  .left p { margin-top: 14px; font-size: 17px; opacity: 0.92; }
+  .dl { display: grid; gap: 8px; margin-top: 28px; }
+  .dl .btn { text-align: left; }
+  .btn.ghost { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.6); }
+  .left .upd { margin-top: 18px; font-size: 14px; opacity: 0.85; }
+  .right { padding: 40px max(56px, var(--safe-r)) max(64px, var(--safe-b)) 56px; min-width: 0; }
+  .sec { margin-bottom: 36px; }
+  .sec h2 { font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+  .row { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .row .when { font-family: var(--mono); color: var(--navy); font-size: 16px; padding-top: 2px; }
+  .row .when.date { white-space: pre; }
+  .row h3 { font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+  .row p { font-size: 16px; color: #333; }
+  .row p.muted { color: var(--muted); }
+  .row ul { margin: 6px 0 0 18px; font-size: 16px; color: #333; }
+  .row .links { display: block; font-size: 14px; color: var(--muted); }
+  .row p.proof { margin-top: 4px; font-size: 14px; }
+  .row.next { background: var(--yellow); padding: 14px 18px; border: 0; margin-bottom: 6px; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .skills div { background: var(--grey); padding: 16px; font-size: 16px; }
+  .skills b { display: block; color: var(--navy); margin-bottom: 6px; }
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; }
+    .left { padding: 24px max(18px, var(--safe-r)) 24px max(18px, var(--safe-l)); position: static; height: auto; }
+    .left h1 { font-size: 44px; }
+    .dl { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .dl .btn { text-align: center; padding: 14px 8px; }
+    .right { padding: 22px max(18px, var(--safe-r)) max(40px, var(--safe-b)) max(18px, var(--safe-l)); }
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .skills div:last-child:nth-child(odd) { grid-column: span 2; }
+  }
+  /* Print (decisions.md "CV house style (2026-12-07)"): ink on white, one column. The bar keeps
+     only the lockup: no nav, no mascot (house_style ch. 8: no mascot on a CV); no download
+     buttons. Rows never split; a heading stays with its first row. The PDFs are the real CV. */
+  @page { margin: 15mm 16mm; }
+  @media print {
+    :global(header.bar) { position: static; padding: 0 0 4mm; background: none; color: var(--navy); }
+    :global(header.bar nav) { display: none; }
+    /* the bar (lib/lockup.ts) prints the navy lockup: the name in the house style mark */
+    :global(header.bar .lockup img) { width: 50mm; height: auto; }
+    .wrap { display: block; min-height: 0; }
+    .left { position: static; height: auto; overflow: visible; padding: 0 0 6mm; background: none; color: #000; }
+    .left h1 { font-size: 26pt; color: var(--navy); }
+    .left p { margin-top: 2mm; font-size: 11pt; opacity: 1; }
+    .dl, .live { display: none; }
+    .right { padding: 0; }
+    .sec { margin-bottom: 6mm; }
+    .sec h2 { font-size: 15pt; margin-bottom: 1mm; break-after: avoid; }
+    .row { grid-template-columns: 32mm 1fr; gap: 5mm; padding: 2.5mm 0; break-inside: avoid; }
+    .row .when { font-size: 9.5pt; }
+    .row h3 { font-size: 11pt; }
+    .row :is(p, ul), .row .links, .row p.proof { font-size: 9.5pt; color: #000; }
+    .row.next { padding: 2.5mm 0; margin: 0; background: none; border-bottom: 1px solid var(--rule); }
+    .skills { gap: 4mm; }
+    .skills div { padding: 0; background: none; font-size: 9.5pt; }
+    a { color: inherit; }
+  }
+  /* dark mode: a navy or yellow block keeps the light palette (an island, styles/dark.css) */
+  @media screen and (prefers-color-scheme: dark) { .row :is(p, ul) { color: var(--ink); } .row.next { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } }
+</style>

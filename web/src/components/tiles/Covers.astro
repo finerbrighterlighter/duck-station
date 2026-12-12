@@ -1,0 +1,213 @@
+---
+/**
+ * Cover tiles: Watching (Simkl), Reading (AniList manga), Photos (Unsplash).
+ * Port of hugo_between simkl.js, anilist.js and unsplash.js cover strips.
+ *
+ * Build time: a label and a link to the profile (the fallback), so the tile is
+ * never blank. Browser: /js/tiles-covers.js (loaded by tiles-runtime.js) takes
+ * the section of now.json (watching, reading, photos; lib/now.ts) and fills the
+ * list above the link. A server job (py/htb/now.py) fetches Simkl, AniList and
+ * Unsplash hourly, so no API key is in the page. No data: the fallback stays.
+ *
+ * settings: profile (fallback link URL; AniList and Unsplash: from `user`),
+ *           count ("Show": up to N; each layout shows at most its registry.json maxCount)
+ *
+ * Entry design (round 2): poster 48 x 68 px, title 15 px on up to 2 lines (polish
+ * 2026-12-03: 2 lines + meta fit beside the 68 px poster), meta 13 px on 1 line,
+ * 8 px between entries. A title or meta that does not fit is cut at a word
+ * boundary with "…" in the browser (tiles-covers.js fitWords), never mid-word.
+ * Every entry shows at full opacity (no fade-in, no dimmed last entries).
+ * Phone sizes: small 1, wide 2 side by side, tall 3 stacked, large 6 in two columns; desktop: small 2, wide 4, tall 5, large 10.
+ * Photos phone: small 1, wide 2 side by side, tall 2 stacked, large 4 in 2 x 2;
+ * desktop: small 1, wide 3 in a row, tall 3 stacked, large 6 in 3 x 2.
+ *
+ * Free span (spancaps.json, tiles.listPlan): a layout where the tile has a span takes its
+ * maximum and its poster or photo columns from the table (class sc-d / sc-p, --nd / --np).
+ *
+ * v3 big covers (settings.view = "big", Watching and Reading): large posters side by side,
+ * title and meta under each poster. The tile's width sets the number: about one poster
+ * per 2 grid columns on desktop (5 columns: 2, 7 columns: 3; at most 6), on the phone 1
+ * on a half-width tile and 3 on a full-width tile. "Show" picks fewer. The poster takes
+ * the height that is left, at most 3:4, so the tile never grows. Title and progress always
+ * sit below the poster (list view: beside it), never over it.
+ *
+ * Step 3 (2026-12-04, lib/tile-options.ts coverView): named views, per layout record
+ *   list    small covers beside their titles (cov-posters; Watching and Reading default)
+ *   grid    covers side by side, title and meta under each (Watching / Reading: the v3 big
+ *           covers, cov-big, and an older `view: "big"` is this view; Photos: the photo grid,
+ *           cov-photos, its default)
+ *   single  one large cover with its title (count 1)
+ *   strip   covers only, side by side in one row, no text (cov-strip; the image alt names each)
+ * `meta` false hides the meta line; `label` overrides the label; `live_dot` false hides the
+ * dot (Watching and Reading; the dot shows only with activity in the last 24 hours, decisions
+ * "Red dot"; Photos has no dot). The dead `user` key (an older profile link) is ignored: `profile` sets the fallback link.
+ *
+ * Reading with books and audiobooks (2026-12-04): now.json `reading` holds AniList manga, the books
+ * in progress on Calibre-Web and the audiobooks in progress on Audiobookshelf as one list, newest
+ * activity first (each item has `source`). `sources` (checkboxes manga, books, audiobooks; default
+ * all) picks them (data-sources, only when not all; lib/live-tiles.ts readingItems). Each item has
+ * a kind mark (a text symbol before its title, a corner badge in the Strip view) and a
+ * screen-reader kind name; with one item shown the label names the kind ("Listening to"), unless
+ * the owner set a label (data-kind-label; tiles-covers.js kindLabel).
+ * Cover rule (lib/live-tiles.ts): an item without a cover is a text row with no image element;
+ * when a Grid, Single big or Strip tile would show one, tiles-covers.js draws the tile as a List.
+ */
+import { bigCoverCounts, listPlan, type Variant, type TileProps } from "../../lib/tiles";
+import { coverView, labelOf, optionOf } from "../../lib/tile-options";
+import LiveDot from "./LiveDot.astro";
+import { kindLabelOn, readingSources, sourcesName } from "../../lib/live-tiles";
+import { t } from "../../i18n/catalog";
+import OWNER from "../../lib/owner.json";
+type Props = TileProps<"Watching" | "Reading" | "Photos">;
+const { tile, lang, which = "both" } = Astro.props;
+const s = tile.settings ?? {};
+
+const reading = tile.type === "Reading";
+const sources = reading ? readingSources(s) : [];
+const allSources = sources.length === 3;
+const mangaIn = !reading || sources.includes("manga");
+const KIND = {
+  Watching: { source: "simkl", what: t(lang, "covers.watching"), via: "Simkl", profile: OWNER.simkl },
+  Reading: { source: "anilist", what: t(lang, "covers.reading"), via: "AniList", profile: OWNER.anilist },
+  Photos: { source: "unsplash", what: t(lang, "covers.photos"), via: "Unsplash", profile: `https://unsplash.com/@${OWNER.unsplash}` },
+} as const;
+const k = KIND[tile.type as keyof typeof KIND];
+const photos = tile.type === "Photos";
+const view = coverView(tile);
+// fetch the larger count; CSS hides the covers past each layout's count (data-dn, data-pn)
+const row = (n: { d: number; p: number; n: number }) => ({ ...n, cls: [] as string[], style: `--nd:${n.d || 1};--np:${n.p || 1}` });
+const c = view === "single" ? row({ d: 1, p: 1, n: 1 })
+  : view === "strip" || (view === "grid" && !photos) ? row(bigCoverCounts(tile, which))
+  : view === "list" && photos ? listPlan({ ...tile, type: "Watching" }, which)
+  : listPlan(tile, which);
+const limit = c.n;
+const cls = view === "strip" ? "cov-strip" : view === "list" ? "cov-posters" : photos ? "cov-photos" : "cov-big";
+const meta = optionOf(tile.type, s, "meta") !== false;
+// a Grid, Single big or Strip tile that gets an item without a cover is drawn as a List in the
+// browser (tiles-covers.js asList): it takes this tile's List plan, so the rows fit the tile
+const lp = view !== "list" && !photos ? listPlan(tile, which) : null;
+// the list's name: what it holds (Reading: its sources)
+const only = (x: string) => sources.length === 1 && sources[0] === x;
+const onVia = t(lang, "covers.on", { what: k.what, via: k.via });
+const listName = !reading || only("manga") ? onVia
+  : only("books") ? t(lang, "covers.books") : t(lang, "covers.newest", { sources: sourcesName(sources, lang) });
+// no data yet: the AniList link while manga is in, else a plain line
+const fallback = only("books") ? t(lang, "covers.books") : t(lang, "covers.in_progress", { sources: sourcesName(sources, lang) });
+---
+<div class:list={["cov", cls, `cov-${view}`, { "no-meta": !meta }]} data-covers={k.source}
+  data-limit={limit} data-sources={reading && !allSources ? sources.join(",") : undefined}
+  data-kind-label={reading && kindLabelOn(tile, lang) ? "1" : undefined}
+  data-list-n={lp?.n} data-list-dn={lp ? lp.d || "" : undefined} data-list-pn={lp ? lp.p || "" : undefined}
+  data-list-cls={lp ? lp.cls.join(" ") : undefined} data-list-style={lp ? lp.style ?? "" : undefined}>
+  <span class="k"><LiveDot tile={tile} lang={lang} />{reading ? <span data-k-text>{labelOf(tile, lang)}</span> : labelOf(tile, lang)}</span>
+  <ul class:list={["covers", ...c.cls]} data-covers-list data-dn={c.d || undefined} data-pn={c.p || undefined} aria-label={listName}
+    style={c.style} hidden></ul>
+  {!mangaIn
+    ? <span class="cov-src" data-covers-fallback>{fallback}</span>
+    : <a class="cov-src" href={s.profile ?? k.profile} data-covers-fallback>{onVia}</a>}
+</div>
+
+<style is:global>
+  .tile.t-Watching, .tile.t-Reading, .tile.t-Photos { justify-content: flex-start; }
+  .cov { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0; }
+  .cov .cov-src { margin-top: auto; font-size: var(--step-0); font-weight: 700; position: relative; z-index: 2; }
+  .tile .cov .cov-src { color: var(--t-hi); } /* white on a dark tile (tiles.css) */
+  .cov.is-filled .cov-src { display: none; }
+  .cov ul.covers { list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .cov ul.covers[hidden] { display: none; }
+  .cov .cover { min-width: 0; }
+  .cov .cover :is(a, .cover-box) { text-decoration: none; color: inherit; display: block; }
+  .cov .cover a:hover .cover-title, .cov .cover a:focus-visible .cover-title { text-decoration: underline; }
+  .cov .cover a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  .cov .cover img { display: block; background: rgba(127, 127, 127, .25); }
+  .cov .cover-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  /* title: the normal font, in its own case (never uppercase), up to 2 lines */
+  .cov .cover-title { font-family: var(--sans); font-weight: 700; font-size: 15px; line-height: 1.25; display: block;
+    text-transform: none; max-height: calc(2 * 1.25em); overflow: hidden; overflow-wrap: normal; word-break: keep-all; }
+  .cov .cover-meta { font-family: var(--mono); font-size: 13px; line-height: 1.3; display: block;
+    white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .tile .cov .cover-meta { color: var(--t-hi); }
+
+  /* posters: poster 48 x 68 beside the title and meta */
+  .cov-posters ul.covers { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+  .cov-posters .cover :is(a, .cover-box) { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: center; }
+  /* an item without a cover: text only, no image and no empty box (lib/live-tiles.ts cover rule) */
+  .cov-posters .cover.no-img :is(a, .cover-box) { grid-template-columns: minmax(0, 1fr); }
+  .cov-posters .cover img { width: 48px; height: 68px; object-fit: cover; }
+  .s-wide .cov-posters ul.covers, .s-large .cov-posters ul.covers { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+
+  /* photos: fill the space left in the tile; the list adds no height of its own */
+  .cov-photos ul.covers { flex: 1 1 auto; min-height: 0; contain: size; display: grid; gap: 4px;
+    grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .s-wide .cov-photos ul.covers, .s-large .cov-photos ul.covers { --n: 2; }
+  /* desktop (round 3): wide holds 3 photos in one row, large 6 in 3 x 2 */
+  @media (min-width: 761px) {
+    .s-wide .cov-photos ul.covers[data-dn="3"], .s-large .cov-photos ul.covers:is([data-dn="5"], [data-dn="6"]) { --n: 3; }
+  }
+  /* v3 big covers: posters side by side, each filling the height that is left */
+  /* two grid rows (poster, text) shared by every entry through subgrid, so all posters
+     have one height even when one title takes 2 lines */
+  .cov-big ul.covers { flex: 1 1 auto; min-height: 0; contain: size; display: grid; column-gap: 16px; row-gap: 6px;
+    grid-template-columns: repeat(var(--nd, 2), minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; }
+  .cov-big .cover { min-height: 0; grid-row: span 2; display: grid; grid-template-rows: subgrid; }
+  .cov-big .cover :is(a, .cover-box) { min-height: 0; grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 6px; }
+  /* the poster never carries text: it is at most 3:4 (cut by object-fit), sits right on top of
+     its title and progress, and every poster in a tile has the same box */
+  .cov-big .cover img { min-height: 0; width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: 100%; align-self: end;
+    object-fit: cover; }
+  .cov-big .cover-title { font-size: 18px; line-height: 1.2; max-height: calc(2 * 1.2em); }
+  .cov-big .cover-meta { font-family: var(--sans); font-size: 14px; }
+  @media (max-width: 760px) {
+    .cov-big ul.covers { grid-template-columns: repeat(var(--np, 1), minmax(0, 1fr)); column-gap: 10px; }
+    .cov-big .cover-title { font-size: 15px; }
+    .cov-big .cover-meta { font-size: 13px; }
+  }
+  /* free span (sc-d / sc-p, tiles.listPlan): poster and photo columns from spancaps.json */
+  @media (min-width: 761px) {
+    .tile .lay .cov-posters ul.covers.sc-d { grid-template-columns: repeat(var(--nd, 1), minmax(0, 1fr)); column-gap: 14px; }
+    .tile .lay .cov-photos ul.covers.sc-d { --n: var(--nd, 1); }
+  }
+  @media (max-width: 760px) {
+    .tile .lay .cov-posters ul.covers.sc-p { grid-template-columns: repeat(var(--np, 1), minmax(0, 1fr)); column-gap: 14px; }
+    .tile .lay .cov-photos ul.covers.sc-p { --n: var(--np, 1); }
+  }
+  /* step 3: single big (one cover, cov-big or cov-photos at one column) and strip (covers only, one row) */
+  .cov-single.cov-photos ul.covers { --n: 1; }
+  .cov.no-meta .cover-meta { display: none; }
+  /* Reading kind mark (tiles-covers.js): one text symbol in the tile's text colour before the title,
+     as CSS content (alt text "": screen readers hear the kind name instead). ♪ and ¶ are in Atkinson
+     Hyperlegible; ▤ comes from the system symbol font. Before the title, not the one-line progress
+     text: a half-width phone tile has no room to spare on that line ("Chapter 1201" must fit). */
+  /* a fixed box for every mark, so titles line up whatever the symbol's own width (2026-12-04) */
+  .cov .cover-title[data-mark]::before { content: attr(data-mark); content: attr(data-mark) / ""; display: inline-block;
+    width: 1.15em; margin-right: .2em; text-align: center;
+    font-family: var(--sans), "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols2", "DejaVu Sans", sans-serif;
+    font-weight: 700; font-size: 14px; color: var(--t-fg, currentColor); font-variant-emoji: text; }
+  .cov .cov-kind { flex: none; font-family: var(--sans), "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols2",
+    "DejaVu Sans", sans-serif; font-style: normal; font-weight: 700; font-size: 14px; line-height: 1; color: var(--t-fg, currentColor);
+    font-variant-emoji: text; }
+  .cov .cov-kind::before { content: attr(data-mark); }
+  .cov .cov-badge { display: none; }
+  /* Strip: no text, so the mark is a small badge on the cover's lower left corner (away from the title
+     at the top of most covers), in the tile's colours */
+  .cov-strip .cover :is(a, .cover-box) { position: relative; }
+  .cov-strip .cov-badge { display: block; position: absolute; left: 0; bottom: 0; padding: 3px 5px; background: var(--t-bg, #fff);
+    color: var(--t-fg, #00205b); font-size: 13px; }
+  /* one item, different counts per layout: one label text per layout (tiles-covers.js kindLabel) */
+  @media (min-width: 761px) { .cov .k .k-p { display: none; } }
+  @media (max-width: 760px) { .cov .k .k-d { display: none; } }
+  .cov-strip ul.covers { flex: 1 1 auto; min-height: 0; contain: size; display: grid; column-gap: 10px;
+    grid-template-columns: repeat(var(--nd, 2), minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+  .cov-strip .cover { min-height: 0; }
+  .cov-strip .cover :is(a, .cover-box) { height: 100%; display: flex; align-items: flex-end; }
+  .cov-strip .cover img { width: 100%; height: auto; max-height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .cov-strip[data-covers="unsplash"] .cover img { height: 100%; aspect-ratio: auto; }
+  .cov-strip .cover-text { display: none; }
+  @media (max-width: 760px) {
+    .cov-strip ul.covers { grid-template-columns: repeat(var(--np, 1), minmax(0, 1fr)); column-gap: 8px; }
+  }
+  .cov-photos .cover { min-height: 0; }
+  .cov-photos .cover :is(a, .cover-box) { height: 100%; display: flex; flex-direction: column; gap: 4px; }
+  .cov-photos .cover img { flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: cover; }
+
+</style>

@@ -1,0 +1,30 @@
+---
+/**
+ * GitHub tile (plan docs/plans/done/2026-12-05-hugo-tiles.md H19; sizes small, wide, tall, large), from
+ * github.json (the feeds collector on oslo, mirrored into var/; lib/build-feeds.ts). Settings:
+ *   show       "featured" (default; `repo` owner/name, empty: the first repo of Settings, GitHub)
+ *              | "list" (the Settings repos, as many as the size holds) | "latest" (`latest_by`
+ *              pushed | created) | "activity" (public pushes per week, 12 weeks)
+ * A Settings repo the file does not know shows its label and link only, and the build warns. The build
+ * also writes /data/github-list.json (pages/data/github-list.json.ts): the collector fetches repos of
+ * other owners only when Settings lists them.
+ */
+import { githubHtml, githubModel } from "../../lib/hugo-tiles";
+import { readGithub } from "../../lib/build-feeds";
+import { labelOf, optionOf, viewOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"GitHub">;
+const { tile, site, lang, which } = Astro.props;
+/** list entries per size (one line of name, one of meta) */
+const COUNT: Record<string, Record<string, number>> = { phone: { small: 2, wide: 2, tall: 4, large: 5 }, desktop: { small: 2, wide: 3, tall: 5, large: 7 } };
+const feed = readGithub();
+const m = githubModel(feed, (site.settings as any)?.github_repository?.groups, {
+  show: viewOf("GitHub", tile.settings), repo: String(optionOf("GitHub", tile.settings, "repo") ?? ""),
+  latestBy: String(optionOf("GitHub", tile.settings, "latest_by")), count: COUNT[which === "phone" ? "phone" : "desktop"][tile.size] ?? 2, lang,
+});
+if (!feed) console.warn("GitHub tile: no github.json (ops/now_mirror.sh)");
+else if (m.unknown.length) console.warn(`GitHub tile: github.json has no ${m.unknown.join(", ")} (a repo of Settings appears after the next publish and the next collector run on oslo; a featured repo of another owner must also be in Settings)`);
+const html = githubHtml(m, { label: labelOf(tile, lang), size: tile.size, lang });
+---
+<InlineCss type="GitHub" /><Fragment set:html={html} />

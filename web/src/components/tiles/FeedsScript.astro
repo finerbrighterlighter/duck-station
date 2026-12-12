@@ -1,0 +1,15 @@
+---
+/**
+ * The live script of the tiles B (/js/tiles-feeds.js, plan docs/plans/done/2026-12-05-tiles-b.md), once
+ * per page: each of those tile components puts this beside its markup. A page without them loads
+ * nothing (tiles-runtime.js only sends the "htb-now" event).
+ */
+// f1: the Lights out tile also needs /js/tiles-f1.js (it imports tiles-feeds.js), once per page
+interface Props { f1?: boolean }
+const seen = Astro.locals as any;
+const first = !seen.__htbFeeds;
+seen.__htbFeeds = true;
+const f1 = !!Astro.props.f1 && !seen.__htbF1;
+if (f1) seen.__htbF1 = true;
+---
+{first && <script is:inline type="module" src="/js/tiles-feeds.js"></script>}{f1 && <script is:inline type="module" src="/js/tiles-f1.js"></script>}

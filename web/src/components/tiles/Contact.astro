@@ -1,0 +1,25 @@
+---
+/**
+ * Contact tile (decisions.md "Contact tile (2026-12-07)"; design docs/plans/done/2026-12-07-contact-tile.md;
+ * sizes small, wide, tall, large): the owner's email, phone, address and links from the published
+ * profile (Settings › Contacts › Contact tile, `picks.tile`). Settings: `show` (the kinds this tile
+ * shows, default all) and `label` (default "Contact me"). The markup is lib/contact-tile.ts
+ * contactHtml (the admin board draws the same); the layout comes from the tile's box (inline/Contact.css).
+ * The address links to the OpenStreetMap search without script; /js/contact-tile.js makes it a button that
+ * loads the map chooser (/js/contact-map.js, /css/contact-map.css) on its first press.
+ */
+import { contactCss, contactHtml, contactModel, showOf } from "../../lib/contact-tile";
+import { spanOf, type TileProps } from "../../lib/tiles";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import PageScript from "./PageScript.astro";
+type Props = TileProps<"Contact">;
+const { tile, site, lang, which = "desktop" } = Astro.props;
+const m = contactModel(site.profile, showOf(tile.settings), lang);
+if (!m.items.length) console.warn(`Contact tile ${tile.id}: nothing to show (Settings, Contacts, Contact tile; or the tile's Shows ticks)`);
+// the extra layout CSS (and the small square's words) only where this slot needs it (page weight: the home budget)
+const extra = contactCss(which, tile.size, spanOf(tile, which as any), m.items.length);
+const html = contactHtml(m, { label: labelOf(tile, lang), id: `ct${which[0]}${tile.id}`, lang, words: extra.includes("ContactSq") });
+const map = m.items.some((i) => i.kind === "address");
+---
+<InlineCss type="Contact" />{extra.map((x) => <InlineCss type={x} />)}<Fragment set:html={html} />{map && <PageScript src="/js/contact-tile.js" />}

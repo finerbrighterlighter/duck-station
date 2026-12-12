@@ -1,0 +1,3 @@
+/* Kroner and baht (lib/feed-tiles.ts kronerHtml): the rate, the week change, the source link; the shared base is _feed.css */
+.t-Kroner .fx-r { line-height: 1.05; font-size: clamp(1rem, 10cqi, var(--step-2)); }
+.t-Kroner .fx-src { position: relative; z-index: 2; font-size: var(--step--2, .7rem); color: inherit; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,32 @@
+/* Long-form text on plain pages (Task 8). Imported by about, credits, general. */
+.prose { max-width: var(--measure); padding: 40px var(--pad-r) 64px var(--pad-l); }
+.prose > * + * { margin-top: 1em; }
+.prose h2 { font-size: var(--step-2); color: var(--navy); margin-top: 1.6em;
+  text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.prose h3 { font-size: var(--step-1); color: var(--navy); margin-top: 1.4em; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: 0.3em; }
+.prose blockquote { border-left: 4px solid var(--navy); padding-left: 16px; color: var(--muted); }
+/* body text justified (owner, 2026-12-05), with hyphenation so the gaps stay small; the page lang picks the hyphenation rules */
+.prose > p, .prose > ul > li, .prose > ol > li, .prose > blockquote p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.prose code { background: var(--grey); padding: 0 4px; }
+.prose pre { background: var(--grey); padding: 14px; overflow-x: auto; }
+.prose img { margin: 1em 0; }
+.prose table { border-collapse: collapse; width: 100%; }
+.prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; }
+@media (max-width: 760px) { .prose { padding: 24px 18px 40px; } }
+
+/* Two columns on a wide screen (polish 2026-12-03: About, Blood): the text column on
+   the left, a side column (timeline, gallery) on the right. One column below 1080 px. */
+.two-col { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); column-gap: clamp(40px, 4vw, 72px);
+  align-items: start; padding: 40px var(--pad-r) 64px var(--pad-l); }
+.two-col > .prose { padding: 0; max-width: none; }
+/* the side column starts level with the first section heading (h2 margin: 1.6em of --step-2) */
+.two-col > :not(.prose) { margin-top: calc(var(--step-2) * 1.6); }
+/* a wide side column (Blood gallery): the text column narrower, the photos larger */
+.two-col.side-wide { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); }
+@media (max-width: 1080px) {
+  .two-col, .two-col.side-wide { grid-template-columns: minmax(0, var(--measure)); row-gap: 40px; }
+  .two-col > :not(.prose) { margin-top: 0; }
+}
+@media (max-width: 760px) { .two-col { padding: 24px 18px 40px; } }

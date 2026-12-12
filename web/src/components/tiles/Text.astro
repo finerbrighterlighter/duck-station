@@ -1,0 +1,174 @@
+---
+/**
+ * Text tile (v3, owner request 2026-12-03): title, short text (light Markdown) and links.
+ * Any size and any span; many per board.
+ * Links (2026-12-04): a whole-tile link (`href`), else a title link (`title_href`) and a text
+ * link (`text_href`), each a site path, https, mailto: or tel:. An unsafe link shows plain
+ * text. No link inside a link (lib/text-tile.ts textParts). A mail or phone link starts with
+ * visually hidden "Email: " / "Phone: ". Title and text links have a 44 px tap target; a text
+ * link's focus ring sits on its text box (the box clips its lines).
+ * With nothing to read it is a plain colour block: Tile.astro marks it aria-hidden and
+ * this component draws nothing (no focusable element).
+ * A linked title is a signpost heading (thick yellow underline, navy on yellow).
+ * A live feed (settings.feed) fills a line from the site data: "works" (count and a
+ * featured work) or "posts" (the newest post and its date). Rules: lib/text-tile.ts.
+ * Sizes: large has the display heading (72 px at 1440 px), the other sizes 52 px.
+ * Body (2026-12-06, plan 2026-12-06-text-tile.md): the text is clamped by the real box, to the
+ * whole lines that fit, with "…" (lib/text-tile.ts textBodyHtml and the CSS below); a blank line
+ * starts a paragraph. A title taller than the tile still fails the publish layout check.
+ * Step 3 (2026-12-04): `heading` "auto" (default: display size on large tiles) | "small" |
+ * "big" (the display size on any size); `align` "left" (default) | "centre".
+ */
+import type { Tile } from "../../lib/pb";
+import { featuredWork, paperHeadline, type TileProps } from "../../lib/tiles";
+import { fmtDate, listed } from "../../lib/posts";
+import { hintHtml, plainMd, textBodyHtml, textParts, withCount } from "../../lib/text-tile";
+import { optionOf } from "../../lib/tile-options";
+import { tileText } from "../../lib/tile-i18n";
+import { defaultLanguage, langIdOf } from "../../i18n/languages";
+import { existsIn } from "../../i18n/versions";
+import { t as tr } from "../../i18n/catalog";
+type Props = TileProps<"Text">;
+const { tile: rec, site, lang } = Astro.props;
+const s = rec.settings ?? {};
+const t = textParts(s, lang, tileText(rec, langIdOf(lang) ?? ""), existsIn(site, lang));
+// on another language's page the English feed titles carry the default language's lang
+const en = lang.default ? undefined : defaultLanguage(site.settings).hreflang;
+const tile = t.tileLink;
+const stretchTitle = !!tile && !!t.title;
+const stretchText = !!tile && !t.title;
+/** the link on the title or the text box: the tile link (stretched) or its own link */
+const titleA = stretchTitle ? tile : t.titleLink;
+const textA = stretchText ? tile : t.textLink;
+const relOf = (l?: { external: boolean }) => (l?.external ? "noopener" : undefined);
+const hintOf = (l?: { hint: string }) => hintHtml(l?.hint ?? "");
+
+// live feeds
+let feedLine: { href: string; text: string; lang?: string } | undefined;
+let more: { href?: string; text: string; lang?: string } | undefined;
+let text = t.text;
+if (t.feed === "works") {
+  text = withCount(text, site.works.length);
+  // settings.more "none": no featured line (a FeaturedPaper tile already shows it)
+  const w = s.more === "none" ? undefined : featuredWork(rec, site.works) ?? site.works.find((x) => x.type === "journal");
+  if (w) more = { href: w.url, text: `${String(s.more ?? "").trim() || tr(lang, "text.featured")}: ${paperHeadline(rec, w)}`, lang: en };
+} else if (t.feed === "posts") {
+  const p = listed(site, "en")[0];
+  if (p) {
+    feedLine = { href: p.url, text: p.title, lang: en };
+    more = { text: fmtDate(p.date) };
+  }
+}
+// "{count}" in the title too, with the Works live line (2026-12-06; a big number of works)
+const title = t.feed === "works" ? withCount(t.title, site.works.length) : t.title;
+// style "number" (2026-12-06): the title is a big figure (not a heading: "16" alone says nothing), the text its label
+const number = optionOf("Text", s, "style") === "number" && !!title;
+// a tile link on the figure is named by the figure and the label; the label itself is then hidden from screen readers
+const label = number && stretchTitle && text && !feedLine ? plainMd(text) : "";
+// the body: the text (or the live line) with its ghost copy (lib/text-tile.ts textBodyHtml)
+const body = textBodyHtml({
+  text, feedLine, mdLinks: t.mdLinks, hidden: !!label,
+  link: textA ? { href: textA.href, external: textA.external, hint: textA.hint, stretch: stretchText } : undefined,
+});
+const heading = optionOf("Text", s, "heading");
+const centre = optionOf("Text", s, "align") === "centre";
+const valign = optionOf("Text", s, "valign");
+---
+{!t.empty && (
+  <div class:list={["tx", { "tx-h-small": heading === "small", "tx-h-big": heading === "big", "tx-centre": centre, "tx-v-top": valign === "top", "tx-v-bottom": valign === "bottom" }]}>
+    {title && (number
+      ? <p class:list={["tx-fig", { "tx-has-link": !!t.titleLink }]} lang={t.titleLang}>
+          {titleA
+            ? <a class:list={[{ stretch: stretchTitle, "tx-link": !stretchTitle }]} href={titleA.href} rel={relOf(titleA)}><Fragment set:html={hintOf(titleA)} /><span class="sign">{title}</span>{label && <span class="sr-only"> {label}</span>}</a>
+            : title}
+        </p>
+      : <h2 class:list={["tx-title", { "tx-has-link": !!t.titleLink }]} lang={t.titleLang}>
+        {titleA
+          ? <a class:list={[{ stretch: stretchTitle, "tx-link": !stretchTitle }]} href={titleA.href} rel={relOf(titleA)}><Fragment set:html={hintOf(titleA)} /><span class="sign">{title}</span></a>
+          : title}
+      </h2>
+    )}
+    <Fragment set:html={body} />
+    {more && (more.href
+      ? <p class="tx-more"><a class="above" href={more.href} lang={more.lang}>{more.text}</a></p>
+      : <p class="tx-more" lang={more.lang}>{more.text}</p>)}
+  </div>
+)}
+
+<style is:global>
+  /* Text tile classes (tx-*) are this tile's own; a .t-Text prefix only where tiles.css rules (.tile h2) would win. */
+  /* the content fills the tile; its justify-content sets the vertical position. No flex shrink but the body:
+     a title that does not fit shows as overflow, so the publish layout check names the tile */
+  .tx { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; justify-content: center; }
+  .tx > * { flex-shrink: 0; }
+  .tx, .t-Text .tx-title { hyphens: auto; overflow-wrap: anywhere; }
+  /* tiles.css .tile h2 keeps word-break: keep-all (Burmese) */
+  .t-Text .tx-title { font-weight: 800; line-height: 1; font-size: clamp(34px, 11cqi, 52px); margin: 0; text-wrap: balance; }
+  /* large and big titles: one size rule on desktop and phone (the phone had 15cqi; 2026-12-06 budget) */
+  .t-Text .s-large .tx-title, .t-Text .tx-h-big .tx-title { font-size: clamp(40px, 14.5cqi, 72px); }
+  .t-Text .tx-h-small .tx-title { font-size: clamp(22px, 7cqi, 34px); }
+  /* a linked title that wraps: room under each line for the thick underline (tiles.css .sign), which
+     at line-height 1 ran through the next line like a strike-through (owner 2026-12-06, phone) */
+  .t-Text .tx-title:has(.sign) { line-height: 1.35; }
+  .tx-title a:is(:hover, :focus-visible) .sign { text-decoration-thickness: 8px; }
+  /* Body (2026-12-06, lib/text-tile.ts textBodyHtml): one grid cell holds .tx-f (a size container with
+     the text) and the hidden ghost copy, which gives the body its natural height. When the content is
+     taller than the tile, the body shrinks to the room left, and the container steps set the clamp to
+     the whole lines that fit: --n 1 to 8 (8 was the most of the old size clamps; no clamp where lh
+     queries fail; the ghost has no clamp). The --g block gaps of half a line count first; the extra
+     1 px lets a last line that is 1 px short still show (within the publish check's 2 px). */
+  .tx-b { flex-shrink: 1; min-height: 1lh; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    font-size: 20px; line-height: round(1.45em, 1px); text-wrap: pretty; }
+  /* whole-pixel line heights (lines add up to exact multiples of 1lh for the steps below); without round() the
+     page line heights apply, 1.45 and 1.8 on /mm/ (base.css) */
+  .tx-b:lang(my) { line-height: round(1.8em, 1px); }
+  .tx-b > * { grid-area: 1 / 1; }
+  .tx-f { container-type: size; height: calc(100% - var(--g, 0) * .5lh + 1px); }
+  .tx-text { max-width: 32ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--n); overflow: hidden; }
+  .tx-g { display: block; visibility: hidden; -webkit-line-clamp: none; }
+  .tx-text > * + *, .tx-text > a > * + * { margin-top: .5lh; }
+  @container (min-height:.2lh){.tx-text{--n:1}}@container (min-height:2lh){.tx-text{--n:2}}@container (min-height:3lh){.tx-text{--n:3}}@container (min-height:4lh){.tx-text{--n:4}}@container (min-height:5lh){.tx-text{--n:5}}@container (min-height:6lh){.tx-text{--n:6}}@container (min-height:7lh){.tx-text{--n:7}}@container (min-height:8lh){.tx-text{--n:8}}
+  /* Burmese runs wider than 32 Latin ch */
+  .tx-text:lang(my) { max-width: none; }
+  .s-large .tx-b { font-size: 22px; }
+  .s-large .tx-text { max-width: 30ch; }
+  /* the body has a top margin only under a title (22 px; 16 px on the phone) or a figure (8 px) */
+  .tx-title + .tx-b { margin-top: 22px; }
+  /* Markdown links as post links: underline red, yellow on navy; thicker on hover (base.css) */
+  .tx-text a { text-decoration-color: var(--red); }
+  .c-navy .tx-text a { text-decoration-color: var(--yellow); }
+  /* live line, featured line and text links: an underline only on hover and focus */
+  :is(a.above, .tx-more a, .tx-text a.tx-link, .tx-title a, .tx-fig a) { text-decoration: none; }
+  :is(a.above, .tx-more a, .tx-text a.tx-link):is(:hover, :focus-visible) { text-decoration: underline; }
+  /* a live line link sits above the title's tile link (.tx-f is a stacking context; tiles.css .above) */
+  .tx-b:has(.above) { position: relative; z-index: 2; pointer-events: none; }
+  .tx a.above { pointer-events: auto; }
+  .tx-more { margin-top: 16px; font-size: 18px; font-weight: 700; }
+  .tx-more::before { content: "›\00a0\00a0"; }
+  /* title and text links (2026-12-04): a 44 px tap target without moving the text; the text
+     box clips its lines, so a text link's focus ring sits on the box */
+  .tx-has-link { position: relative; }
+  .tx-title a.tx-link::after { content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    height: max(100%, 44px); transform: translateY(-50%); }
+  .tx-text.tx-has-link { min-height: 44px; }
+  .tx-text a.tx-link::after { content: ""; position: absolute; inset: 0; }
+  .tx-text a.tx-link:focus-visible { outline: none; box-shadow: none; }
+  .tx-text.tx-has-link:has(a.tx-link:focus-visible) { outline: 3px solid var(--t-ring, var(--navy)); outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--t-ring-in, var(--yellow)); }
+  /* step 3: alignment; 2026-12-06: vertical position (centre is the default) */
+  .tx-centre { text-align: center; align-items: center; }
+  .tx-v-top { justify-content: flex-start; }
+  .tx-v-bottom { justify-content: flex-end; }
+  /* lists: a hanging indent; the clamp counts their lines */
+  .tx-text :is(ul, ol) { padding-left: 1.1em; }
+  /* style "number": the title as a big figure with lining, even-width numerals; the text is its label */
+  .tx-fig { font-weight: 800; line-height: .95; font-size: clamp(44px, min(30cqi, 42cqh), 150px); font-variant-numeric: lining-nums tabular-nums; }
+  .tx-fig + .tx-b { margin-top: 8px; }
+  @media (max-width: 760px) {
+    .t-Text .tx-title { font-size: clamp(30px, 11cqi, 52px); }
+    .t-Text .tx-h-small .tx-title { font-size: clamp(22px, 8cqi, 30px); }
+    .tx-b, .s-large .tx-b { font-size: clamp(16px, 5.3cqi, 19px); }
+    .tx-title + .tx-b { margin-top: 16px; }
+    .tx-more { font-size: 17px; margin-top: 12px; }
+  }
+</style>

@@ -1,0 +1,12 @@
+[Unit]
+Description=duck_station now.json on oslo (holidays: public holidays of every Based in country into cache/holidays.json, and the current one into now.json; Google calendar ICS; daily)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=120
+WorkingDirectory=%h/Sandbox/duck_now
+ExecStart=%h/Sandbox/duck_now/.venv/bin/python now.py --env secrets/web.env --file public/now.json --place-cache cache/place.json --holiday-cache cache/holidays.json --only holidays

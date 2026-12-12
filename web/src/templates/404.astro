@@ -1,0 +1,42 @@
+---
+/**
+ * "Not found" template (Task 8; localisation S5). Routes: pages/404.astro (/404.html, served
+ * for unknown paths: not_found_handling) and pages/[locale]/404.astro (/<prefix>/404.html, the
+ * nearest 404 under a language prefix). Its links lead to the language's own pages when it has
+ * them (i18n/versions.ts), else to the default language's.
+ * Duck pass (2026-12-04): the kit's `quack` duck. It carries the page's mood, so it has alt text.
+ * The site has no quack sound yet, so a tap does nothing.
+ */
+import Base from "../layouts/Base.astro";
+import type { Site } from "../lib/pb";
+import { t } from "../i18n/catalog";
+import { defaultLanguage, type Language } from "../i18n/languages";
+import { localUrl } from "../i18n/versions";
+import { duckSrc } from "../lib/ducks";
+
+interface Props { lang: Language; site: Site }
+const { lang, site } = Astro.props;
+const link = (path: string) => localUrl(site, lang, path);
+const home = link("/");
+const works = link("/works/");
+const posts = link("/posts/");
+const main = defaultLanguage(site.settings);
+const hl = (l: { own: boolean }) => (l.own ? undefined : main.hreflang);
+---
+<Base title={t(lang, "notfound.title")} lang={lang.hreflang} noindex>
+  <section class="lost" data-head="white">
+    <p class="word mono" aria-hidden="true">404</p>
+    <h1>{t(lang, "notfound.heading")}</h1>
+    <p class="intro">{t(lang, "notfound.body")}</p>
+    <p class="links"><a class="btn y main" href={home.href}>{t(lang, "notfound.home")}</a> <a class="btn" href={works.href} hreflang={hl(works)}>{t(lang, "works.title")}</a> <a class="btn" href={posts.href} hreflang={hl(posts)}>{t(lang, "posts.title")}</a></p>
+    <img src={duckSrc("quack")} alt={t(lang, "duck.quack")} width="96" height="96" />
+  </section>
+</Base>
+
+<style>
+  .lost { background: var(--head-bg); color: var(--head-fg); padding: 64px var(--pad-r) 64px var(--pad-l); display: grid; gap: 18px; justify-items: start; max-width: 60ch; }
+  .word { font-size: var(--step-6); color: var(--navy); line-height: 1; }
+  h1 { font-size: var(--step-4); color: var(--navy); }
+  .intro { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>

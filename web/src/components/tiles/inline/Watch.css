@@ -1,0 +1,6 @@
+/* Watch of the day (lib/tiles-a.ts watchHtml): the model large, the movement small; wide: the photo right */
+.t-Watch .wa { margin: auto 0 0; display: flex; flex-direction: column; min-width: 0; }
+.t-Watch .wa b { font-size: var(--step-2); line-height: 1.1; overflow-wrap: anywhere; }
+.t-Watch .wa small { font-family: var(--mono); }
+.t-Watch .wa-ph { position: absolute; top: var(--tile-pad); right: var(--tile-pad); width: 40%; height: calc(100% - 2 * var(--tile-pad)); object-fit: contain; }
+.t-Watch .wa:has(.wa-ph:not([hidden])) { padding-right: 44%; }

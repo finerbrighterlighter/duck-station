@@ -1,0 +1,61 @@
+---
+/**
+ * Top artist tile (2026-12-04; sizes small, wide, tall, large): the most played artists of this
+ * week, month or year, from now.json `top_artists` (py/htb/now.py asks Koito on oslo, then
+ * ListenBrainz statistics, every hour). lib/live-tiles.ts topArtistModel. Settings:
+ *   view    "single" (default): the top artist's name, big; "list": up to `length` names in order
+ *   period  "week" (default) | "month" | "year"
+ *   length  list: 1 to 5 (default 5); 1 is the Single view
+ *   count   "40 plays" with each name (default on)
+ *   flap    single: the name on split-flap cells (up to 12 characters, else plain text)
+ *   image   single: the artist's photo from Koito beside the name (wide and large tiles)
+ *   label   overrides "Most played this {period}"; live_dot false hides the dot; the dot shows only
+ *           on a day a song was played (UTC date; decisions "Red dot", LiveDot.astro)
+ * The build writes the names from the now.json it reads (no-script first value); tiles-runtime.js
+ * draws them again from the live now.json (updateTopArtists). No data: "Quiet for now.".
+ * An artist name comes from outside: plain text in its own case, cut at a word with "…" (fitWords).
+ * No photo: no image element (never a placeholder).
+ */
+import { readNow } from "../../lib/now";
+import { topArtistModel } from "../../lib/live-tiles";
+import SplitFlap from "../board/SplitFlap.astro";
+import LiveDot from "./LiveDot.astro";
+import { pageLabel } from "../../lib/tile-options";
+import { t } from "../../i18n/catalog";
+type Props = TileProps<"TopArtist">;
+const { tile, lang } = Astro.props;
+const m = topArtistModel(tile.settings, readNow(), lang, pageLabel(tile, lang));
+const top = m.rows[0];
+const photoOk = m.image && tile.size !== "small" && tile.size !== "tall";
+const photo = photoOk && !!top?.image;
+// no artist yet: a span, not an empty link (tiles-runtime.js turns it into the link when data comes)
+const Link = top ? "a" : "span";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+---
+<InlineCss type="TopArtist" />
+<i class="zz" aria-hidden="true"></i>
+<div class:list={["ta", `v-${m.view}`, { "is-empty": !top }]} data-top-artists data-period={m.period} data-len={m.length}
+  data-count={m.count ? "1" : "0"} data-photo={photoOk ? "1" : "0"}>
+  <span class="k"><LiveDot tile={tile} lang={lang} />{m.label}</span>
+  {m.view === "single" ? (
+    <div class="ta-one" hidden={top ? undefined : true}>
+      {photo && <img class="ta-img" data-ta-img src={top!.image} alt="" width="300" height="300" loading="lazy" decoding="async" />}
+      <span class="ta-who">
+        <Link class="stretch ta-name" href={top?.href} data-ta-link>
+          {m.flap
+            ? <SplitFlap value={top?.name ?? ""} max={12} size={tile.size === "small" ? "m" : "l"} attrs={{ "data-ta-flap": "" }} />
+            : <span class="ta-big" data-ta-name data-fit="2">{top?.name ?? ""}</span>}
+        </Link>
+        {m.count && <span class="status ta-plays" data-ta-plays>{top?.plays ?? ""}</span>}
+      </span>
+    </div>
+  ) : (
+    <ol class="ta-list" data-ta-list aria-label={m.label}>
+      {m.rows.map((r) => (
+        <li><a href={r.href}><span class="ta-name" data-fit="1">{r.name}</span>{m.count && <span class="ta-plays">{r.plays.split(" ")[0]}<span class="ta-unit"> {r.plays.split(" ")[1]}</span></span>}</a></li>
+      ))}
+    </ol>
+  )}
+  <span class="ta-quiet" data-ta-quiet hidden={top ? true : undefined}>{t(lang, "js.quiet")}</span>
+</div>

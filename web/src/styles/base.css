@@ -1,0 +1,182 @@
+/* Base element styles and shared chrome (Task 5). Tokens come from tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* [hidden] always hides, whatever display a component sets (filters and toggles rely on it). */
+[hidden] { display: none !important; }
+/* Page background = the top bar colour (decisions.md "Safe areas", Safari 26 rule).
+   iOS 26 Safari ignores <meta name="theme-color"> and paints the status-bar area from the
+   page background (body, else html), unless a fixed or sticky element touches the top edge.
+   So html and body take --bar-bg (set on :root below, per layout); the top overscroll shows
+   it too. <main> paints white over it (flow-root keeps child margins inside the white);
+   the footer paints grey to the bottom of the screen (components/Footer.astro). */
+html, body {
+  background: var(--bar-bg, var(--white));
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+main { display: flow-root; background: var(--white); }
+img, svg, video { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 4px; }
+h1, h2, h3 { line-height: 1.1; font-weight: 800; }
+h1 { font-size: var(--step-5); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+code, kbd, pre, samp { font-family: var(--mono); }
+
+/* visible focus everywhere, readable on white, grey, yellow and navy */
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--yellow);
+}
+.on-dark :focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 6px var(--navy); } /* tiles: tiles.css, per layout */
+
+.skip {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  padding: 10px 14px; background: var(--yellow); color: var(--navy); font-weight: 800;
+}
+.skip:focus { top: 8px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Block tones (decisions.md "Top bar follows the first block", 2026-12-03).
+   The first block under the top bar names its colour in data-head ("yellow", "navy",
+   "light", "white"), or per layout in data-head-d (desktop, 761 px and up) and data-head-p
+   (phone, up to 760 px). The block paints itself with --head-bg / --head-fg, and the top
+   bar takes the same colour through :has(), so a block that changes colour takes the bar
+   along. The variables sit on :root, so html and body paint the same colour (see the top).
+   Home: the .tiles board carries the colour of its row 1, column 1 tile per layout
+   (lib/tiles.ts headTone). integrations/head-tone.ts writes both colours into
+   <meta name="theme-color" media=...> for Chrome and Safari before 26. Navy: white text, yellow accent and focus ring.
+   Yellow: --bar-red keeps the brand red current-page line in dark mode (styles/dark.css makes --red lighter). */
+[data-head="yellow"] { --head-bg: var(--yellow); --head-fg: var(--navy-b); }
+[data-head="navy"] { --head-bg: var(--navy-b); --head-fg: var(--white-b); --bar-accent: var(--yellow); --bar-focus: var(--yellow); --bar-ring: var(--navy-b); }
+[data-head="light"] { --head-bg: var(--grey); --head-fg: var(--navy); }
+[data-head="white"] { --head-bg: var(--white); --head-fg: var(--navy); }
+:root:has(#main [data-head="yellow"]) { --bar-bg: var(--yellow); --bar-fg: var(--navy-b); --bar-red: var(--red-b); }
+:root:has(#main [data-head="navy"]) { --bar-bg: var(--navy-b); --bar-fg: var(--white-b); --bar-accent: var(--yellow); --bar-focus: var(--yellow); --bar-ring: var(--navy-b); }
+:root:has(#main [data-head="light"]) { --bar-bg: var(--grey); --bar-fg: var(--navy); }
+:root:has(#main [data-head="white"]) { --bar-bg: var(--white); --bar-fg: var(--navy); }
+@media (min-width: 761px) {
+  [data-head-d="yellow"] { --head-bg: var(--yellow); --head-fg: var(--navy-b); }
+  [data-head-d="navy"] { --head-bg: var(--navy-b); --head-fg: var(--white-b); --bar-accent: var(--yellow); --bar-focus: var(--yellow); --bar-ring: var(--navy-b); }
+  [data-head-d="light"] { --head-bg: var(--grey); --head-fg: var(--navy); }
+  [data-head-d="white"] { --head-bg: var(--white); --head-fg: var(--navy); }
+  :root:has(#main [data-head-d="yellow"]) { --bar-bg: var(--yellow); --bar-fg: var(--navy-b); --bar-red: var(--red-b); }
+  :root:has(#main [data-head-d="navy"]) { --bar-bg: var(--navy-b); --bar-fg: var(--white-b); --bar-accent: var(--yellow); --bar-focus: var(--yellow); --bar-ring: var(--navy-b); }
+  :root:has(#main [data-head-d="light"]) { --bar-bg: var(--grey); --bar-fg: var(--navy); }
+  :root:has(#main [data-head-d="white"]) { --bar-bg: var(--white); --bar-fg: var(--navy); }
+}
+@media (max-width: 760px) {
+  [data-head-p="yellow"] { --head-bg: var(--yellow); --head-fg: var(--navy-b); }
+  [data-head-p="navy"] { --head-bg: var(--navy-b); --head-fg: var(--white-b); --bar-accent: var(--yellow); --bar-focus: var(--yellow); --bar-ring: var(--navy-b); }
+  [data-head-p="light"] { --head-bg: var(--grey); --head-fg: var(--navy); }
+  [data-head-p="white"] { --head-bg: var(--white); --head-fg: var(--navy); }
+  :root:has(#main [data-head-p="yellow"]) { --bar-bg: var(--yellow); --bar-fg: var(--navy-b); --bar-red: var(--red-b); }
+  :root:has(#main [data-head-p="navy"]) { --bar-bg: var(--navy-b); --bar-fg: var(--white-b); --bar-accent: var(--yellow); --bar-focus: var(--yellow); --bar-ring: var(--navy-b); }
+  :root:has(#main [data-head-p="light"]) { --bar-bg: var(--grey); --bar-fg: var(--navy); }
+  :root:has(#main [data-head-p="white"]) { --bar-bg: var(--white); --bar-fg: var(--navy); }
+}
+
+/* top bar (mockups/pages.css); its colour follows the first block (above), white by default */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px var(--pad-r) 18px var(--pad-l); background: var(--bar-bg, var(--white)); color: var(--bar-fg, var(--navy)); }
+.bar .home { display: flex; align-items: center; text-decoration: none; }
+/* every page: the house style lockup (lib/lockup.ts), above its 131 px minimum, with its clear space (0.58 × its height) inside the bar padding and gap; phones: the logo duck alone */
+.bar .lockup img { display: block; width: auto; height: 28px; }
+.bar nav { display: flex; gap: 28px; font-weight: 600; margin-left: auto; }
+.bar nav a[aria-current] { text-decoration-color: var(--bar-accent, var(--bar-red, var(--red))); text-decoration-thickness: 3px; }
+/* home: the Name tile opens the layout, so the bar drops its lockup there (the nav stays right: margin-left auto) */
+@media (min-width: 761px) { .bar.brand-off-d .home { display: none; } }
+@media (max-width: 760px) { .bar.brand-off-p .home { display: none; } }
+.bar :focus-visible { outline-color: var(--bar-focus, var(--navy)); box-shadow: 0 0 0 6px var(--bar-ring, var(--yellow)); }
+/* home pages (v3): a taller bar, bold links, no underline until hover (the current page keeps its line) */
+.bar.bar-home { padding-top: 22px; padding-bottom: 22px; }
+.bar.bar-home nav { gap: 34px; font-weight: 800; font-size: 19px; }
+.bar.bar-home nav a:not([aria-current]) { text-decoration: none; }
+.bar.bar-home nav a:hover, .bar.bar-home nav a:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--bar-accent, currentColor); }
+@media (max-width: 760px) {
+  .bar.bar-home { padding-top: 16px; padding-bottom: 16px; }
+  .bar.bar-home nav { gap: 16px; font-size: 16px; }
+}
+
+/* shared bits used by several pages (mockups/pages.css) */
+.live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red);
+  margin-right: 8px; vertical-align: middle; }
+.u { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.btn { display: inline-block; padding: 11px 18px; font-weight: 700; text-decoration: none;
+  border: 2px solid var(--navy); color: var(--navy); background: var(--white); }
+.btn.y { background: var(--yellow); border-color: var(--yellow); }
+.btn.y.main { border-color: var(--red); border-width: 1px; } /* main action: thin red border */
+.btn.n { background: var(--navy); color: var(--white); }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 6px 12px; background: var(--grey); color: var(--navy); font-size: 15px; }
+.note { font-size: 14px; color: var(--muted); }
+
+/* Burmese: three tiers (Task 10 refines) */
+:lang(my) { font-family: var(--mm-body); line-height: 1.8; }
+:lang(my) :is(h1, h2, h3) { font-family: var(--mm-display); font-weight: 400; line-height: 1.5; }
+/* Inline elements inside Burmese text keep their parent's font: without this, :lang(my)
+   reset the .my-w syllable spans in titles to the body font, so only the first letter
+   of a heading drew in Waso. */
+:lang(my) :is(span, a, em, strong, b, i, small) { font-family: inherit; }
+/* Home tiles have fixed heights: an inline element on /mm/ (a .my-w syllable span, a cut
+   span in a list entry) keeps its parent's line height too, so it cannot make a line box
+   taller than the tile's own line height (the publish overflow check measures /mm/). */
+:where(.tiles) :is(span, a, em, strong, b, i, small):lang(my) { line-height: inherit; }
+:lang(my) .voice { font-family: var(--mm-voice); }
+/* Task 10: the build wraps multi-grapheme Burmese syllables in .my-w; lines break only between syllables */
+.my-w { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .bar { padding: 14px max(18px, var(--safe-r)) 14px max(18px, var(--safe-l)); }
+  .bar .lockup img { height: 27px; }
+  .bar nav { gap: 16px; font-size: 16px; }
+}
+
+/* prefers-reduced-motion stops all non-essential motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* print colophon (Base.astro, plan 2026-12-05-hugo-tiles H21): paper only. No box behind the
+   lockup (house_style ch. 3): it sits on the page's own white ground (the print theme below). */
+.pc { display: none; }
+@media print { .pc { display: block; margin-top: 2em; padding-top: 8px; border-top: 1px solid; font-size: 9pt; break-inside: avoid; }
+  .pc img { display: block; width: 30mm; height: auto; margin: 1mm 0 3mm; } }
+/* Print theme (owner and coordinator, 2026-12-07): paper is white with navy ink. The page ground,
+   the top bar and every head block (data-head*, also the home board) lose their coloured ground,
+   also when a browser prints backgrounds, and their text, labels and borders take the navy ink.
+   So every mark on paper (the bar lockup, the colophon) sits on white and the navy file is right,
+   with no box behind it (house_style ch. 3), and head text never prints pale. Buttons in a head
+   keep their fill (the yellow PDF button). dark.css is screen only, so the colour scheme does not
+   matter here. Pages hide their screen-only head controls in their own CSS (works.css). */
+@media print {
+  :root, [data-head], [data-head-d], [data-head-p] {
+    --bar-bg: transparent !important; --bar-fg: #00205B !important; --head-bg: transparent !important; --head-fg: #00205B !important;
+    --bar-accent: #BA0C2F !important; --bar-red: #BA0C2F !important; }
+  html, body, header.bar, :is([data-head], [data-head-d], [data-head-p]),
+  :is(header.bar, [data-head], [data-head-d], [data-head-p]) :not(.btn) { background: none !important; }
+  header.bar, :is([data-head], [data-head-d], [data-head-p]),
+  :is(header.bar, [data-head], [data-head-d], [data-head-p]) * { color: #00205B !important; border-color: #00205B !important; }
+  /* coloured tiles and blocks (owner, 2026-12-07): the same rule, plus a thin navy border so the shape stays.
+     Home board tiles, the /posts/ wall, work page boards and facts, the About timeline, post pull
+     quotes and the post end card (component classes: important beats their scoped rules). */
+  :is(.tiles .tile, .wall .t, .board, .facts > div, .timeline, .prose .pull, .done) {
+    background: none !important; color: #00205B !important; border: 1px solid #00205B !important; }
+  :is(.tiles .tile, .wall .t, .board, .facts > div, .timeline, .prose .pull, .done) :not(.btn) {
+    background-color: transparent !important; background-image: none !important; color: #00205B !important; border-color: #00205B !important; }
+}

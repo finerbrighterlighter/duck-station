@@ -1,0 +1,42 @@
+---
+/**
+ * End of a post: the deadpan answer and tiles to the older and newer post.
+ * The mood line shows for a few seconds when the card scrolls into view (end-mood.js).
+ */
+import type { Post } from "../../lib/pb";
+import { t } from "../../i18n/catalog";
+import type { Language } from "../../i18n/languages";
+interface Props { older?: Post; newer?: Post; lang?: Language }
+const { older, newer, lang } = Astro.props;
+// a Burmese title on an English page (the default language's list holds lang "en" posts only, so
+// this is a neighbour in another language): lang="my"
+const tileLang = (p: Post) => (p.lang === "mm" && (!lang || lang.default) ? "my" : undefined);
+---
+<div class="end">
+  <div class="done">
+    <b>{t(lang ?? "en", "end.done")} <span class="mood" data-mood={t(lang ?? "en", "end.mood")} aria-hidden="true"></span></b>
+  </div>
+  {older && <a class="t" href={older.url}><small>{t(lang ?? "en", "end.older")}</small><span lang={tileLang(older)}>{older.title}</span></a>}
+  {newer && <a class="t" href={newer.url}><small>{t(lang ?? "en", "end.newer")}</small><span lang={tileLang(newer)}>{newer.title}</span></a>}
+</div>
+
+<style>
+  .end { margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .done { grid-column: span 2; background: var(--yellow); color: var(--navy); padding: 22px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .done b { font-size: 22px; }
+  /* The mood line appears for a few seconds when the reader reaches the end, then fades (end-mood.js). */
+  .mood { transition: opacity .6s ease; }
+  .mood.gone { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .mood { transition: none; } }
+  a.t { background: var(--grey); color: var(--navy); padding: 18px 22px; text-decoration: none; min-height: 110px;
+    display: flex; flex-direction: column; justify-content: flex-end; }
+  a.t:only-of-type { grid-column: span 2; }
+  a.t small { font-size: 14px; color: var(--muted); }
+  a.t span { font-weight: 800; font-size: 18px; }
+  @media (max-width: 760px) {
+    .done { flex-direction: column; align-items: flex-start; }
+  }
+  /* dark mode: a navy or yellow block keeps the light palette (an island, styles/dark.css) */
+  @media screen and (prefers-color-scheme: dark) { .done { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } }
+</style>

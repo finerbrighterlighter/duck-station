@@ -1,0 +1,42 @@
+{
+ "format": "stamp/1",
+ "source": "duck-screens-saver",
+ "hash": "14b5957561a4067d",
+ "count": 28,
+ "items": {
+  "animation.html": "36d723ef606b2b5d",
+  "animation/assets-boxes.js": "7ef69a90586b2a6a",
+  "animation/assets-bp.js": "da99d64e8c3277a0",
+  "animation/assets.js": "eca0d5f36b0eed5d",
+  "animation/core.js": "cd6cb551571a88d1",
+  "animation/lib.js": "2128e3627dcacbc4",
+  "animation/modes/assembly.js": "f814c086f6bf84cf",
+  "animation/modes/blueprint.js": "d91cbc2d510ff0cf",
+  "animation/modes/bounce.js": "9568374f2e48780b",
+  "animation/modes/classic-bubbles.js": "8ae04aa2c285510b",
+  "animation/modes/classic-duckspace.js": "e42c1252b2d18447",
+  "animation/modes/classic-flap.js": "ce49a7e7cd2a4332",
+  "animation/modes/classic-marquee.js": "0dde07f41a017601",
+  "animation/modes/classic-maze.js": "c410ec86d6dbe586",
+  "animation/modes/classic-mystify.js": "0288867bf99230bf",
+  "animation/modes/classic-ribbons.js": "facc516344921158",
+  "animation/modes/classic-text3d.js": "5d14ef8532b1729e",
+  "animation/modes/classic-xp.js": "2a3b5728335864ba",
+  "animation/modes/clock.js": "082acf451da7e0b3",
+  "animation/modes/day.js": "76c6800a17aec381",
+  "animation/modes/flyover.js": "3a4b1ec895d5d4a5",
+  "animation/modes/mac-flurry.js": "1a98851a3ca8e0c6",
+  "animation/modes/mac-name.js": "cfb03d31e0e30ba3",
+  "animation/modes/mac-word.js": "be3cff69834b4413",
+  "animation/modes/parade.js": "69a1c0e1a6818ba9",
+  "animation/modes/pond.js": "373792b3864be6d4",
+  "animation/modes/tour.js": "2cf9dfc696d12c86",
+  "animation/modes/voxel.js": "910d765edba33163"
+ },
+ "inputs": {
+  "duck-mascot": {
+   "hash": "9d9546df2c90a5e5",
+   "from": "~/Sandbox/duck_mascot/out/stamp.json"
+  }
+ }
+}

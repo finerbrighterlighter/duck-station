@@ -1,0 +1,36 @@
+---
+/**
+ * Daylight tile (tile templates step 5, decision R2-Q7; sizes small, wide, tall): the day length,
+ * sunrise and sunset at a place today. lib/tile-options.ts daylightModel (NOAA solar formulas,
+ * sunDay). Settings:
+ *   view        "compact" (default) | "bar" (adds a 24 h bar with the daylight part filled)
+ *   place       the {place} in the label (default "Trondheim")
+ *   lat, lon    degrees (default 63.43, 10.4: Trondheim)
+ *   zone        an IANA time zone (default Europe/Oslo; 2026-12-04)
+ *   label       overrides "Daylight in {place}" (the i18n label on /mm/)
+ * Polar night: "Sun: not today."; midnight sun: "Sun: not setting.", in place of the numbers.
+ * The build writes the first value (no script needed); tiles-runtime.js computes it again in the
+ * browser (data-sun, data-lat, data-lon, data-tz), so the tile turns over at the place's midnight.
+ * The day length is the focal point (split-flap).
+ */
+import { daylightModel, pageLabel } from "../../lib/tile-options";
+import SplitFlap from "../board/SplitFlap.astro";
+import { t } from "../../i18n/catalog";
+type Props = TileProps<"Daylight">;
+const { tile, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const d = daylightModel(tile.settings, now, lang, pageLabel(tile, lang));
+const polar = d.kind !== "normal";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+---
+<InlineCss type="Daylight" />
+<div class:list={["dl", `v-${d.view}`]} data-sun data-lat={d.lat} data-lon={d.lon} data-tz={d.tz}>
+  <span class="k">{d.label}</span>
+  <span class="dl-len" hidden={polar ? true : undefined}><SplitFlap value={d.length || "0H 00M"} max={8} size={tile.size === "small" ? "l" : "xl"} /></span>
+  <span class="dl-polar" data-sun-polar hidden={polar ? undefined : true} style={`--n:${Math.max(d.polar.length, 15)}`}>{d.polar}</span>
+  <span class="status dl-times" hidden={polar ? true : undefined}><span class="dl-t">{t(lang, "daylight.sunrise")} <span data-sun-rise>{d.rise}</span></span> <span class="dl-t">{t(lang, "daylight.sunset")} <span data-sun-set>{d.set}</span></span></span>
+  {d.view === "bar" && (
+    <span class="dl-bar" aria-hidden="true" data-sun-bar>{d.bar.map((b) => <span class="dl-seg" style={`left:${b.from}%;width:${Math.max(0, b.to - b.from)}%`}></span>)}</span>
+  )}
+</div>

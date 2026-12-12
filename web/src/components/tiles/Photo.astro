@@ -1,0 +1,255 @@
+---
+/**
+ * Photo tiles (v3, "OsloMet pass"): one photo, any size or span. Two tile types draw with this
+ * component (split 2026-12-05, lib/photo-type.ts; the CSS class t-Photo is on both):
+ *   MyPhoto   "My photo": this image or portrait art; the whole tile links to About
+ *             ("About Htun Teza"); a caption is plain text
+ *   Unsplash  one chosen Unsplash photo or a random one; the caption links to Unsplash
+ *
+ * settings:
+ *   source        lib/tile-options PHOTO_SOURCES per type. My photo: "" = this image (`src`),
+ *                 "portrait" = portrait art (below). Unsplash: "" = one photo (`photo_url`),
+ *                 "unsplash" = a random photo of a profile (`user_url`, default the owner)
+ *   src           My photo: public path of the image (a files record path such as /docs/home/me.webp,
+ *                 never a file in git) or an https URL
+ *   alt           alt text; empty = decorative (alt=""). Unsplash one photo: empty = "Photo by Htun Teza"
+ *   style         "bleed" = the photo fills the tile; "instant" = an instant-film print on a white
+ *                 tile, the caption in its bottom margin. Default: "instant" for Unsplash, else "bleed".
+ *   tint          "navy" (full bleed only): grey scale, more contrast, screen blend over the navy
+ *                 tile (opacity .5 on desktop, .35 on the phone); "" = the photo as it is
+ *   tint_strength how much of the photo shows through the navy tint: "" or "light" (the default
+ *                 above), "strong" (opacity .3 / .22, more contrast), "texture" (opacity .16 / .12,
+ *                 heavy contrast and a slight blur, so the photo reads as texture)
+ *   photo_url     Unsplash, one photo: the pasted photo page (looked up at publish, lib/unsplash-resolve.ts)
+ *   user_url      Unsplash, random: a pasted profile; empty or the owner's = the owner's photos (now.json)
+ *   caption       caption text (the owner's Unsplash photos: default "Photo: Htun Teza, Unsplash").
+ *                 Another photographer's photo shows "Photo by <name> on Unsplash" instead, with
+ *                 links to the profile and to Unsplash (utm parameters, as Unsplash asks).
+ *   caption_href  no longer used (before 2026-12-05: the caption link); an Unsplash tile opens the
+ *                 shown photo's page as a whole-tile link
+ *   ink           My photo, portrait art: "" (Automatic) or an ink of lib/portraits PORTRAIT_INKS
+ *   focus         CSS object-position, e.g. "50% 38%" (default centre)
+ *
+ * Random Unsplash (owner request 2026-12-03): the owner's latest photos come from now.json
+ * (lib/unsplash.ts reads the file at build time; no key is on the build or in the page). The
+ * first photo that fits the shape of this copy's layout is in the HTML (no script needed); the
+ * image carries `data-pick`. tiles-runtime.js then reads the photo list from now.json and picks
+ * one at random per page load whose orientation matches the box it fills (landscape,
+ * portrait or square), sizes the URL to that box and sets the alt text, the caption link and
+ * the date. Nothing fades or moves, so reduced motion needs no extra rule.
+ * Instant prints are strict (owner rule 2026-12-03, lib/unsplash-pick printPool): a landscape
+ * print shows only landscape photos, a portrait print (also on a near-square tile) only
+ * portrait ones; a photo within 5 % of square is in neither pool. The image carries the
+ * print's orientation (data-pick="l" or "p"). When the desktop and phone prints differ, the
+ * copy holds one image and one caption per layout (ph-only-d, ph-only-p).
+ *
+ * Portrait art (docs/plans/done/2026-12-05-portrait-tile.md): an engraved portrait of the owner from
+ * the public kit set (lib/portraits.ts), never the photo. The portrait's shape follows the
+ * tile's (tall tiles take tall portraits, wide tiles wide ones; an instant print keeps its own
+ * orientation rule, printOf). The build puts the first portrait of that shape in the HTML (--pt0,
+ * shown without script); data-pt lists the others and tiles-runtime.js picks one per page load
+ * (--pt; pickPortraits). With scripting on, the CSS waits for --pt, so one SVG loads, not two.
+ * An Unsplash image with data-picks (another photographer's profile) picks from that list, not now.json. The
+ * transparent SVG is a CSS mask (same origin); the ink is the element's background colour and
+ * the tile colour is the paper. Automatic: navy ink on yellow and white tiles, pencil on light ones, white ink on
+ * the dark master on a navy tile. `ink` (navy, yellow, white, pencil, black) picks another ink
+ * where its WCAG ratio on the paper is at least 4.5 (inline --pt-ink); else Automatic, with a
+ * build warning. The fine engraving on tall and large tiles, the bold one on small and
+ * wide ones. It is a picture of the owner, so it has a real text alternative (role="img").
+ *
+ * Instant print: the print's shape follows the tile's span in each layout (tiles.photoShape):
+ * wider than tall = landscape print, taller than wide = portrait, near square = square.
+ * The print fits the tile's content box (a size container) and casts one soft shadow.
+ */
+import { safeHref } from "../../lib/text-tile";
+import { boardColour, photoShape, spanOf, type TileProps } from "../../lib/tiles";
+import { photoSource } from "../../lib/tile-options";
+import { photoInstant } from "../../lib/photo-type";
+import { localUrl } from "../../i18n/versions";
+import { PORTRAITS, portraitInk, portraitPool, portraitStyle, portraitUrl } from "../../lib/portraits";
+import { firstFor, firstForPrint, pickUrl, printOf, toPicks, unsplashCredit, unsplashPhotos, UNSPLASH_USER, type UnsplashPhoto, type UnsplashUserRef } from "../../lib/unsplash";
+import { resolvedPhoto, resolvedUser, unsplashUser } from "../../lib/unsplash-resolve";
+import { t } from "../../i18n/catalog";
+type Props = TileProps<"MyPhoto" | "Unsplash">;
+const { tile, site, lang, which = "both" } = Astro.props;
+const s = tile.settings ?? {};
+const mine = tile.type === "MyPhoto";
+const fromUnsplash = tile.type === "Unsplash";
+const random = photoSource(s, tile.type) === "unsplash";
+const portrait = photoSource(s, tile.type) === "portrait";
+const instant = photoInstant(tile.type, s);
+// My photo: the whole tile is a link to About (owner request 2026-12-05)
+const about = mine ? { href: localUrl(site, lang, "/about/").href, label: t(lang, "name.about") } : undefined;
+const shapeD = photoShape(spanOf(tile, "desktop"), "desktop");
+const shapeP = photoShape(spanOf(tile, "phone"), "phone");
+const shapeHere = which === "phone" ? shapeP : shapeD;
+// portrait art: the first portrait of the tile's shape; the others go to the browser's pick
+const ptPool = portrait ? portraitPool(PORTRAITS, printOf(shapeHere)) : [];
+// the ink: Automatic, or settings.ink where it reads on the tile (lib/portraits portraitInk)
+const ink = portrait ? portraitInk(boardColour(tile), s.ink, instant) : undefined;
+if (ink?.fallback) console.warn(`[photo] tile ${tile.id}: ink "${s.ink}" does not read on a ${boardColour(tile)} tile; Automatic is used`);
+const pt = ptPool[0] && ink && {
+  url: portraitUrl(ptPool[0].name, portraitStyle(tile.size), ink.dark),
+  style: `--pt0:url(${portraitUrl(ptPool[0].name, portraitStyle(tile.size), ink.dark)})${ink.custom ? `;--pt-ink:${ink.ink}` : ""}`,
+  names: ptPool.length > 1 ? ptPool.map((p) => p.name).join(" ") : undefined,
+  label: t(lang, "photo.portrait"),
+};
+// Unsplash: one pasted photo, or the photos of a pasted profile (empty or the owner: now.json),
+// looked up at publish (lib/unsplash-resolve.ts); another photographer's photos carry a credit line
+// before the split a random tile could name `user` (a user name); read it as a profile link
+const other = random ? unsplashUser(s.user_url ?? (s.user ? `https://unsplash.com/@${s.user}` : "")) : undefined;
+const otherUser = other && other.toLowerCase() !== UNSPLASH_USER ? resolvedUser(other) : undefined;
+const one = fromUnsplash && !random ? resolvedPhoto(s.photo_url) : undefined;
+const photos: UnsplashPhoto[] = !fromUnsplash ? [] : one ? [one.photo] : !random ? []
+  : other && other.toLowerCase() !== UNSPLASH_USER ? otherUser?.photos ?? [] : await unsplashPhotos();
+const credit = unsplashCredit((one?.user ?? otherUser?.user) as UnsplashUserRef | undefined);
+// fallback size: the tile at 1920 px (desktop) or on a 390 px phone at 2x
+const boxOf = (w: "desktop" | "phone") => {
+  const sp = spanOf(tile, w);
+  return w === "phone" ? { w: (sp.w / 2) * 780, h: (sp.h / 2) * 380 } : { w: (sp.w / 12) * 1920, h: (sp.h / 2) * 360 };
+};
+// an instant print takes only photos of its own orientation (lib/unsplash-pick printPool);
+// a copy that serves both layouts with different prints holds one image per layout
+const served: ("desktop" | "phone")[] = which === "both" ? ["desktop", "phone"] : [which];
+const printFor = (w: "desktop" | "phone") => printOf(w === "phone" ? shapeP : shapeD);
+const prints = fromUnsplash && instant
+  ? [...new Set(served.map(printFor))].map((o) => {
+      const layouts = served.filter((w) => printFor(w) === o);
+      const f = firstForPrint(photos, o);
+      const b = boxOf(layouts[0]);
+      return { o, only: layouts.length === served.length ? "" : `ph-only-${layouts[0] === "phone" ? "p" : "d"}`, first: f, src: f ? pickUrl(f.raw, b.w, b.h) : "" };
+    })
+  : [];
+const first = fromUnsplash ? (instant ? prints[0]?.first : firstFor(photos, shapeHere)) : undefined;
+const box = boxOf(which === "phone" ? "phone" : "desktop");
+const src = first ? pickUrl(first.raw, box.w, box.h) : fromUnsplash || portrait ? "" : safeHref(s.src);
+const alt = first ? first.alt : String(s.alt ?? "").trim();
+// the owner's photos keep "Photo: Htun Teza, Unsplash"; another photographer's get the credit line
+const caption = credit ? "" : String(s.caption ?? "").trim() || (first ? t(lang, "photo.caption") : "");
+// Unsplash: the whole tile opens the shown photo's page on Unsplash (a stretch link)
+const open = fromUnsplash && first ? first.href : "";
+const date = first && random ? first.month : "";
+const focus = /^[0-9.]+% [0-9.]+%$/.test(String(s.focus ?? "").trim()) ? String(s.focus).trim() : "50% 50%";
+const tint = !instant && s.tint === "navy";
+const strength = tint && (s.tint_strength === "strong" || s.tint_strength === "texture") ? s.tint_strength : "";
+// the browser picks from now.json's photo list (tiles-runtime.js), or from data-picks for another
+// photographer's profile (not in now.json); the HTML holds the first one
+const pick = random && first ? "" : undefined;
+const picks = pick !== undefined && otherUser ? JSON.stringify(toPicks(photos)) : undefined;
+const capLang = lang.default ? undefined : "en"; // the caption is English
+---
+{instant ? (
+  <figure class:list={["ph-frame", `ph-od-${shapeD}`, `ph-op-${shapeP}`]}>
+   <div class="ph-grid">
+    <div class:list={["ph-window", { "ph-pt-win": pt }]}>
+      {pt && <div class="ph-img ph-pt" role="img" aria-label={pt.label} data-pt={pt.names} style={pt.style} />}
+      {prints.length
+        ? prints.map((pr) => pr.first && <img class:list={["ph-img", pr.only]} src={pr.src} alt={pr.first.alt} loading="lazy" decoding="async" style={`object-position:${focus}`} data-pick={random ? pr.o : undefined} data-picks={picks} />)
+        : src && <img class="ph-img" src={src} alt={alt} loading="lazy" decoding="async" style={`object-position:${focus}`} />}
+    </div>
+    {prints.length > 1 ? prints.map((pr) => pr.first && (
+      <figcaption class:list={["ph-note", pr.only]} lang={capLang}>
+        {credit ? <span>Photo by <a href={credit.profile} rel="noopener">{credit.name}</a> on <a href={credit.unsplash} rel="noopener">Unsplash</a></span> : <span class="ph-u">{caption}</span>}
+        {random && <span class="ph-date" data-pick-date>{pr.first.month}</span>}
+      </figcaption>
+    )) : (caption || credit || date) && (
+      <figcaption class="ph-note" lang={capLang}>
+        {credit ? <span>Photo by <a href={credit.profile} rel="noopener">{credit.name}</a> on <a href={credit.unsplash} rel="noopener">Unsplash</a></span>
+          : caption && <span class:list={{ "ph-u": open }}>{caption}</span>}
+        {date && <span class="ph-date" data-pick-date>{date}</span>}
+      </figcaption>
+    )}
+   </div>
+  </figure>
+) : (
+  <>
+    {pt && <div class="ph-pt ph-pt-bleed" role="img" aria-label={pt.label} data-pt={pt.names} style={pt.style} />}
+    {src && <img class:list={["ph-img", "ph-bleed", { "ph-tint": tint, [`ph-tint-${strength}`]: strength }]} src={src} alt={alt} loading="lazy" decoding="async" style={`object-position:${focus}`} data-pick={pick} data-picks={picks} />}
+    {(caption || credit) && (
+      <p class="ph-cap" lang={capLang}>
+        {credit ? <>Photo by <a href={credit.profile} rel="noopener">{credit.name}</a> on <a href={credit.unsplash} rel="noopener">Unsplash</a></>
+          : <span class:list={{ "ph-u": open }}>{caption}</span>}
+      </p>
+    )}
+  </>
+)}
+{about && <a class="stretch ph-about" href={about.href}><span class="sr-only">{about.label}</span></a>}
+{open && (prints.length > 1
+  ? prints.map((pr) => pr.first && <a class:list={["stretch", "ph-open", pr.only]} href={pr.first.href} rel="noopener" data-pick-link><span class="sr-only">{t(lang, "photo.open")}</span></a>)
+  : <a class="stretch ph-open" href={open} rel="noopener" data-pick-link><span class="sr-only">{t(lang, "photo.open")}</span></a>)}
+
+<style is:global>
+  .tile.t-Photo { justify-content: flex-end; align-items: flex-start; }
+  .t-Photo .ph-bleed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .t-Photo .ph-bleed.ph-tint { filter: grayscale(1) contrast(1.25) brightness(1.05); mix-blend-mode: screen; opacity: .5; }
+  .t-Photo .ph-bleed.ph-tint.ph-tint-strong { filter: grayscale(1) contrast(2.6) brightness(1.2); opacity: .3; }
+  .t-Photo .ph-bleed.ph-tint.ph-tint-texture { filter: grayscale(1) contrast(3) brightness(1.25) blur(1.5px); opacity: .16; }
+  /* portrait art: the SVG is the mask, the background the ink, the tile the paper (lib/portraits portraitInk) */
+  /* --pt0: the built portrait; --pt: the one tiles-runtime.js picks. With scripting on, only --pt
+     loads, so the built one is never fetched and then replaced (measured 2026-12-05: two SVGs before) */
+  .t-Photo .ph-pt { background-color: var(--pt-ink, var(--navy)); -webkit-mask: var(--pt, var(--pt0)) center bottom / contain no-repeat; mask: var(--pt, var(--pt0)) center bottom / contain no-repeat; }
+  @media (scripting: enabled) { .t-Photo .ph-pt { -webkit-mask-image: var(--pt, none); mask-image: var(--pt, none); } }
+  .t-Photo.c-navy .ph-pt { background-color: var(--pt-ink, var(--white)); }
+  /* light tile: pencil ink (owner 2026-12-06); in dark mode the tile turns dark, so the pencil turns light.
+     Here, not in styles/dark.css: every page loads that file (post budget) */
+  .t-Photo.c-light .ph-pt { background-color: var(--pt-ink, #3a3a3a); }
+  /* dark mode: a white or light portrait tile goes dark like its neighbours (owner 2026-12-06; photo tiles
+     otherwise stay light islands, styles/dark.css). Light ink then needs the inverted master (--ptd, set by
+     tiles-runtime.js pickPortraits; without it the light master still shows). Instant prints stay light. */
+  @media (prefers-color-scheme: dark) {
+    .tiles .t-Photo.c-white:has(.ph-pt-bleed) { background: #0b0e14; }
+    .tiles .t-Photo.c-light:has(.ph-pt-bleed) { background: #1c212b; }
+    .t-Photo:is(.c-white, .c-light) .ph-pt-bleed { background-color: #e6e8ec;
+      -webkit-mask-image: var(--ptd, var(--pt, var(--pt0))); mask-image: var(--ptd, var(--pt, var(--pt0))); }
+  }
+  .t-Photo .ph-pt-bleed { position: absolute; inset: 6% 5% 0; }
+  .t-Photo .ph-window.ph-pt-win { background: var(--grey); }
+  .t-Photo.c-light .ph-window.ph-pt-win, .t-Photo.c-yellow .ph-window.ph-pt-win { background: var(--white); }
+  .t-Photo.c-navy .ph-window.ph-pt-win { background: var(--navy); }
+  .t-Photo .ph-cap { position: relative; z-index: 2; margin: 0; background: var(--white); color: var(--navy); padding: 4px 10px;
+    font-size: 14px; line-height: 1.3; }
+  .t-Photo .ph-cap a { color: inherit; }
+  .t-Photo .ph-u { text-decoration: underline; }
+
+  /* Instant photo (owner design 2026-12-03): the white tile itself is the instant-film frame.
+     The frame is always the portrait print: thin even margins at the top and sides, the
+     thick "chin" at the bottom, the caption right-aligned in the chin's bottom-right corner.
+     Margins scale with the frame's short side: thin 4.5 %, chin 20 %.
+     A landscape tile shows that same portrait frame turned 90 degrees clockwise, caption
+     included (as a turned print); only the picture turns back (-90 degrees) so it stays
+     upright and fills its window. A near-square tile is portrait. Each layout has its own
+     shape (ph-od-* desktop, ph-op-* phone). The frame fills the whole tile (absolute,
+     inset 0), so the tile's padding plays no part. The caption sits on the tile colour of
+     the layout (white by default, any tile colour by choice), so it takes the tile's text
+     colour (--t-fg): navy on a navy tile was 1:1 (a11y fix 2026-12-03). */
+  .t-Photo .ph-frame { position: absolute; inset: 0; margin: 0; container-type: size; }
+  /* cqmin, cqw, cqh: the frame (the tile) */
+  .t-Photo .ph-grid { --thin: 4.5cqmin; --chin: 20cqmin; position: absolute; left: 50%; top: 50%;
+    width: 100cqw; height: 100cqh; transform: translate(-50%, -50%);
+    display: grid; grid-template: var(--thin) minmax(0, 1fr) var(--chin) / var(--thin) minmax(0, 1fr) var(--thin);
+    grid-template-areas: ". . ." ". w ." "n n n"; }
+  .t-Photo .ph-window { grid-area: w; position: relative; overflow: hidden; background: #e9e9e4; min-width: 0; min-height: 0;
+    container-type: size; }
+  .t-Photo .ph-window .ph-img { position: absolute; left: 50%; top: 50%; width: 100cqw; height: 100cqh; max-width: none;
+    transform: translate(-50%, -50%); object-fit: cover; display: block; }
+  .t-Photo .ph-note { grid-area: n; min-width: 0; min-height: 0; display: flex; flex-wrap: wrap; gap: 0 .8em;
+    justify-content: flex-end; align-content: flex-end; padding: 0 var(--thin) calc(var(--thin) * 1.2);
+    font-family: var(--mono); font-size: clamp(10px, 2.6cqmin, 14px); line-height: 1.35; color: var(--t-fg, var(--navy)); text-align: right; }
+  .t-Photo .ph-note a { color: inherit; position: relative; z-index: 2; }
+  /* one image (and its caption) per layout when the two layouts need different prints */
+  @media (min-width: 761px) { .t-Photo .ph-only-p { display: none; } }
+  @media (max-width: 760px) { .t-Photo .ph-only-d { display: none; } }
+  /* landscape: the portrait frame (tile height wide, tile width tall) turned clockwise */
+  @media (min-width: 761px) {
+    .t-Photo .ph-od-l .ph-grid { width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
+    .t-Photo .ph-od-l .ph-window .ph-img { width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(-90deg); }
+  }
+  @media (max-width: 760px) {
+    .t-Photo .ph-bleed.ph-tint { opacity: .35; }
+    .t-Photo .ph-bleed.ph-tint.ph-tint-strong { opacity: .22; }
+    .t-Photo .ph-bleed.ph-tint.ph-tint-texture { opacity: .12; }
+    .t-Photo .ph-cap { font-size: 13px; }
+    .t-Photo .ph-op-l .ph-grid { width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
+    .t-Photo .ph-op-l .ph-window .ph-img { width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(-90deg); }
+  }
+</style>

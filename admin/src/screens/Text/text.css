@@ -1,0 +1,24 @@
+/* Text screen (Task 7): YAML / Markdown editors, compare list. Tokens from the site. */
+.text-colls { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.text-colls .btn { width: 100%; justify-content: flex-start; background: var(--white); }
+.text-editor h1 { font-size: 20px; }
+.text-tabs { margin: 6px 0 10px; }
+.code { border: 2px solid #cfd6e4; background: var(--white); }
+.code[data-error-line] { border-color: var(--red); }
+.code .cm-editor { min-height: 320px; max-height: 70vh; font-family: var(--mono); font-size: 14px; }
+.code .cm-editor.cm-focused { outline: 3px solid var(--red); outline-offset: 2px; }
+.code .cm-scroller { font-family: var(--mono); }
+/* Round A: Write / Preview tabs at every width (the editor never shrinks to a half). */
+.md-switch { display: inline-flex; margin-bottom: 8px; }
+.md-panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.md-field[data-view="write"] .md-preview { display: none; }
+.md-field[data-view="preview"] .md-write { display: none; }
+.md-write { min-width: min(100%, 62ch); }
+.md-preview { border: 1px solid #e3e3e3; background: var(--white); padding: 12px 16px; max-height: 70vh; overflow: auto; }
+.md-preview img { max-width: 100%; }
+.md-preview .gallery { display: flex; flex-wrap: wrap; gap: 6px; }
+.md-preview .gallery img { max-width: 48%; }
+.compare ul { margin: 8px 0 0; padding-left: 18px; }
+.compare li { margin: 3px 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+}

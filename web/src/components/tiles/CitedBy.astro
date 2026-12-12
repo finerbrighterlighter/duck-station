@@ -1,0 +1,46 @@
+---
+/**
+ * Cited by tile (tile templates step 5, decision R2-Q7; sizes small, wide): the total citations of
+ * the works on the site, from the OpenAlex counts fetched at each build (lib/works.ts
+ * citationCounts, the counts the work pages and the Works "most cited" order use), each DOI once.
+ * lib/tile-options.ts citedTotal. Settings:
+ *   scope   "all" (default) | "first": only the works whose first author is the owner
+ *   label   overrides "Cited by" (label_mm on /mm/)
+ *   href    the link (2026-12-04, owner request): empty = the owner's OpenAlex author page
+ *           (lib/works.ts openalexAuthor, from the profile's ORCID); an https:// link or a site path
+ *           (tile-options.ts citedLink). No ORCID: /works/ (/mm/works/ on the Burmese home).
+ * The number is the focal point (split-flap, thousands commas). The whole tile is the link; an
+ * outside link has rel="noopener", and the accessible name ends with where it goes ("Cited by 54,
+ * across 13 works. Open OpenAlex profile"). No counts at all (OpenAlex off, no cache): "No count yet.".
+ * Shared renderer (streamline Phase 6): the markup is lib/core-tiles.ts citedByHtml, which the admin
+ * board also draws.
+ */
+import { citationCounts, openalexAuthor } from "../../lib/works";
+import { citedLink, labelOf } from "../../lib/tile-options";
+import { existsIn } from "../../i18n/versions";
+import { citedByHtml, citedByModel } from "../../lib/core-tiles";
+// the split-flap CSS: this import keeps its place in the CSS bundle (the markup is flapHtml)
+import "../board/SplitFlap.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"CitedBy">;
+const { tile, site, lang } = Astro.props;
+const m = citedByModel(site.works, await citationCounts(site), tile.settings);
+const link = citedLink(tile.settings, await openalexAuthor(site), lang, existsIn(site, lang));
+---
+<Fragment set:html={citedByHtml(m, { label: labelOf(tile, lang), link, size: tile.size, lang })} />
+
+<style is:global>
+  /* the label stays on one line (the height budgets count one line) */
+  .t-CitedBy .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .t-CitedBy .lay { --cb-sub: calc(var(--kline) + 6px); }
+  .t-CitedBy .lay:not(:has(.cb-sub)) { --cb-sub: 0px; }
+  .t-CitedBy a.k { flex: none; color: inherit; text-decoration: none; }
+  .t-CitedBy a.stretch:hover, .t-CitedBy a.stretch:focus-visible { text-decoration: underline; }
+  .t-CitedBy .k + .flap { --flap-h: calc(100cqh - var(--kline) - 6px - var(--cb-sub) - 2px); }
+  .t-CitedBy .cb-sub { flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-CitedBy .cb-none { flex: none; font-weight: 700; font-size: var(--step-0); }
+  @container (max-height: 110px) {
+    .t-CitedBy .cb-sub { display: none; }
+    .t-CitedBy .lay { --cb-sub: 0px; }
+  }
+</style>

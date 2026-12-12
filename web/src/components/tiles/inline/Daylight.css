@@ -1,0 +1,27 @@
+/* Daylight tile (components/tiles/Daylight.astro): on a page only where the tile is drawn (InlineCss; page weight 2026-12-08,
+   moved from the component's global style, which every board page carried) */
+/* the label stays on one line (the height budgets count one line) */
+.t-Daylight .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.t-Daylight .dl { display: flex; flex-direction: column; gap: 6px; min-height: 0;
+  --dl-times: calc(var(--kline) + 6px); --dl-bar: 0px; }
+.t-Daylight .dl.v-bar { --dl-bar: 16px; }
+.t-Daylight .k, .t-Daylight .dl-times, .t-Daylight .dl-bar { flex: none; }
+.t-Daylight .dl-len { display: block; flex: none; line-height: 0; }
+.t-Daylight [hidden] { display: none !important; }
+.t-Daylight .dl-len .flap { --flap-h: calc(100cqh - var(--kline) - 6px - var(--dl-times) - var(--dl-bar) - 4px); }
+.t-Daylight .dl-times { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 0; line-height: 1.45; }
+.t-Daylight .dl-t { white-space: nowrap; }
+.t-Daylight .dl-t > span { font-family: var(--mono); font-weight: 700; line-height: 1; }
+/* the polar text takes the place of the day length and the times */
+.t-Daylight .dl-polar { display: block; flex: none; font-weight: 800; line-height: 1.15; color: var(--t-hi, var(--navy));
+  font-size: max(12px, min(calc(100cqi / (var(--n, 15) * .52)), calc((100cqh - var(--kline) - 6px - var(--dl-bar) - 4px) / 2.4), 3.2rem)); }
+/* the bar: 24 hours from local midnight, the daylight part filled */
+.t-Daylight .dl-bar { position: relative; display: block; height: 10px; margin-top: 6px; background: var(--t-rule, rgba(0, 32, 91, .22)); }
+.t-Daylight .dl-seg { position: absolute; top: 0; bottom: 0; background: var(--t-ring); }
+/* a narrow tile: the times take two lines */
+@container (max-width: 300px) { .t-Daylight .dl { --dl-times: calc(2 * var(--kline) + 6px); } }
+/* a short tile drops the bar first */
+@container (max-height: 130px) {
+  .t-Daylight .dl-bar { display: none; }
+  .t-Daylight .dl.v-bar { --dl-bar: 0px; }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=duck_station now.json on oslo (the oslo feeds files: weather, air, FX, F1, MLB, research, bots; the place and its weather from Open-Meteo; the Working hours day plan; every 10 minutes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=120
+WorkingDirectory=%h/Sandbox/duck_now
+ExecStart=%h/Sandbox/duck_now/.venv/bin/python now.py --env secrets/web.env --file public/now.json --place-cache cache/place.json --holiday-cache cache/holidays.json --only feeds

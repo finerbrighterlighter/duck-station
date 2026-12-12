@@ -1,0 +1,15 @@
+/* Contact tile, the small square (lib/contact-tile.ts; on a page only where a Contact tile's slot can be one:
+   phone 1 column, desktop up to 3 columns): a lowercase word in a hairline square per item, two by two (up to 6) */
+.t-Contact .ct-w { display: none; }
+@container (max-height: 260px) and (max-width: 199.9px) {
+  .t-Contact .ct:not(.ct-n1) { display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(2 * var(--ct-b) + 8px);
+    --ct-b: min(calc((100cqi - 8px) / 2), calc((var(--ct-av) - 8px) / 2), 64px); }
+  .t-Contact .ct.ct-n5:not(.ct-n1) { max-width: none; --ct-b: min(calc((100cqi - 16px) / 3), calc((var(--ct-av) - 8px) / 2), 56px); }
+  .t-Contact .ct:not(.ct-n1) .ct-r { display: block; }
+  .t-Contact .ct:not(.ct-n1) .ct-l, .t-Contact .ct:not(.ct-n1) .ct-t::after { display: none; }
+  .t-Contact .ct:not(.ct-n1) .ct-v { display: grid; place-items: center; width: var(--ct-b); height: var(--ct-b); border: 1px solid var(--t-hi); }
+  .t-Contact .ct:not(.ct-n1) .ct-v:is(:hover, :focus-visible) { border-width: 2px; }
+  .t-Contact .ct:not(.ct-n1) .ct-w { display: block; font: 400 min(12px, calc(var(--ct-b) * .26)) / 1 var(--mono); }
+  .t-Contact .ct:not(.ct-n1) .ct-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .t-Contact .ct-more { display: none; }
+}

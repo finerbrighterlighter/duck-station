@@ -1,0 +1,106 @@
+---
+/**
+ * One work (Task 6, mockups work.html and cite.html). Built for every work (the
+ * `render` flag is retired), at the exact path in the record's `url`.
+ * Professional page (owner, 2026-12-07): the bar shows the house style lockup, no duck
+ * (lib/lockup.ts). Its tones follow the first block: yellow facts block, else the white title.
+ */
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import "../../../styles/works.css";
+import FactsBlock from "../../../components/work/FactsBlock.astro";
+import CitePanel from "../../../components/work/CitePanel.astro";
+import CitedBy from "../../../components/work/CitedBy.astro";
+import TagList from "../../../components/work/TagList.astro";
+import InstitutionMark from "../../../components/work/InstitutionMark.astro";
+import JsonLd from "../../../components/seo/JsonLd.astro";
+import { scholarlyArticleLd } from "../../../lib/jsonld";
+import { loadAll, type Work } from "../../../lib/pb";
+import {
+  TYPE_LABEL, abstractHtml, authorNames, citationCounts, doiOf, monthYear, pdfHref,
+  plainSummary, pmidOf, publisherHref, pubmedHref, routeParams, shownFacts, otherLabel, institutionMark,
+} from "../../../lib/works";
+
+export const getStaticPaths = (async () => {
+  const site = await loadAll();
+  return site.works.map((work) => ({ params: routeParams(work), props: { work } }));
+}) satisfies GetStaticPaths;
+
+const { work } = Astro.props as { work: Work };
+if (Astro.url.pathname !== work.url) {
+  throw new Error(`work ${work.id}: built at ${Astro.url.pathname}, record url is ${work.url}`);
+}
+const site = await loadAll();
+const counts = await citationCounts(site);
+const doi = doiOf(work);
+const citations = doi && doi in counts ? counts[doi] : null;
+const authors = authorNames(work, site.researchers);
+const hasFacts = shownFacts(work).length > 0;
+const pdf = pdfHref(work);
+// Identifiers are fields (decisions.md "Work identifiers"): a button only when set.
+const publisher = publisherHref(work);
+const pubmed = pubmedHref(work);
+const pmid = pmidOf(work);
+// every non-DOI link, including an old "fulltext" one, is an ordinary button (publisher = DOI only)
+const others = (work.sources ?? []).filter((s) => !["pubmed", "mirror"].includes(s.text) && s.url);
+const ext = (u: string) => !u.startsWith("/");
+const label = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const when = monthYear(work);
+const mark = institutionMark(work, site);
+---
+<Base title={work.short_title || work.title} description={plainSummary(work.abstract) || work.title} lang="en">
+  <JsonLd slot="head" data={scholarlyArticleLd(work, site)} />
+  {doi && <meta slot="head" name="citation_doi" content={doi} />}
+  {pmid && <meta slot="head" name="citation_pmid" content={pmid} />}
+  <section class:list={["work-top", { "no-facts": !hasFacts }]} data-head-d={hasFacts ? "yellow" : "white"} data-head-p="yellow">
+    {hasFacts && <FactsBlock work={work} mark={mark} />}
+    <div class="work-title">
+      {!hasFacts && (
+        <div class="eyebrow">
+          <p>{TYPE_LABEL[work.type]}{when && `, ${when}`}{work.venue && `. ${work.venue}`}</p>
+          {mark && <InstitutionMark mark={mark} />}
+        </div>
+      )}
+      <h1>{work.title}</h1>
+      {authors.length > 0 && (
+        <p class="authors">
+          {authors.map((a, i) => (
+            <>{a.highlight ? <b>{a.name}</b> : a.name}{i < authors.length - 1 && ", "}</>
+          ))}
+        </p>
+      )}
+      <div class="actions">
+        {pdf && <a class="btn y main" href={pdf}>Download PDF</a>}
+        {doi && (
+          <button type="button" class="btn" data-cite-toggle aria-controls="cite-panel" aria-expanded="false">Cite</button>
+        )}
+        {publisher && <a class="btn" href={publisher} rel="noreferrer noopener">Read at the publisher</a>}
+        {pubmed && <a class="btn" href={pubmed} rel="noreferrer noopener">PubMed</a>}
+        {others.map((s) => (
+          <a class="btn" href={ext(s.url) ? s.url : encodeURI(s.url)} rel={ext(s.url) ? "noreferrer noopener" : undefined}>{otherLabel(s.text, s.url)}</a>
+        ))}
+      </div>
+      {doi && <CitePanel doi={doi} />}
+    </div>
+  </section>
+
+  <section class="work-body">
+    <aside class="side" aria-label="About the data">
+      <TagList title="Data" tags={work.datasource ?? []} />
+      <TagList title="Methods" tags={work.methods ?? []} />
+      <TagList title="Conditions" tags={work.conditions ?? []} />
+      {doi && <CitedBy part="board" doi={doi} citations={citations} />}
+    </aside>
+    <article class="work-main">
+      {work.abstract && (
+        <details>
+          <summary>Full abstract</summary>
+          <div class="abstract" set:html={abstractHtml(work.abstract)} />
+        </details>
+      )}
+      <CitedBy part="list" doi={doi} citations={citations} />
+    </article>
+  </section>
+  <script is:inline slot="end" type="module" src="/js/work-cite-v2.js"></script>
+  <script is:inline slot="end" type="module" src="/js/cited-by.js"></script>
+</Base>

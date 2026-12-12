@@ -1,0 +1,36 @@
+/* TopArtist tile (components/tiles/TopArtist.astro): on a page only where the tile is drawn (InlineCss; page weight 2026-12-08,
+   moved from the component's global style, which every board page carried) */
+.tile.t-TopArtist { container-type: size; }
+.t-TopArtist .ta { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-height: 0; }
+.t-TopArtist .ta > .k { flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.t-TopArtist .ta.is-empty .ta-one, .t-TopArtist .ta.is-empty .ta-list, .t-TopArtist .ta-one[hidden] { display: none; }
+.t-TopArtist .ta-quiet { font-weight: 700; font-size: var(--step-0); margin-top: auto; }
+/* single: the name is the focal point, at the bottom; the photo (wide, large) at its left */
+.t-TopArtist .ta-one { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; gap: 14px; }
+.t-TopArtist .ta-img { flex: none; height: min(100%, 120px); width: auto; aspect-ratio: 1; object-fit: cover; align-self: flex-end; }
+.t-TopArtist .ta-who { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; }
+.t-TopArtist a.ta-name { color: var(--t-hi, var(--navy)); }
+.t-TopArtist a.ta-name:hover .ta-big, .t-TopArtist a.ta-name:focus-visible .ta-big { text-decoration: underline; }
+.t-TopArtist .ta-big { display: block; font-family: var(--sans); font-weight: 800; text-transform: none; line-height: 1.12;
+  font-size: clamp(16px, min(9cqi, calc((100cqh - 2 * var(--kline) - 16px) / 2.3)), 3rem);
+  max-height: calc(2 * 1.12em); overflow: hidden; overflow-wrap: normal; word-break: keep-all; }
+.t-TopArtist .ta-plays { font-family: var(--mono); white-space: nowrap; }
+.t-TopArtist .ta-one .ta-plays { flex: none; }
+/* list: one line per artist, the play count at the right */
+.t-TopArtist .ta-list { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: 4px; counter-reset: ta; }
+.t-TopArtist .ta-list li { counter-increment: ta; }
+.t-TopArtist .ta-list li[hidden] { display: none; }
+.t-TopArtist .ta-list a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: baseline;
+  color: inherit; text-decoration: none; font-size: var(--step-0); line-height: 1.3; }
+.t-TopArtist .ta-list a::before { content: counter(ta); font-family: var(--mono); color: var(--t-hi, var(--navy)); }
+.t-TopArtist .ta-list a:hover .ta-name, .t-TopArtist .ta-list a:focus-visible .ta-name { text-decoration: underline; }
+.t-TopArtist .ta-list a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+/* one long word cannot be cut at a word: the ellipsis is the safety net (fitWords cuts the rest) */
+.t-TopArtist .ta-list .ta-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a narrow tile shows the number only ("5", not "5 plays"); screen readers still hear "5 plays" */
+@container (max-width: 240px) {
+  .t-TopArtist .ta-list .ta-unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.t-TopArtist .ta-list .ta-plays { font-size: var(--step--1); }
+.t-TopArtist .ta-list li:first-child a { font-size: var(--step-1, 1.2rem); }

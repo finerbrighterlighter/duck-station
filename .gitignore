@@ -1,0 +1,27 @@
+pb/pocketbase
+pb/pb_data/
+web/node_modules
+web/dist/
+releases/
+*.env
+.venv
+__pycache__/
+ops/backup-history.log
+web/.astro/
+web/.cache/
+.wrangler/
+pb/pb_public/admin/
+admin/node_modules
+var
+.cloudflare/
+pb/pb_public/spike/
+# private assets: not in git (portraits all rights reserved, a font and a sound without a
+# redistribution licence). ops/sync_private_assets.py copies them in at build time.
+/private-assets
+web/public/portraits/
+admin/public/portraits/
+web/src/lib/portraits.json
+web/public/fonts/ThitSarShweSi.woff2
+admin/public/fonts/ThitSarShweSi.woff2
+web/public/sounds/duck_quack.mp3
+

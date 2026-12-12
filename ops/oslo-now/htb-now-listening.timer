@@ -1,0 +1,11 @@
+[Unit]
+Description=duck_station now.json on oslo (the last song, every 5 minutes)
+
+[Timer]
+OnCalendar=*:0/5
+OnBootSec=1min
+Persistent=true
+RandomizedDelaySec=20
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,102 @@
+/* Design tokens (Task 5). Every page and component reads these; change them here only.
+   Breakpoint: phone layout is max-width 760px (custom properties cannot hold media
+   queries, so components write `@media (max-width: 760px)` and refer to --bp-phone in comments). */
+
+/* ---- self-hosted fonts (no font CDN at runtime) ---- */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/AtkinsonHyperlegibleNext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/AtkinsonHyperlegibleNext-Italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("/fonts/AtkinsonHyperlegibleMono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Myanmar Waso and Myanmar Tagu (Khmer Type, OFL 1.1, Reserved Font Names):
+   shipped as unmodified, unsubsetted woff2 conversions of the Release TTFs. */
+@font-face {
+  font-family: "Myanmar Waso";
+  src: url("/fonts/MyanmarWaso.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Myanmar Tagu";
+  src: url("/fonts/MyanmarTagu.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thit Sar Shwe Si";
+  src: url("/fonts/ThitSarShweSi.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* colour */
+  --navy: #00205B;
+  --yellow: #FFDC00;
+  --red: #BA0C2F; /* signal only: live dot, section underline, counter, main-action border, hover on topic tags */
+  --white: #FFFFFF;
+  --grey: #F2F2F2;
+  --ink: #000000;
+  --muted: #555555;
+  --board: #0F1A33; /* split-flap cell background */
+  --cite-bg: #001640; /* BibTeX block */
+  --rule: #DDDDDD; /* table and list dividers */
+  /* the light palette, the same in both colour schemes (dark mode, styles/dark.css never changes
+     these): navy blocks, the text on yellow and navy blocks, and the dark-mode "islands" that keep
+     the light look (each reads these tokens: dark.css and the page CSS that names them).
+     --navy and --white change roles in dark mode (text and page). */
+  --navy-b: #00205B;
+  --white-b: #FFFFFF;
+  --grey-b: #F2F2F2;
+  --ink-b: #000000;
+  --muted-b: #555555;
+  --red-b: #BA0C2F;
+  --rule-b: #DDDDDD;
+
+  /* type */
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --mm-display: "Atkinson Hyperlegible Next", "Myanmar Waso", sans-serif; /* Atkinson has no Myanmar letters, so they fall to Waso; Latin stays Atkinson */
+  --mm-body: "Atkinson Hyperlegible Next", "Myanmar Tagu", sans-serif;
+  --mm-voice: "Thit Sar Shwe Si", "Myanmar Tagu", sans-serif;
+
+  /* fluid type scale, 360px -> 1440px viewport */
+  --step--1: clamp(0.83rem, 0.81rem + 0.1vw, 0.89rem);
+  --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.13rem + 0.33vw, 1.42rem);
+  --step-2: clamp(1.44rem, 1.32rem + 0.56vw, 1.8rem);
+  --step-3: clamp(1.73rem, 1.53rem + 0.9vw, 2.27rem);
+  --step-4: clamp(2.07rem, 1.76rem + 1.4vw, 2.87rem);
+  --step-5: clamp(2.49rem, 2.01rem + 2.13vw, 3.63rem);
+  --step-6: clamp(2.99rem, 2.27rem + 3.17vw, 4.59rem);
+
+  /* space and layout */
+  --gap: 4px; /* tile grid gap */
+  --pad: clamp(18px, 4vw, 56px); /* page side padding: 18px phone, 56px desktop */
+  /* Safe areas (round 2): browser insets per side (notch, home bar, Safari side
+     toolbars; they can differ per side). Backgrounds run full bleed; text pads by
+     max(normal padding, inset). Tests override --safe-* to fake insets. */
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --pad-l: max(var(--pad), var(--safe-l));
+  --pad-r: max(var(--pad), var(--safe-r));
+  --measure: 68ch;
+  --bp-phone: 760px;
+}

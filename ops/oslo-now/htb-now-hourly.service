@@ -1,0 +1,12 @@
+[Unit]
+Description=duck_station now.json on oslo (Watching, Reading with audiobooks, Photos, Top artist and Photo reach, hourly)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=120
+WorkingDirectory=%h/Sandbox/duck_now
+ExecStart=%h/Sandbox/duck_now/.venv/bin/python now.py --env secrets/web.env --file public/now.json --only watching,reading,photos,top_artists,photo_reach --cache cache/covers.json

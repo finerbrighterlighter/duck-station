@@ -1,0 +1,89 @@
+---
+/**
+ * /general/<doc>/ template (Task 8; localisation S5): PIN gate for a personal document.
+ * noindex. Routes: pages/general/[doc].astro, pages/[locale]/general/[doc].astro. The file
+ * name keeps the route's name, so the build's CSS file keeps its name (`_doc_`).
+ *
+ * A deterrent, NOT access control: the PDF path, salt and verifier are in this
+ * page's source and the PDF is a public static file. The build fails unless
+ * the record's data.protected_document.accepted_public_disclosure is true
+ * (rule carried over from hugo_between docs/accepted-risks.md).
+ */
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/page/PageHead.astro";
+import "../../components/page/prose.css";
+import type { Page, Site } from "../../lib/pb";
+import { renderMarkdown } from "../../lib/render-md";
+import { t } from "../../i18n/catalog";
+import type { Language } from "../../i18n/languages";
+import { basePath, pageVersions } from "../../i18n/versions";
+import { surface } from "../../lib/contacts";
+
+interface Props { lang: Language; site: Site; page: Page }
+const { lang, site, page } = Astro.props;
+const doc = page.data.protected_document ?? {};
+if (doc.accepted_public_disclosure !== true) {
+  throw new Error(
+    `protected document ${page.url} lacks data.protected_document.accepted_public_disclosure: true. `
+    + "The gate is a deterrent, not access control: the PDF is public. Confirm disclosure would be "
+    + "unwelcome but not harmful, or serve the file through real authorization.",
+  );
+}
+for (const k of ["document_id", "document_path", "salt", "password_hash"]) {
+  if (!doc[k]) throw new Error(`protected document ${page.url}: data.protected_document.${k} is missing`);
+}
+const email = surface(site.profile, "about").email?.value ?? "";
+const html = await renderMarkdown(page.body);
+---
+<Base title={page.title} lang={lang.hreflang} noindex versions={pageVersions(site, basePath(site.settings, page.url))}>
+  <script type="module" src="/js/protected-document-v2.js" slot="head"></script>
+  <PageHead title={page.title}>
+    <p class="explain">{t(lang, "doc.explain")} <a href={`mailto:${email}`}>{t(lang, "doc.ask")}</a>{t(lang, "doc.explain_end")}</p>
+  </PageHead>
+  <div class="prose">
+    <section
+      class="gate"
+      data-document-id={doc.document_id}
+      data-src={doc.document_path}
+      data-salt={doc.salt}
+      data-verifier={doc.password_hash}
+      data-i18n-prompt={t(lang, "doc.prompt")}
+      data-i18n-checking={t(lang, "doc.checking")}
+      data-i18n-loading={t(lang, "doc.loading")}
+      data-i18n-incorrect={t(lang, "doc.incorrect")}
+      data-i18n-error={t(lang, "doc.error")}
+      data-i18n-unlocked={t(lang, "doc.unlocked")}
+      data-i18n-unsupported={t(lang, "doc.unsupported")}
+      aria-label={t(lang, "doc.region")}
+    >
+      <noscript><style>.gate-form{display:none}</style><p class="gate-status">{t(lang, "doc.noscript")} <a href={`mailto:${email}`}>{t(lang, "doc.ask")}</a>{t(lang, "doc.noscript_end")}</p></noscript>
+      <form class="gate-form" method="post" action="" novalidate>
+        <div>
+          <label for="pin">{t(lang, "doc.pin")}</label>
+          <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" required />
+        </div>
+        <button class="btn y main" type="submit">{t(lang, "doc.unlock")}</button>
+        <p class="gate-status" role="status">{t(lang, "doc.prompt")}</p>
+      </form>
+      <div class="gate-viewer" hidden>
+        <iframe title={t(lang, "doc.viewer")} hidden></iframe>
+        <a class="gate-open btn n" href="#" target="_blank" rel="noreferrer noopener" hidden>{t(lang, "doc.open")}</a>
+      </div>
+    </section>
+    {html && <div set:html={html} />}
+  </div>
+</Base>
+
+<style>
+  .explain { margin-top: 14px; max-width: 60ch; color: var(--ink); }
+  .gate { background: var(--grey); padding: 24px; }
+  .gate-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+  .gate-form label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .gate-form input { font: inherit; font-family: var(--mono); padding: 10px 12px; border: 2px solid var(--navy); width: 12ch; }
+  .gate-form button { font: inherit; font-weight: 700; cursor: pointer; }
+  .gate-status { flex-basis: 100%; font-size: 16px; }
+  .gate-status.is-error { color: var(--red); font-weight: 700; }
+  .gate-viewer iframe { width: 100%; height: 80vh; border: 0; background: var(--white); }
+  .gate-open { margin-top: 12px; }
+  .prose { max-width: none; }
+</style>

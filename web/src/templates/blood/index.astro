@@ -1,0 +1,72 @@
+---
+/**
+ * Blood donation page template (Task 8; localisation S5). Routes: pages/blood/index.astro,
+ * pages/[locale]/blood/index.astro. The centres come from blood_centres; another language
+ * takes each centre's `data.<id>` fields (name, address, phone, note, link, geo; R6) over the
+ * English ones. The page record at /blood/ or its twin gives the title, intro and body; the
+ * photo gallery is the default-language record's (polish 2026-12-03: Gallery.astro).
+ * Desktop: the centres in a text column, the gallery tiles beside them; phone: one column.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/page/PageHead.astro";
+import Gallery from "../../components/page/Gallery.astro";
+
+import "../../components/page/prose.css";
+import type { Site } from "../../lib/pb";
+import { renderMarkdown } from "../../lib/render-md";
+import { t } from "../../i18n/catalog";
+import type { Language } from "../../i18n/languages";
+import { pageVersions, twinUrl } from "../../i18n/versions";
+
+interface Props { lang: Language; site: Site }
+const { lang, site } = Astro.props;
+const url = twinUrl("/blood/", lang);
+const page = site.pages.find((p) => p.url === url);
+if (!page) throw new Error(`pages: no record for ${url}`);
+const main = lang.default ? page : site.pages.find((p) => p.url === "/blood/");
+const html = await renderMarkdown(page.body);
+// the default language keeps an empty stored text (as before S5); another language falls back
+const or = (v: string | undefined, d: string) => (lang.default ? v ?? d : v || d);
+const heading = or(page.data?.blood?.title, t(lang, "blood.heading"));
+const intro = or(page.data?.blood?.intro, t(lang, "blood.intro"));
+const centres = site.blood.map((c) => {
+  const own = lang.default ? {} : (c.data?.[lang.id] ?? {});
+  return {
+    name: own.name || c.name,
+    url: own.link || c.url,
+    note: own.note || c.data?.note,
+    address: own.address || c.data?.address,
+    geo: own.geo || c.data?.geo,
+    phone: own.phone || c.data?.phone,
+  };
+});
+const gallery = or(page.data?.gallery_title, t(lang, "blood.gallery"));
+---
+<Base title={page.title || t(lang, "blood.title")} description={page.data?.description} lang={lang.hreflang} versions={pageVersions(site, "/blood/")}>
+  <PageHead title={page.title || t(lang, "blood.title")} intro={intro} />
+  <div class="two-col side-wide">
+  <div class="prose">
+    {html && <div set:html={html} />}
+    <h2>{heading}</h2>
+    <ul class="centres">
+      {centres.map((c) => (
+        <li>
+          <h3><a href={c.url} rel="noreferrer noopener">{c.name}</a>{c.note && <span class="note"> {c.note}</span>}</h3>
+          {c.address && (
+            <p>{c.geo ? <a href={c.geo} rel="noreferrer noopener">{t(lang, "blood.address")}</a> : t(lang, "blood.address")}: {c.address}</p>
+          )}
+          {c.phone && <p>{t(lang, "blood.telephone")}: {c.phone}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <Gallery page={main} title={gallery} />
+  </div>
+</Base>
+
+<style>
+  .centres { list-style: none; padding: 0; display: grid; gap: var(--gap); }
+  .centres li { background: var(--grey); padding: 18px 20px; }
+  .centres h3 { margin: 0 0 6px; }
+  .centres p { font-size: 16px; }
+</style>

@@ -1,0 +1,12 @@
+---
+/**
+ * One module script per page (plan docs/plans/done/2026-12-05-tiles-a.md): a tile that needs a small
+ * script puts this beside it; the second tile of the same page adds nothing (as Quack.astro).
+ */
+interface Props { src: string }
+const { src } = Astro.props;
+const seen: Set<string> = ((Astro.locals as any).__htbScripts ??= new Set<string>());
+const first = !seen.has(src);
+seen.add(src);
+---
+{first && <script is:inline type="module" src={src}></script>}

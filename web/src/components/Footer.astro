@@ -1,0 +1,87 @@
+---
+/**
+ * Site footer (Discovery paths, 2026-12-03): quiet links after the content on every page:
+ * About, Blood donation, Credits and (2026-12-07) House style. Not a fixed bar.
+ * The background runs full bleed; the text pads per side and at the bottom with
+ * max(padding, safe-area inset).
+ * Localisation S5: labels from the catalog; each link leads to the page language's own copy
+ * when it has one (i18n/versions.ts), else to the default language's page, marked
+ * "(English)" with hreflang (the credits page is English only: hugo_between footer).
+ * It sits outside .tiles, so the publish layout and overflow checks never see it.
+ * Footer B (owner, 2026-12-08): the Blood donation link is hidden for now (the page stays; the
+ * owner decides on it later). The footer duck is gone (owner, 2026-12-08: no duck in any footer).
+ * A quieter line leads to the data railway board (now.htunteza.com), the page that shows the
+ * live data behind the tiles: at the far end of the links row on desktop, under the links on
+ * phones (footer narrower than 761 px). Room for more outside links later.
+ * The same line first leads to the exhibition (2026-12-09, decisions.md "Exhibition data and
+ * switches"): an internal link, same tab, so its arrow is → (↗ marks the outside link).
+ * The footer has `data-nosnippet` (2026-12-09): search results never quote its links.
+ */
+import { loadAll } from "../lib/pb";
+import { t } from "../i18n/catalog";
+import { defaultLanguage, language } from "../i18n/languages";
+import { localUrl } from "../i18n/versions";
+
+interface Props {
+  lang?: string;
+}
+const { lang: html = "en" } = Astro.props;
+const site = await loadAll();
+const main = defaultLanguage(site.settings);
+const lang = language(site.settings, html) ?? main;
+const path = Astro.url.pathname;
+const link = (p: string, key: "footer.about" | "footer.credits" | "footer.house_style") => {
+  const u = localUrl(site, lang, p);
+  return u.own
+    ? { href: u.href, label: t(lang, key) }
+    : { href: u.href, label: `${t(lang, key)} ${t(lang, "common.in_english")}`, hreflang: main.hreflang };
+};
+const links: { href: string; label: string; hreflang?: string }[] = [
+  link("/about/", "footer.about"),
+  // link("/blood/", "footer.blood"), // hidden (owner, 2026-12-08): back when the owner decides
+  link("/general/credits/", "footer.credits"),
+  link("/house-style/", "footer.house_style"),
+];
+---
+<footer class="site-foot" data-site-foot data-nosnippet>
+  <div class="foot-main">
+    <ul>
+      {links.map((l) => (
+        <li><a href={l.href} hreflang={l.hreflang} aria-current={path === l.href ? "page" : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+    <p class="foot-also">{t(lang, "footer.exhibition")} <a href="/exhibition/" hreflang={lang.default ? undefined : "en"}>{t(lang, "footer.exhibition_link")}<span aria-hidden="true"> →</span></a><span aria-hidden="true"> · </span>{t(lang, "footer.live_data")} <a href="https://now.htunteza.com/" hreflang="en">{t(lang, "footer.now_board")}<span aria-hidden="true"> ↗</span></a></p>
+  </div>
+</footer>
+
+<style is:global>
+  /* grey band; the navy hairline keeps it apart from a light tile in the board's last row.
+     Bottom padding: the full bottom inset plus 12 px. iOS 26 Safari floats its toolbar
+     (about 80 px) over the page; a smaller pad left the footer links under it (2026-12-03).
+     The page background is the top bar colour (styles/base.css, Safari 26 status-bar rule),
+     so the footer paints grey below itself with a box-shadow one screen tall: a short page,
+     the bottom overscroll and the strip under the floating toolbar stay grey, never white or
+     the bar colour. A shadow adds no scroll height (an ::after box would). */
+  /* navy footer (owner 2026-12-06, Bands colour set): it closes the page under the last band;
+     the light palette tokens (tokens.css --navy-b, --white-b), so it stays a navy island in dark mode */
+  .site-foot { background: var(--navy-b); color: var(--white-b);
+    box-shadow: 0 100vh 0 100vh var(--navy-b);
+    padding: 22px var(--pad-r) max(26px, calc(var(--safe-b) + 12px)) var(--pad-l); font-size: var(--step--1);
+    container-type: inline-size; display: flex; align-items: center; gap: 28px; }
+  .site-foot .foot-main { flex: 1 1 auto; }
+  .site-foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  /* the quiet line (Footer B, 2026-12-08): smaller, 75 % white on navy (contrast above 9:1) */
+  .site-foot .foot-also { margin: 12px 0 0; font-size: 0.85em; color: color-mix(in srgb, var(--white-b) 75%, var(--navy-b)); }
+  /* desktop (owner, 2026-12-08): the quiet line goes to the far end of the same row; phones keep it stacked */
+  @container (min-width: 761px) {
+    .site-foot .foot-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 28px; }
+    .site-foot .foot-also { margin: 0; flex: none; }
+  }
+  .site-foot a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .site-foot a:hover { text-decoration-thickness: 3px; }
+  .site-foot a[aria-current] { text-decoration-color: var(--yellow); text-decoration-thickness: 3px; }
+  @media print { .site-foot { display: none; } }
+  @media (max-width: 760px) {
+    .site-foot { padding: 18px max(18px, var(--safe-r)) max(22px, calc(var(--safe-b) + 12px)) max(18px, var(--safe-l)); }
+  }
+</style>

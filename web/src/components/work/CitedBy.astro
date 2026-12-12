@@ -1,0 +1,27 @@
+---
+/**
+ * Citation board (side column) and the "Cited by" list (main column).
+ * Build-time count from OpenAlex; the citing works load in the
+ * browser (public/js/cited-by.js). `part` picks which piece to render.
+ */
+interface Props { part: "board" | "list"; doi: string; citations: number | null }
+const { part, doi, citations } = Astro.props;
+const fmt = (n: number) => n.toLocaleString("en-US");
+---
+{part === "board" ? (
+  <div class="board on-dark">
+    <p><span class="live" aria-hidden="true"></span>Cited by, from OpenAlex</p>
+    {citations !== null && (
+      <p class="v">{citations === 1 ? "1 citation" : `${fmt(citations)} citations`}</p>
+    )}
+    {citations !== null && citations > 0 && <p><a href="#cited-by">See who cited it</a></p>}
+  </div>
+) : (
+  doi && (
+    <section class="cited-by" id="cited-by" data-doi={doi} aria-labelledby="cited-by-h" hidden>
+      <h2 id="cited-by-h">Cited by</h2>
+      <ol></ol>
+      <p class="cited-more" hidden><a href="https://openalex.org/" rel="noreferrer noopener">All citing works on OpenAlex</a></p>
+    </section>
+  )
+)}

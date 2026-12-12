@@ -1,0 +1,8 @@
+/* Next h (lib/tiles-a.ts nextHHtml): h, the next h and a bar of paper h+1 */
+.t-NextH .nh { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; }
+.t-NextH .nh-h { font-family: var(--mono); font-size: clamp(28px, 30cqh, 64px); line-height: 1; color: var(--t-hi); }
+.t-NextH .nh-to { font-family: var(--mono); font-size: var(--step-1); }
+.t-NextH .nh-bar { flex: 1 1 60px; height: 8px; border: 1px solid currentColor; }
+.t-NextH .nh-bar i { display: block; height: 100%; background: var(--t-ring); }
+.t-NextH .nh-of { flex-basis: 100%; font-size: var(--step--1); }
+.t-NextH .nh-line { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

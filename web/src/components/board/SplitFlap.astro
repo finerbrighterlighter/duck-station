@@ -1,0 +1,101 @@
+---
+/**
+ * Split-flap value (Task 9): one cell per character, Atkinson Mono 700, yellow on a
+ * physical flap cell (2026-12-07: two halves, a seam, pins on large cells). tiles-runtime.js
+ * flips changed cells with half-flap leaves; under prefers-reduced-motion it swaps them.
+ *
+ * Props:
+ *   value  text or number (numbers get thousands commas)
+ *   max    cell limit; default 12 for text, 9 for numbers. A longer value
+ *          shows as plain mono text instead of flaps.
+ *   size   "s" | "m" | "l" | "xl" font size of the cells. "xl" is the focal size
+ *          of a live tile (polish 2026-12-03): 40 % of the board's row height,
+ *          so it grows with the tile on wide monitors. Every size still shrinks to
+ *          fit the tile's width (the --n formula below).
+ *   attrs  extra data attributes on the flap (Next stop countdown: data-countdown).
+ *
+ * Screen readers get the plain value from aria-label; the cells are aria-hidden.
+ */
+import { flapHtml } from "../../lib/core-tiles";
+
+interface Props {
+  value: string | number;
+  max?: number;
+  size?: "s" | "m" | "l" | "xl";
+  /** extra data attributes (step 3: data-countdown on a Next stop countdown) */
+  attrs?: Record<string, string>;
+}
+// the markup is lib/core-tiles.ts flapHtml (streamline Phase 6), which the admin board draws too
+const { value, size = "m", max, attrs = {} } = Astro.props;
+---
+<Fragment set:html={flapHtml(value, { size, max, attrs })} />
+
+<style is:global>
+  /* Cell size (2026-12-03, iPad report): the smallest of the size's ceiling (--flap-size), the
+     tile width per cell (--n cells: 100cqi / n, a cell is about 1.2em wide with its 3 px gap), and
+     the tile's height budget for this flap (--flap-h, set by the tile from 100cqh; a cell is
+     1.35em + 2px tall). Tiles are size containers, so cqi and cqh are the tile's content box.
+     10 px is the floor; the tiles hide their status line first on short tiles. */
+  .flap { display: inline-flex; gap: 3px; flex-wrap: nowrap; perspective: 400px; white-space: nowrap;
+    font: 700 max(10px, min(var(--flap-size, 1.6rem), calc((100cqi - var(--n, 1) * 3px) / (var(--n, 1) * 1.2)),
+      calc((var(--flap-h, 100cqh) - 2px) / 1.35)))/1.25 var(--mono);
+    vertical-align: middle; max-width: 100%; }
+  /* Burmese pages: :lang(my) sets the body font and line-height 1.8 on every element;
+     the cells keep the mono font and their line (doubled class beats :lang).
+     Line 1.25 with .05em + 1px padding above and below: the text box (the font's
+     content area, about 1.31em, which Chromium snaps to whole pixels) stays inside the
+     cell box, so axe reads the cell background. 1.1 + .12em made axe report "cannot
+     tell" on the l / xl cells; .05em alone still let the text box stick out by a
+     fraction of a pixel on the small phone cells (2026-12-03, a11y at 390 px). */
+  .flap.flap { font-family: var(--mono); line-height: 1.25; }
+  .flap .c { font-family: inherit; line-height: inherit; }
+  .flap--s { --flap-size: 1.15rem; }
+  .flap--m { --flap-size: 1.6rem; }
+  .flap--l { --flap-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .flap--xl { --flap-size: calc(var(--row, 270px) * 0.4); }
+  /* Physical cells (owner, 2026-12-07; decisions "Split-flap exception to Metro"; docs/plans/done/2026-12-07-flap-physical.md):
+     the one place on the site with gradients, a shadow and rounding. The cell keeps a solid colour, so axe reads
+     yellow on a plain background; ::before draws the two halves and the dark seam behind the text (the seam is
+     dark on every tile, never the tile colour); ::after draws the hinge pins on large cells only. The light 1 px
+     edge keeps the cells visible on near-black dark-mode tiles. --flap-face is shared with the flip leaves. */
+  .flap { --flap-face: linear-gradient(#0A0B0E, #0A0B0E) 0 50% / 100% max(1px, .035em) no-repeat,
+    linear-gradient(#2B2F38, #1A1D23) top / 100% 50% no-repeat, linear-gradient(#15171C, #22252C) bottom / 100% 50% no-repeat; }
+  .flap .c { position: relative; display: inline-block; min-width: 1.05em; padding: calc(.05em + 1px) .04em;
+    text-align: center; background: #1E2128; color: var(--yellow); border-radius: .08em; isolation: isolate;
+    box-shadow: 0 .05em .09em rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .07); }
+  .flap .c::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--flap-face); }
+  .flap--l .c::after, .flap--xl .c::after { content: ""; position: absolute; left: -.04em; right: -.04em; top: calc(50% - .07em);
+    height: .14em; z-index: 4; pointer-events: none;
+    background: linear-gradient(#8A8F99, #3A3D44) left / .07em 100% no-repeat, linear-gradient(#8A8F99, #3A3D44) right / .07em 100% no-repeat; }
+  .flap .c.sp { background: transparent; min-width: .4em; box-shadow: none; border-radius: 0; }
+  .flap .c.sp::before, .flap .c.sp::after { display: none; }
+  /* separators and plain text sit on the tile, not on a dark cell: they take the
+     tile's text colour (navy on yellow and light, white on navy) */
+  .flap .c.sp, .flap--plain .c.plain { color: inherit; }
+  /* Half-flap flip (tiles-runtime.js setFlap): a changed cell gets three leaves over its new character. The old
+     top half (.lt) falls over the hinge, the old bottom half (.lb) waits, then the new bottom half (.nb) lands.
+     Each leaf shows its character from data-ch, so the cell's textContent stays its character. 80 + 80 ms per
+     cell (160 ms), cells start --flip-delay apart. */
+  .flap .leaf { position: absolute; inset: 0; box-sizing: border-box; padding: inherit; border-radius: inherit;
+    background: var(--flap-face), #1E2128; pointer-events: none; }
+  .flap .leaf::before { content: attr(data-ch); display: block; }
+  .flap .leaf.lt { z-index: 2; clip-path: inset(0 0 50% 0); animation: flap-fall 80ms ease-in both; animation-delay: var(--flip-delay, 0ms); }
+  .flap .leaf.lb { z-index: 1; clip-path: inset(50% 0 0 0); }
+  .flap .leaf.nb { z-index: 3; clip-path: inset(50% 0 0 0); animation: flap-land 80ms ease-out both;
+    animation-delay: calc(var(--flip-delay, 0ms) + 80ms); }
+  @keyframes flap-fall {
+    from { transform: perspective(4em) rotateX(0deg); }
+    to { transform: perspective(4em) rotateX(-90deg); }
+  }
+  @keyframes flap-land {
+    from { transform: perspective(4em) rotateX(90deg); }
+    to { transform: perspective(4em) rotateX(0deg); }
+  }
+  .flap--plain .c.plain { background: transparent; min-width: 0; font-weight: 600; font-size: .8em; padding: 0;
+    white-space: normal; }
+  .flap--plain .c.plain { box-shadow: none; border-radius: 0; }
+  .flap--plain .c.plain::before, .flap--plain .c.plain::after { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .flap .leaf { display: none; }
+  }
+</style>

@@ -1,0 +1,14 @@
+/* Contact tile, tall and narrow (on a page only where a slot can be: more than one board row, or a desktop slot of 2 columns or fewer) */
+/* a tall narrow tile: the labels go over the values, so the values get the whole width (the labels join the budget) */
+@container (min-height: 260.1px) and (max-width: 329.9px) {
+  .t-Contact .ct:not(.ct-n1) { display: flex; flex-direction: column; gap: clamp(10px, 2.4cqh, 16px); --ct-lw: 0px; }
+  .t-Contact .ct:not(.ct-n1) .ct-r { display: flex; flex-direction: column; gap: 1px; }
+  .t-Contact .ct-n2 { --ct-g: 48px; }
+  .t-Contact .ct-n3 { --ct-g: 81px; }
+  .t-Contact .ct-n4 { --ct-g: 114px; }
+  .t-Contact.t-Contact .ct-n5 { --ct-ln: 10.25; --ct-g: 114px; }
+  /* no room for 6 rows here: 4, then "+N more" as on short tiles (doubled class: wins over ContactMore.css in any order) */
+  .t-Contact .ct:not(.ct-n1) .ct-x { display: none; }
+  .t-Contact.t-Contact .ct-more { display: block; }
+  .t-Contact.t-Contact:has(.ct-more) .k { padding-right: 6em; }
+}

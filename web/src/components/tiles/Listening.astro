@@ -1,0 +1,62 @@
+---
+/**
+ * Listening tile (small, wide): the last song, from the `listening` section of
+ * now.json (a server job asks Koito at music.htunteza.com, then ListenBrainz, every
+ * 5 minutes; py/htb/now.py). The browser calls neither service. Song titles come from outside,
+ * so they are plain text, not split-flap. Polish 2026-12-03: the song is the tile's
+ * focal point, in the normal font (Atkinson Hyperlegible Next, 800) and in its own
+ * case, never uppercase; its size follows the tile width (cqi), up to 3 lines, and
+ * tiles-runtime.js cuts a longer title at a word boundary with "…" (fitWords).
+ * Loading shows an empty reserved line; if no song loads, "Quiet for now." (no platform named).
+ * settings: fallback (the song link, default the Koito page)
+ * Step 3 (2026-12-04): `artist` false: the song title only; `status_line` false: no "Playing" /
+ * "Last played" line; `label` overrides "Listening"; `live_dot` false hides the dot. The dot shows only while a
+ * song plays (decisions "Red dot"; LiveDot.astro). The old
+ * keys `user` and `source` are dead (now.json picks the source on the server); they stay
+ * ignored in older records.
+ */
+import { labelOf, optionOf } from "../../lib/tile-options";
+import { t } from "../../i18n/catalog";
+import LiveDot from "./LiveDot.astro";
+import OWNER from "../../lib/owner.json";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Listening">;
+const { tile, lang } = Astro.props;
+const s = tile.settings ?? {};
+const koito: string = s.fallback ?? OWNER.koito;
+const artist = optionOf("Listening", s, "artist") !== false;
+const status = optionOf("Listening", s, "status_line") !== false;
+---
+<i class="zz" aria-hidden="true"></i>
+<div data-listening class="listen" data-artist={artist ? undefined : "0"}>
+  <span class="k"><LiveDot tile={tile} lang={lang} />{labelOf(tile, lang)}</span>
+  <a class="stretch song" href={koito}><span class="sr-only">{t(lang, "listening.sr")}</span><span class="song-t" data-song data-fit="3" aria-busy="true"></span></a>
+  {status && <span class="status" data-song-status aria-live="polite"></span>}
+</div>
+
+<style is:global>
+  /* Fit (2026-12-03): the tile is a size container (its height comes from the grid), so the song's size
+     follows the tile's height as well as its width (cqh, cqi): 3 lines of the song, the
+     label and the status fit at any span, also on /mm/ (label and status line height 1.8). */
+  .t-Listening .listen { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+    flex: 1 1 auto; min-height: 0; }
+  .tile.t-Listening { container-type: size; }
+  .t-Listening .listen > .k, .t-Listening .listen > .status { flex: none; line-height: 1.45; min-height: 1.45em; }
+  /* the text sits in its own span: fitWords measures that box (the link's ::after
+     covers the whole tile and would count as overflow) */
+  .t-Listening a.stretch.song { font-family: var(--sans); font-weight: 800; text-transform: none; color: var(--t-hi, var(--navy));
+    font-size: clamp(14px, min(8cqi, calc((100cqh - 12px - 2 * 1.45 * 0.89rem - 4px) / 3.36)), 2.6rem); line-height: 1.12; display: block;
+    flex: none; }
+  /* empty while loading: one reserved line, no placeholder text that flashes */
+  .t-Listening .song-t:empty { min-height: 1.12em; }
+  .t-Listening .song-t.quiet { font-weight: 700; font-size: .6em; }
+  .t-Listening .song-t { display: block; overflow: hidden; max-height: calc(3 * 1.12em); overflow-wrap: normal; word-break: keep-all; }
+  .t-Listening .s-small a.stretch.song { font-size: clamp(14px, min(9cqi, calc((100cqh - 12px - 2 * 1.45 * 0.89rem - 4px) / 3.36)), 2rem); }
+  /* a half-row tile (about 95 px on the phone) has room for the label and one song line only:
+     the status line goes, the song keeps one line (2026-12-04: a 2 px overflow failed a publish) */
+  @container (max-height: 130px) {
+    .t-Listening .listen > .status { display: none; }
+    .t-Listening .song-t { max-height: 1.12em; white-space: nowrap; text-overflow: ellipsis; }
+    .t-Listening a.stretch.song { font-size: clamp(14px, min(8cqi, calc(100cqh - 2 * 1.45 * 0.89rem - 20px)), 1.6rem); }
+  }
+</style>

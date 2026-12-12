@@ -1,0 +1,156 @@
+---
+/**
+ * Name tile (wide, large): the name, one line about the work, and a duck hidden
+ * at 12% opacity. tiles-runtime.js reveals the duck after 20 s or 3 pointer moves
+ * over it, and changes the hint on a return visit.
+ * Discovery paths (2026-12-03): the duck sits in a <span>, so it is not a link and
+ * not focusable; the reveal changes only its look. Rule links (owner, 2026-12-05): when the
+ * rule duck of the day has a link (settings.data.duck_rules, rule `link`), the duck is an
+ * <a target=_blank rel=noopener> to it, named "<label> — about this day". No rule, or a rule
+ * without a link: no link (the About link of the reveal is gone).
+ * settings: name, line, role, hint, show_hint (false: no hint line; the duck stays),
+ * show_line, show_role (owner 2026-12-12; false: the site hides that line, the text stays)
+ * Role line (owner, 2026-12-12): `role` is an optional bold line under the line (position, place).
+ * lib/name-role.ts: an inline look only, so a tile without a role builds the same bytes as before;
+ * at most 2 lines (--ll), English only (as the line). The name keeps its size: a role that does not
+ * fit fails the layout check, which tells the owner to make the tile taller.
+ * Duck pass (owner, 2026-12-04): the duck is the kit's blueprint duck in the tile's colour
+ * (lib/ducks.ts nameDuck: navy lines on a light tile, white lines on navy), quiet at partial
+ * opacity, in the same place, size and link as the old faint duck. Each layout's record has
+ * its own colour, so phone and desktop can show different lines; loading="lazy" keeps the
+ * hidden layout's file from loading (the shown one is in view, so it loads at once).
+ * More ducks pass (owner, 2026-12-04): data-duck-rules carries the Name tile duck rules (packText)
+ * (settings.data.duck_rules, lib/name-rules.ts; seed rules when the key is missing). On each
+ * visit tiles-runtime.js picks the duck for the date in the owner's base zone (owner 2026-12-05,
+ * duck_rules.base; not the visitor's date) and swaps the file name in the src (same line colour).
+ * No JS or no match: the static blueprint duck.
+ * Holidays (2026-12-05, docs/plans/done/2026-12-05-name-duck-holidays.md): a rule duck is the filled
+ * kit duck, tinted like the original hidden duck (.duck-rule: yellow shades on a light tile,
+ * grey on navy) until hover, focus or found; then full colour with its label in a CSS bubble
+ * (data-duck-label). The label also takes the hint line's place and names the link.
+ * The build renders the duck of its own day (no JS: that choice, or the blueprint duck; the hint
+ * line stays); on a rule day data-art keeps the blueprint file, so tiles-runtime.js can go back.
+ * Weather ducks (2026-12-06, docs/plans/done/2026-12-06-weather-ducks.md): the packed rules also carry
+ * the weather rules (after the rare duck) and the base cities; the browser picks again after the
+ * first now.json read. The build never shows a weather duck (no now.json weather at build time).
+ * Weather links (owner, 2026-12-06): a weather rule may have a link with {lat}, {lon} and {city}
+ * (defaults: Yr; the haze duck: WAQI); the browser fills it from now.json place or the packed
+ * coordinates and makes the duck a link (link-target.js rules); a missing value: no link.
+ */
+type Props = TileProps<"Name">;
+import { t } from "../../i18n/catalog";
+import { tileColour, type TileProps } from "../../lib/tiles";
+import { duckSrc, nameDuck } from "../../lib/ducks";
+import { duckLinkName, packRules, packText, rulePick, storedRules, swapDuck, warnOnce } from "../../lib/name-rules";
+const { tile, site, lang } = Astro.props;
+const s = tile.settings ?? {};
+const name: string = s.name ?? OWNER.name;
+const words = name.split(/\s+/);
+const hint: string = s.hint ?? t("en", "name.hint");
+// settings.show_hint false: no hint line (the hidden duck stays); the name takes the room
+const art = duckSrc(nameDuck(tileColour(tile)));
+const role = roleOf(s);
+const line = lineOf(s);
+const showHint = s.show_hint !== false && s.show_hint !== "false";
+// the build's clock (HTB_NOW in tests and previews, as the other tiles)
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const { packed, warnings } = packRules(storedRules(site?.settings), undefined, now);
+for (const w of warnings) warnOnce(w);
+const rules = packed ? packText(packed) : undefined;
+// the build's own day in the base zone (never the rare duck, no aurora: those need the visit)
+const [rv, rl, rh] = rulePick(packed, now, 1);
+const Duck = rh ? "a" : "span";
+const link = rh ? { href: rh, target: "_blank", rel: "noopener", "aria-label": duckLinkName(rl, rv, t(lang, "js.day")) } : {};
+import { ROLE_STYLE, lineOf, roleOf } from "../../lib/name-role";
+import Quack from "../Quack.astro";
+import OWNER from "../../lib/owner.json";
+---
+<div class:list={["name-in", { "no-hint": !showHint, "duck-rule": !!rv }]} data-name-tile data-duck-rules={rules} data-art={rv ? art : undefined}>
+  <Duck class="hide-duck" data-duck-label={rl || undefined} {...link}><img src={swapDuck(art, rv)} alt="" width="400" height="400" loading="lazy" data-quack /></Duck><Quack />
+  <h1 lang="en">{words.map((w, i) => <>{w}{i < words.length - 1 && <br />}</>)}</h1>
+  {line && <p class="line" lang="en">{line}</p>}{role && <p class="line role" lang="en" style={ROLE_STYLE}>{role}</p>}
+  {showHint && <p class="hint" lang="en" aria-live="polite">{hint}</p>}
+</div>
+
+<style is:global>
+  /* Fit (2026-12-03): the Name tile is a size container (its height comes from the grid),
+     so the name scales with the tile's height as well as its width (cqh, cqi), and the
+     hint, then the line, give way on short tiles. Any span of 1 row or more fits at 390,
+     1440 and 1920 px, also on /mm/ (the English line and hint keep line height 1.45 there).
+     --res is the room the line, the hint and the gaps take below the name; the line holds
+     at most --ll lines and the hint --hl lines (line-clamp). */
+  .tile.t-Name { container-type: size; }
+  .t-Name .name-in { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 14px;
+    min-height: 0; --fl: var(--step-1); --fh: var(--step--1); }
+  .t-Name .name-in > * { --ll: 3; --hl: 2; --res: calc(32px + 4.35 * var(--fl) + 2.9 * var(--fh)); }
+  /* the queries ask the tile (the nearest size container); later rules win */
+  @container (min-width: 420px) { .t-Name .name-in > * { --hl: 1; --res: calc(32px + 4.35 * var(--fl) + 1.45 * var(--fh)); } }
+  /* no hint line (settings.show_hint false): its room goes to the name */
+  .t-Name .name-in:where(.no-hint) > * { --res: calc(18px + 4.35 * var(--fl)); }
+  @container (max-height: 300px) { .t-Name .name-in > * { --res: calc(18px + 4.35 * var(--fl)); } .t-Name .hint { display: none; } }
+  @container (max-height: 230px) { .t-Name .name-in > * { --ll: 2; --res: calc(18px + 2.9 * var(--fl)); } }
+  @container (max-height: 150px) { .t-Name .name-in > * { --res: 4px; } .t-Name .line { display: none; } }
+  /* The text boxes get the tile colour as an opaque backing over the duck, so their
+     contrast stays AA when the duck shows and axe can measure it. The backing and the text
+     colour come from the tile's colour variables of the current layout (--t-bg, --t-fg;
+     tiles.css), not from `background: inherit`: the .lay wrapper (display: contents) has no
+     background, so inherit gave a transparent box, and the duck showed through the line and
+     the hint on the phone (a11y at 390 px, 2026-12-03). The name's line height
+     is .9, so its glyph boxes (1.3em) stick out of the line boxes; .25em padding above and below
+     keeps them inside the h1 box (axe reads text outside its box as "partially obscured").
+     So the name takes 2.3 x its font size: 2 lines of .9 plus the padding. */
+  .t-Name h1, .t-Name .line, .t-Name .hint { background: var(--t-bg); color: var(--t-fg); width: fit-content; }
+  /* 2026-12-03 (iPad report): the name follows the tile box only (cqi, cqh), never the viewport */
+  .t-Name h1 { font-size: clamp(24px, min(16cqi, calc((100cqh - var(--res)) / 2.3)), 140px); font-weight: 800; line-height: .9;
+    letter-spacing: -.02em; position: relative; flex: none; padding-block: .25em; }
+  .t-Name .s-wide h1 { font-size: clamp(24px, min(13cqi, calc((100cqh - var(--res)) / 2.3)), 96px); }
+  .t-Name .line { font-size: var(--fl); line-height: 1.45; max-width: 32ch; position: relative; flex: none;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ll); line-clamp: var(--ll); overflow: hidden;
+    max-height: calc(var(--ll) * 1.45em); }
+  .t-Name .s-large .name-in { --fl: clamp(var(--step-1), 3.3cqi, 24px); }
+  .t-Name .hint { font-size: var(--fh); line-height: 1.45; position: relative; flex: none;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--hl); line-clamp: var(--hl); overflow: hidden;
+    max-height: calc(var(--hl) * 1.45em); }
+  /* v3 desktop: the Name tile is 5 of 12 columns wide, so the duck sits smaller in the top
+     right corner and its box stays clear of the text (axe reads overlapping boxes as unknown contrast) */
+  @media (min-width: 761px) {
+    .t-Name .s-large .hide-duck { width: min(38%, 240px); top: 5%; right: 3%; }
+  }
+  .t-Name .hide-duck { position: absolute; display: block; width: min(70%, 420px); right: 3%; top: 6%;
+    pointer-events: auto; transition: transform 1.2s ease; }
+  /* blueprint lines (duck pass): quiet at .4 (decorative, the text boxes have their own
+     backing), clearer once found */
+  .t-Name .hide-duck img { width: 100%; opacity: .4; transition: opacity 1.2s ease; }
+  .t-Name.duck-seen .hide-duck, .t-Name .duck-seen .hide-duck { transform: translateX(-6%) rotate(-4deg); }
+  .t-Name.duck-seen .hide-duck img, .t-Name .duck-seen .hide-duck img { opacity: .85; }
+  /* rule ducks (holidays, 2026-12-05): the filled kit duck in the original hidden-duck tint */
+  .t-Name .duck-rule .hide-duck img { opacity: .35; filter: saturate(0) sepia(1) hue-rotate(5deg) saturate(9); }
+  .t-Name.c-navy .duck-rule .hide-duck img { filter: grayscale(1) brightness(1.4); }
+  .t-Name .duck-rule .hide-duck:is(:hover, :focus-visible) img, .t-Name .duck-rule.duck-seen .hide-duck img { opacity: 1; filter: none; }
+  /* the label bubble (weather labels, 2026-12-06: longer, so no clipping at any width): it grows to the
+     left from the duck's right edge (the duck sits at right 3 % of the tile), at most 28ch and 90 % of
+     the tile (cqi: the tile is the size container), so it stays inside the tile; 2 balanced lines at
+     most (ops/check_layout.js opens it with the longest default labels and fails on a cut or overflow;
+     admin: DUCK_LABEL_MAX characters) */
+  .t-Name .hide-duck[data-duck-label]:not([data-duck-label=""])::after { content: attr(data-duck-label); position: absolute;
+    right: 0; bottom: 2%; max-width: min(28ch, 90cqi); width: max-content; padding: 4px 9px; border-radius: 10px; font-size: 13px; line-height: 1.3;
+    text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+    background: var(--t-fg); color: var(--t-bg); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+  /* on a yellow tile the bubble is navy: white text, not yellow (decisions "No yellow text") */
+  .t-Name.c-yellow .hide-duck[data-duck-label]::after { color: #fff; }
+  /* same specificity as the rule above, so these win by order */
+  .t-Name .hide-duck[data-duck-label]:is(:hover, :focus-visible)::after, .t-Name .duck-seen .hide-duck[data-duck-label]::after { opacity: 1; }
+  .t-Name a.hide-duck[href] { cursor: pointer; }
+  .t-Name a.hide-duck:focus-visible { outline-offset: 4px; }
+  @media (max-width: 760px) {
+    /* phone: at most 23 % of the tile width and 15 % of its height (390 px: as before, about
+       82 px; a 744 px iPad tile no longer gets 140 px). No viewport min-height: the grid row
+       sets the height (a 62vh min-height made the tile overlap the next one in Safari). */
+    .t-Name h1 { font-size: clamp(24px, min(23cqi, 15cqh, calc((100cqh - var(--res)) / 2.3)), 140px); }
+    .t-Name .name-in { --fl: 17px; }
+    /* the duck sits in the top right corner, its box clear of the line and the hint, as on
+       desktop: a box across only some lines of the line made axe report "cannot tell" on the
+       phone (2026-12-03; it was 82 % wide and covered the text). The tile is the size container. */
+    .t-Name .hide-duck { width: min(48cqi, 42cqh); right: 3%; top: 4%; }
+  }
+</style>

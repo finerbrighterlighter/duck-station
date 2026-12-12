@@ -1,0 +1,348 @@
+<section class="screen rf kpage" data-screen="settings" data-form="profile">
+<div class="kb-bar" data-at="top" data-state="idle" data-save-bar="true">
+<p class="kb-state">All changes saved</p>
+</div>
+<div class="rf-head">
+<h1>Settings</h1>
+</div>
+<nav class="kt" aria-label="Settings sections">
+<a class="kt-tab" href="#/settings" data-tab="topics">Topics</a>
+<a class="kt-tab" aria-current="page" href="#/settings/profile" data-tab="profile">Profile</a>
+<a class="kt-tab" href="#/settings/contacts" data-tab="contacts" aria-label="Contacts (1 entry needs a look)">Contacts<span class="kt-dot" title="1 entry needs a look">
+</span>
+</a>
+<a class="kt-tab" href="#/settings/ducks" data-tab="ducks">Ducks</a>
+<a class="kt-tab" href="#/settings/words" data-tab="words">Words</a>
+<a class="kt-tab" href="#/settings/watches" data-tab="watches">Watches</a>
+<a class="kt-tab" href="#/settings/redirects" data-tab="redirects">Redirects</a>
+<a class="kt-tab" href="#/settings/languages" data-tab="languages">Languages</a>
+<details class="kt-more">
+<summary class="kt-tab">More ▾</summary>
+<ul class="kt-menu">
+<li>
+<a class="" href="#/settings/ielts" data-tab="ielts">IELTS</a>
+</li>
+<li>
+<a class="" href="#/settings/github" data-tab="github">GitHub</a>
+</li>
+</ul>
+</details>
+</nav>
+<section class="ks " aria-labelledby="set-based" data-section="based-in">
+<div class="ks-head">
+<h2 id="set-based">Based in</h2>
+<p class="ks-why">Where you are now, and planned moves. Duck rules, clocks and working hours use it.</p>
+</div>
+<div class="ks-body">
+<div class="kcard kfold kpad">
+<fieldset class="dr-base" data-base="true">
+<legend>Where you are based</legend>
+<datalist id="home-tz-list">
+<!-- the time zones of this Node -->
+</datalist>
+<div class="field dr-wide">
+<label class="label" for="bi-zone">Time zone</label>
+<span class="home-tz">
+<input id="bi-zone" class="input" list="home-tz-list" placeholder="Asia/Bangkok" autocomplete="off" aria-describedby="bi-zone-now">
+<span class="home-tz-now" id="bi-zone-now" data-tz-now="true">Now <hh:mm> there</span>
+</span>
+</div>
+<div class="field dr-wide">
+<label class="label" for="bi-city">City name</label>
+<input id="bi-city" class="input" placeholder="Bangkok">
+</div>
+<div class="dr-coords dr-wide" data-coords="true">
+<div class="field">
+<label class="label" for="bi-lat">Latitude</label>
+<input id="bi-lat" class="input" type="number" step="any" inputmode="decimal" placeholder="13.775">
+</div>
+<div class="field">
+<label class="label" for="bi-lon">Longitude</label>
+<input id="bi-lon" class="input" type="number" step="any" inputmode="decimal" placeholder="100.524">
+</div>
+<p class="hint dr-wide">For the weather ducks. Paste "lat, lon" from a map into either box.</p>
+</div>
+<div class="dr-move dr-wide" data-move="0">
+<div class="field">
+<label class="label" for="bi-move-0-from">Move on</label>
+<input id="bi-move-0-from" class="input" type="date">
+</div>
+<div class="field dr-move-zone">
+<label class="label" for="bi-move-0-zone">To time zone</label>
+<span class="home-tz">
+<input id="bi-move-0-zone" class="input" list="home-tz-list" placeholder="Europe/Oslo" autocomplete="off" aria-describedby="bi-move-0-zone-now">
+<span class="home-tz-now" id="bi-move-0-zone-now" data-tz-now="true">Now <hh:mm> there</span>
+</span>
+</div>
+<div class="field">
+<label class="label" for="bi-move-0-city">City</label>
+<input id="bi-move-0-city" class="input" placeholder="Oslo">
+</div>
+<div class="dr-coords dr-wide" data-coords="true">
+<div class="field">
+<label class="label" for="bi-move-0-lat">Latitude</label>
+<input id="bi-move-0-lat" class="input" type="number" step="any" inputmode="decimal" placeholder="13.775">
+</div>
+<div class="field">
+<label class="label" for="bi-move-0-lon">Longitude</label>
+<input id="bi-move-0-lon" class="input" type="number" step="any" inputmode="decimal" placeholder="100.524">
+</div>
+</div>
+<button type="button" class="btn btn-danger" aria-label="Remove move 1">Remove</button>
+</div>
+<div class="row dr-wide">
+<button type="button" class="btn btn-quiet">Add move</button>
+</div>
+<p class="hint dr-wide">Used by duck rules, clocks and working hours.</p>
+<div class="help dr-wide" data-help="based-in">
+<button type="button" class="help-toggle" aria-expanded="false" aria-controls="P0-~">
+<span class="help-q" aria-hidden="true">?</span>How this works</button>
+<div id="P0-~" class="hint help-body" hidden="">A move takes effect at midnight on its date. Empty city: the last part of the time zone name. The Cities tile keeps its own time zones.</div>
+</div>
+</fieldset>
+<p class="dr-today" data-based-line="true">Now: Bangkok (Asia/Bangkok), moving to Trondheim on 19 Jan 2027.</p>
+</div>
+</div>
+</section>
+<section class="ks " aria-labelledby="set-work" data-section="work-settings">
+<div class="ks-head">
+<h2 id="set-work">Working hours</h2>
+<p class="ks-why">Every Working hours tile uses these values.</p>
+</div>
+<div class="ks-body">
+<div class="kcard dr-base kpad">
+<div class="field home-opt home-sched" data-key="days" role="group" aria-label="Working days">
+<span class="label">Working days</span>
+<p class="hint">Per day: off, or start, end and an optional break (HH:MM).</p>
+<table class="home-sched-t">
+<thead>
+<tr>
+<th scope="col">Day</th>
+<th scope="col">Off</th>
+<th scope="col">Start</th>
+<th scope="col">End</th>
+<th scope="col">Break</th>
+</tr>
+</thead>
+<tbody>
+<tr data-day="mon">
+<th scope="row">Mon</th>
+<td>
+<input type="checkbox" aria-label="Monday: off">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Monday: start" data-day="mon" data-k="start">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Monday: end" data-day="mon" data-k="end">
+</td>
+<td class="home-sched-brk">
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Monday: break start" data-day="mon" data-k="break_start">
+<span aria-hidden="true">–</span>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Monday: break end" data-day="mon" data-k="break_end">
+</td>
+</tr>
+<tr data-day="tue">
+<th scope="row">Tue</th>
+<td>
+<input type="checkbox" aria-label="Tuesday: off">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Tuesday: start" data-day="tue" data-k="start">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Tuesday: end" data-day="tue" data-k="end">
+</td>
+<td class="home-sched-brk">
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Tuesday: break start" data-day="tue" data-k="break_start">
+<span aria-hidden="true">–</span>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Tuesday: break end" data-day="tue" data-k="break_end">
+</td>
+</tr>
+<tr data-day="wed">
+<th scope="row">Wed</th>
+<td>
+<input type="checkbox" aria-label="Wednesday: off">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Wednesday: start" data-day="wed" data-k="start">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Wednesday: end" data-day="wed" data-k="end">
+</td>
+<td class="home-sched-brk">
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Wednesday: break start" data-day="wed" data-k="break_start">
+<span aria-hidden="true">–</span>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Wednesday: break end" data-day="wed" data-k="break_end">
+</td>
+</tr>
+<tr data-day="thu">
+<th scope="row">Thu</th>
+<td>
+<input type="checkbox" aria-label="Thursday: off">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Thursday: start" data-day="thu" data-k="start">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Thursday: end" data-day="thu" data-k="end">
+</td>
+<td class="home-sched-brk">
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Thursday: break start" data-day="thu" data-k="break_start">
+<span aria-hidden="true">–</span>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Thursday: break end" data-day="thu" data-k="break_end">
+</td>
+</tr>
+<tr data-day="fri">
+<th scope="row">Fri</th>
+<td>
+<input type="checkbox" aria-label="Friday: off">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Friday: start" data-day="fri" data-k="start">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Friday: end" data-day="fri" data-k="end">
+</td>
+<td class="home-sched-brk">
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Friday: break start" data-day="fri" data-k="break_start">
+<span aria-hidden="true">–</span>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Friday: break end" data-day="fri" data-k="break_end">
+</td>
+</tr>
+<tr data-day="sat" class="is-off">
+<th scope="row">Sat</th>
+<td>
+<input type="checkbox" aria-label="Saturday: off">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Saturday: start" data-day="sat" data-k="start" disabled="">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Saturday: end" data-day="sat" data-k="end" disabled="">
+</td>
+<td class="home-sched-brk">
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Saturday: break start" data-day="sat" data-k="break_start" disabled="">
+<span aria-hidden="true">–</span>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Saturday: break end" data-day="sat" data-k="break_end" disabled="">
+</td>
+</tr>
+<tr data-day="sun" class="is-off">
+<th scope="row">Sun</th>
+<td>
+<input type="checkbox" aria-label="Sunday: off">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Sunday: start" data-day="sun" data-k="start" disabled="">
+</td>
+<td>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="<hh:mm>" aria-label="Sunday: end" data-day="sun" data-k="end" disabled="">
+</td>
+<td class="home-sched-brk">
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Sunday: break start" data-day="sun" data-k="break_start" disabled="">
+<span aria-hidden="true">–</span>
+<input type="text" class="input home-time" inputmode="numeric" maxlength="5" placeholder="" aria-label="Sunday: break end" data-day="sun" data-k="break_end" disabled="">
+</td>
+</tr>
+</tbody>
+</table>
+<p class="home-sched-copy">
+<button type="button" class="btn btn-quiet">Use Monday for weekdays</button> <button type="button" class="btn btn-quiet">Use Monday for all days</button>
+</p>
+</div>
+<div class="field dr-wide">
+<label class="label" for="wk-hours">Hours</label>
+<select id="wk-hours" class="input">
+<option value="24">24 hours (<hh:mm>)</option>
+<option value="12">12 hours (<hh:mm> PM)</option>
+</select>
+</div>
+<fieldset class="dr-wide" data-work-texts="true">
+<legend>Status texts</legend>
+<div class="field">
+<label class="label" for="wk-text-work">At work</label>
+<input id="wk-text-work" class="input" placeholder="At work.">
+</div>
+<div class="field">
+<label class="label" for="wk-text-break">On a break</label>
+<input id="wk-text-break" class="input" placeholder="On a break.">
+</div>
+<div class="field">
+<label class="label" for="wk-text-before">Before work</label>
+<input id="wk-text-before" class="input" placeholder="Not yet at work.">
+</div>
+<div class="field">
+<label class="label" for="wk-text-after">After work</label>
+<input id="wk-text-after" class="input" placeholder="Done for the day.">
+</div>
+<div class="field">
+<label class="label" for="wk-text-off">Day off</label>
+<input id="wk-text-off" class="input" placeholder="Day off.">
+</div>
+<div class="field">
+<label class="label" for="wk-text-holiday">Public holiday</label>
+<input id="wk-text-holiday" class="input" placeholder="Public holiday.">
+</div>
+<div class="field">
+<label class="label" for="wk-text-away">Away</label>
+<input id="wk-text-away" class="input" placeholder="Away.">
+</div>
+<p class="hint">Empty: the default text. A tile can use its own text.</p>
+</fieldset>
+<div class="field dr-wide" data-work-holidays="true">
+<label>
+<input type="checkbox"> Public holidays</label>
+<p class="hint">Countries: Thailand (Asia/Bangkok), Norway (Europe/Oslo).</p>
+</div>
+<fieldset class="dr-wide" data-work-away="true">
+<legend>Away</legend>
+<div class="row">
+<button type="button" class="btn btn-quiet" data-away-add="true">Add away</button>
+</div>
+<p class="hint">Local time where you are based. A date alone: the whole day.</p>
+</fieldset>
+<div class="help dr-wide" data-help="work-settings">
+<button type="button" class="help-toggle" aria-expanded="false" aria-controls="P0-~">
+<span class="help-q" aria-hidden="true">?</span>How this works</button>
+<div id="P0-~" class="hint help-body" hidden="">Away beats a public holiday, and a public holiday beats the working days. An Away label is public from the day before.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="ks " aria-labelledby="set-prof-0">
+<div class="ks-head">
+<h2 id="set-prof-0">CV</h2>
+<p class="ks-why">The QS rankings switch. The CV city comes from Based in.</p>
+</div>
+<div class="ks-body">
+<div class="kcard kgrid">
+<div>
+<div class="field">
+<label>
+<input type="checkbox"> QS rankings on CV</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="ks " aria-labelledby="set-record">
+<div class="ks-head">
+<h2 id="set-record">History</h2>
+<p class="ks-why">Saved changes show on the site after you publish.</p>
+</div>
+<div class="ks-body">
+<div class="row">
+<a class="back" href="#/text/profile/<record-id>">Edit in Advanced</a>
+</div>
+<div class="why">
+<button type="button" class="btn btn-quiet">Why not on the site?</button>
+</div>
+<section class="history" aria-label="Version history">
+<button type="button" class="btn btn-quiet" aria-expanded="false">History</button>
+</section>
+</div>
+</section>
+<div class="kb-bar" data-at="bottom" data-state="idle" data-save-bar="true">
+<p class="kb-state" role="status" aria-live="polite">All changes saved</p>
+</div>
+</section>

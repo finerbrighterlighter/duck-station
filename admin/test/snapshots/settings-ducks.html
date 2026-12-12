@@ -1,0 +1,185 @@
+<section class="screen rf kpage" data-screen="settings" data-form="settings">
+<div class="kb-bar" data-at="top" data-state="idle" data-save-bar="true">
+<p class="kb-state">All changes saved</p>
+</div>
+<div class="rf-head">
+<h1>Settings</h1>
+</div>
+<nav class="kt" aria-label="Settings sections">
+<a class="kt-tab" href="#/settings" data-tab="topics">Topics</a>
+<a class="kt-tab" href="#/settings/profile" data-tab="profile">Profile</a>
+<a class="kt-tab" href="#/settings/contacts" data-tab="contacts" aria-label="Contacts (1 entry needs a look)">Contacts<span class="kt-dot" title="1 entry needs a look">
+</span>
+</a>
+<a class="kt-tab" aria-current="page" href="#/settings/ducks" data-tab="ducks">Ducks</a>
+<a class="kt-tab" href="#/settings/words" data-tab="words">Words</a>
+<a class="kt-tab" href="#/settings/watches" data-tab="watches">Watches</a>
+<a class="kt-tab" href="#/settings/redirects" data-tab="redirects">Redirects</a>
+<a class="kt-tab" href="#/settings/languages" data-tab="languages">Languages</a>
+<details class="kt-more">
+<summary class="kt-tab">More ▾</summary>
+<ul class="kt-menu">
+<li>
+<a class="" href="#/settings/ielts" data-tab="ielts">IELTS</a>
+</li>
+<li>
+<a class="" href="#/settings/github" data-tab="github">GitHub</a>
+</li>
+</ul>
+</details>
+</nav>
+<section class="ks " aria-labelledby="set-ducks">
+<div class="ks-head">
+<h2 id="set-ducks">Name tile duck</h2>
+<p class="ks-why">The first rule that matches today picks the Name tile duck.</p>
+</div>
+<div class="ks-body">
+<div class="dr-root">
+<div class="help" data-help="duck-rules">
+<button type="button" class="help-toggle" aria-expanded="false" aria-controls="P0-~">
+<span class="help-q" aria-hidden="true">?</span>How this works</button>
+<div id="P0-~" class="hint help-body" hidden="">Groups run in order, top to bottom. “Top priority” rules go above every country group. A rule duck shows in colour; with a link, the duck opens that page in a new tab.</div>
+</div>
+<p class="dr-based" data-based-line="true">Based in: Bangkok (Asia/Bangkok), moving to Trondheim on 19 Jan 2027 — <a href="#/settings/profile">change in Profile</a>
+</p>
+<p class="dr-today" data-today="true">Today, 8 December in Asia/Bangkok, no rule matches: the Name tile shows its usual duck.</p>
+<p class="muted">Default rules, not saved yet.</p>
+<div class="field dr-filter">
+<label class="label" for="dr-q">Find a rule</label>
+<input id="dr-q" class="input" type="search" placeholder="Label, duck, group or day" aria-describedby="dr-q-n">
+<p class="hint" id="dr-q-n" aria-live="polite">27 rules.</p>
+</div>
+<ol class="dr-list">
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Birthday</span> <span class="dr-count">1 rule</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Northern lights</span> <span class="dr-count">1 rule</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Myanmar</span> <span class="dr-count">5 rules</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Norway</span> <span class="dr-count">7 rules</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Thailand</span> <span class="dr-count">1 rule</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Global</span> <span class="dr-count">12 rules</span>
+</button>
+</h3>
+</li>
+</ol>
+<div class="row">
+<button type="button" class="btn btn-quiet">Add date</button>
+<button type="button" class="btn btn-quiet">Add yearly rule</button>
+</div>
+<h3 class="dr-rare-h">Rare duck</h3>
+<div class="field">
+<label>
+<input type="checkbox" data-field="rare"> Show rare duck</label>
+<p class="hint">Only when no rule matches.</p>
+</div>
+<section class="dr-weather" aria-labelledby="set-weather" data-weather="true">
+<h3 class="dr-wgroup" id="set-weather">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Weather</span> <span class="dr-count">16 rules</span>
+</button>
+</h3>
+<div class="field">
+<label>
+<input type="checkbox" data-field="weather-on"> Show weather ducks</label>
+<p class="hint">Only when no date rule and no rare duck matches.</p>
+</div>
+<p class="dr-today" data-weather-now="true" aria-live="polite">Now: no weather data yet.</p>
+<div class="row">
+<p class="muted">Default weather rules, not saved yet.</p>
+</div>
+<fieldset class="dr-try" data-weather-try="true">
+<legend>Try a condition</legend>
+<div class="field">
+<label class="label" for="wt-cond">Weather</label>
+<select id="wt-cond" class="input">
+<option>clear</option>
+<option value="partly">partly cloudy</option>
+<option>cloudy</option>
+<option>fog</option>
+<option>rain</option>
+<option>sleet</option>
+<option>snow</option>
+<option value="storm">thunder</option>
+</select>
+</div>
+<div class="field">
+<label class="label" for="wt-t">°C</label>
+<input id="wt-t" class="input" type="number">
+</div>
+<div class="field">
+<label class="label" for="wt-day">Time of day</label>
+<select id="wt-day" class="input">
+<option value="day">Day</option>
+<option value="night">Night</option>
+</select>
+</div>
+<div class="field">
+<label class="label" for="wt-wind">Wind (m/s)</label>
+<input id="wt-wind" class="input" type="number" step="0.1">
+</div>
+<div class="field">
+<label class="label" for="wt-aqi">AQI</label>
+<input id="wt-aqi" class="input" type="number">
+</div>
+<div class="field">
+<label>
+<input type="checkbox"> Northern lights likely</label>
+</div>
+<p class="dr-today dr-wide" data-weather-try-out="true" aria-live="polite">No rule matches: the usual duck.</p>
+</fieldset>
+</section>
+</div>
+</div>
+</section>
+<section class="ks " aria-labelledby="set-record">
+<div class="ks-head">
+<h2 id="set-record">History</h2>
+<p class="ks-why">Saved changes show on the site after you publish.</p>
+</div>
+<div class="ks-body">
+<div class="row">
+<a class="back" href="#/text/settings/<record-id>">Edit in Advanced</a>
+</div>
+<div class="why">
+<button type="button" class="btn btn-quiet">Why not on the site?</button>
+</div>
+<section class="history" aria-label="Version history">
+<button type="button" class="btn btn-quiet" aria-expanded="false">History</button>
+</section>
+</div>
+</section>
+<div class="kb-bar" data-at="bottom" data-state="idle" data-save-bar="true">
+<p class="kb-state" role="status" aria-live="polite">All changes saved</p>
+</div>
+</section>

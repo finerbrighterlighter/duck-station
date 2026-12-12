@@ -1,0 +1,19 @@
+---
+/**
+ * Three places tile (plan docs/plans/done/2026-12-05-tiles-a.md D12; size wide): one bar of the years in each
+ * "Place, years" stop of the About page (lib/about.ts candidates, with the page's timeline settings).
+ * Build time only.
+ */
+import { renderWithToc } from "../../lib/markdown-core";
+import { placesHtml, placesModel } from "../../lib/tiles-a";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Places">;
+const { tile, site, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const about = site.pages.find((p) => p.url === "/about/");
+const m = placesModel(about ? renderWithToc(about.body ?? "", {}).headings : [], about?.data?.timeline, now);
+if (!m.places.some((p) => p.years > 0)) console.warn(`Three places tile ${tile.id}: no "Place, years" headings on /about/`);
+---
+<InlineCss type="Places" /><Fragment set:html={placesHtml(m, { label: labelOf(tile, lang), lang })} />

@@ -1,0 +1,4 @@
+/* Dagens ord (lib/tiles-a.ts ordHtml): the word large, the IPA in mono, the gloss small */
+.t-Ord .od { margin: auto 0 0; display: flex; flex-direction: column; min-width: 0; }
+.t-Ord .od b { font-size: clamp(24px, 26cqh, 56px); line-height: 1.05; overflow-wrap: anywhere; }
+.t-Ord .od-ipa { font-family: var(--mono); color: var(--t-hi); }

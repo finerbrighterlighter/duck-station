@@ -1,0 +1,8 @@
+/* The feed tiles' shared base (lib/feed-tiles.ts root(): <div class="fb …">): AirToday, Bots, Climates, Kroner,
+   LightsOut, MlbTeam, NewPaper, PhotoReach. Once per page, before the first of those tiles' own CSS
+   (InlineCss base="_feed"; streamline F13, 2026-12-08). Only those roots carry the class "fb", and every .k, .status,
+   .v and [hidden] of those tiles is inside it, so `.fb x` matches what `.t-<Type> x` matched, at the same specificity. */
+.fb { display: contents; }
+.fb .k { margin-bottom: auto; }
+.fb [hidden] { display: none !important; }
+.fb .k, .fb .status, .fb .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

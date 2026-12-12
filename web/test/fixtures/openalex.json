@@ -1,0 +1,189 @@
+{
+ "updated": "05 Dec 06:17",
+ "profile": "https://openalex.org/A5065083669",
+ "citations": 54,
+ "new_30d": 0,
+ "h_index": 4,
+ "i10_index": 2,
+ "works": 13,
+ "years": [
+  {
+   "year": 2020,
+   "count": 0,
+   "pct": 0
+  },
+  {
+   "year": 2021,
+   "count": 0,
+   "pct": 0
+  },
+  {
+   "year": 2022,
+   "count": 0,
+   "pct": 0
+  },
+  {
+   "year": 2023,
+   "count": 5,
+   "pct": 16
+  },
+  {
+   "year": 2024,
+   "count": 0,
+   "pct": 0
+  },
+  {
+   "year": 2025,
+   "count": 17,
+   "pct": 55
+  },
+  {
+   "year": 2026,
+   "count": 31,
+   "pct": 100
+  }
+ ],
+ "recent": [
+  {
+   "date": "17 Oct 2026",
+   "title": "Preoperative Predictors and Scoring System for Incisional Hernia: A Case–Control Study",
+   "url": "https://doi.org/10.12688/f1000research.186347.1",
+   "source": "F1000Research",
+   "flags": "🇹🇭",
+   "institutions": "Chulabhorn Royal Academy; Navamindradhiraj University",
+   "cites": "External validation and revision of Penn incisional hernia prediction model: A large-scale retrospective cohort of abdominal operations"
+  },
+  {
+   "date": "13 Oct 2026",
+   "title": "Perbandingan Metode Imputasi Data Kategorik pada Perilaku Keuangan Digital: Simulasi MCAR dan MAR Mikrodata Global Findex Indonesia 2025",
+   "url": "https://doi.org/10.14710/j.gauss.15.2.391-401",
+   "source": "Jurnal Gaussian",
+   "flags": "🇮🇩",
+   "institutions": "University of Mataram",
+   "cites": "Uncertainty-aware approach for multiple imputation using conventional and machine learning models: a real-world data study"
+  },
+  {
+   "date": "09 Oct 2026",
+   "title": "PCA-Lasso-based forecasting of agricultural water use and identification of key predictor variables in inland river basins of Northwest China",
+   "url": "https://doi.org/10.3389/frwa.2026.1976296",
+   "source": "Frontiers in Water",
+   "flags": "🇨🇳",
+   "institutions": "Gansu Agricultural University",
+   "cites": "Uncertainty-aware approach for multiple imputation using conventional and machine learning models: a real-world data study"
+  },
+  {
+   "date": "09 Oct 2026",
+   "title": "Personalized Machine Learning-Based Risk Prediction of Dental Diseases in Older Patients",
+   "url": "https://doi.org/10.5281/zenodo.23254705",
+   "source": "International Bulletin of Medical Sciences and Clinical Research",
+   "flags": "",
+   "institutions": "",
+   "cites": "Development of Risk Prediction Models for Severe Periodontitis in a Thai Population: Statistical and Machine Learning Approaches"
+  }
+ ],
+ "version": 1,
+ "updated_at": "2026-12-05T06:17:00Z",
+ "author_id": "A5065083669",
+ "years_all": [
+  {
+   "year": 2020,
+   "count": 0
+  },
+  {
+   "year": 2021,
+   "count": 0
+  },
+  {
+   "year": 2022,
+   "count": 0
+  },
+  {
+   "year": 2023,
+   "count": 5
+  },
+  {
+   "year": 2024,
+   "count": 0
+  },
+  {
+   "year": 2025,
+   "count": 17
+  },
+  {
+   "year": 2026,
+   "count": 31
+  }
+ ],
+ "per_work": {
+  "10.1016/j.surge.2023.07.008": {
+   "id": "W4385618212",
+   "doi": "10.1016/j.surge.2023.07.008",
+   "cited_by_count": 6,
+   "by_year": {
+    "2025": 2,
+    "2026": 4
+   }
+  },
+  "10.1093/ajh/hpaf149": {
+   "id": "W4413113142",
+   "doi": "10.1093/ajh/hpaf149",
+   "cited_by_count": 1,
+   "by_year": {
+    "2025": 1
+   }
+  },
+  "10.1101/2020.08.02.20166504": {
+   "id": "W3046283749",
+   "doi": "10.1101/2020.08.02.20166504",
+   "cited_by_count": 3,
+   "by_year": {
+    "2023": 2,
+    "2026": 1
+   }
+  },
+  "10.1186/s13098-024-01522-6": {
+   "id": "W4404629764",
+   "doi": "10.1186/s13098-024-01522-6",
+   "cited_by_count": 3,
+   "by_year": {
+    "2026": 3
+   }
+  },
+  "10.1186/s40537-025-01136-3": {
+   "id": "W4409539347",
+   "doi": "10.1186/s40537-025-01136-3",
+   "cited_by_count": 7,
+   "by_year": {
+    "2025": 2,
+    "2026": 5
+   }
+  },
+  "10.2196/48351": {
+   "id": "W4389732888",
+   "doi": "10.2196/48351",
+   "cited_by_count": 15,
+   "by_year": {
+    "2025": 8,
+    "2026": 7
+   }
+  },
+  "10.3389/fcvm.2023.1170010": {
+   "id": "W4367852138",
+   "doi": "10.3389/fcvm.2023.1170010",
+   "cited_by_count": 17,
+   "by_year": {
+    "2023": 3,
+    "2025": 4,
+    "2026": 9
+   }
+  },
+  "10.5646/ch.2026.32.e5": {
+   "id": "W7124295705",
+   "doi": "10.5646/ch.2026.32.e5",
+   "cited_by_count": 2,
+   "by_year": {
+    "2026": 2
+   }
+  }
+ }
+}

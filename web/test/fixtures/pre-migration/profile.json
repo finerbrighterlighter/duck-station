@@ -1,0 +1,386 @@
+[
+ {
+  "collectionId": "pbc_268752357",
+  "collectionName": "profile",
+  "id": "yy8ci916wfbytjw",
+  "published": {
+   "data": {
+    "cv": {
+     "contact": {
+      "email": "owner@example.com",
+      "phone": "(+66) xxx-xxx-xxx",
+      "website": "https://htunteza.com/"
+     },
+     "header": {
+      "address": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Sukhothai Road, Dusit, Bangkok 10300",
+      "name": "Htun Teza"
+     },
+     "show_phone_number": false,
+     "show_qs_rankings": false
+    },
+    "homepage": {
+     "career_profile": {
+      "para1": "Based in [Bangkok](https://upload.wikimedia.org/wikipedia/commons/4/49/Th-Bangkok_ceremonial_name.ogg \"Krungthepmahanakhon Amonrattanakosin Mahintharayutthaya Mahadilokphop Noppharatratchathaniburirom Udomratchaniwetmahasathan Amonphimanawatansathit Sakkathattiyawitsanukamprasit\"), Thailand, I work in health care research with a focus on health data science and real-world evidence. My primary interest lies in secondary data research: **understanding when, why, and how** routinely collected clinical data, particularly electronic medical records, can be responsibly reused to answer epidemiological and clinical questions.",
+      "para2": "My work centers on the curation and analysis of large longitudinal cohorts derived from routine clinical visits starting from 2010. I currently maintain real-world cohorts focused on [hypertension](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/HT) and [dementia](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Dementia), and previously worked on the development and use of [an abdominal surgery data warehouse](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Surgery). These projects have contributed to multiple peer-reviewed publications, with further studies ongoing.",
+      "para3": "On the technical side, I work primarily in Python with occasional use of R, with HPC clusters and job schedulers for population-scale registry data. In practice, this means turning raw clinical records into longitudinal datasets that hold up to the demands of observational research; replication, validation, and evidence generation.",
+      "summary": "My primary interest lies in secondary data research: **understanding when, why, and how** routinely collected clinical data, particularly electronic medical records, can be responsibly reused to answer epidemiological and clinical questions. At Ramathibodi Hospital in [Bangkok](https://upload.wikimedia.org/wikipedia/commons/4/49/Th-Bangkok_ceremonial_name.ogg \"Krungthepmahanakhon Amonrattanakosin Mahintharayutthaya Mahadilokphop Noppharatratchathaniburirom Udomratchaniwetmahasathan Amonphimanawatansathit Sakkathattiyawitsanukamprasit\") those records, from 2010 onwards, have been turned into longitudinal cohorts for [hypertension](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/HT), [dementia](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Dementia) and abdominal surgery, and I maintain them so they can support real-world evidence. The records are fragmented and incomplete; patients are treated elsewhere, drop out, or return years later, and those gaps can bias the conclusions. That is where my questions sit.",
+      "title": "Career Profile"
+     },
+     "education": {
+      "info": [
+       {
+        "degree": "Master of Science in Data Science for Healthcare",
+        "details": null,
+        "diploma": "/general/msc-transcript/",
+        "time": "2019 - 2021",
+        "university": {
+         "country": "Thailand",
+         "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+         "name": "Mahidol University"
+        }
+       },
+       {
+        "degree": "Bachelor of Dental Surgery",
+        "details": null,
+        "diploma": "/general/bds-transcript/",
+        "time": "2012 - 2019",
+        "university": {
+         "country": "Myanmar",
+         "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+         "name": "University of Dental Medicine Yangon"
+        }
+       }
+      ],
+      "title": "Education"
+     },
+     "experiences": {
+      "info": [
+       {
+        "company": {
+         "country": "Thailand",
+         "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+         "name": "Mahidol University"
+        },
+        "details": "Affiliated with the Data Science and Clinical Informatics division, Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital. \n\nMy work focuses on transforming routinely collected electronic medical records into research-ready datasets for longitudinal analysis. I contribute to the [CEB Data Warehouse](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Overview), with primary responsibility for disease-focused cohorts in hypertension and dementia, supporting epidemiological and clinical research using real-world data.\n",
+        "evidence": "/general/mahidol-employment/",
+        "role": "Graduate Research Assistant",
+        "role_lan": "ผู้ช่วยวิจัย",
+        "time": "2021 - Present"
+       },
+       {
+        "company": {
+         "country": "Thailand",
+         "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+         "name": "Mahidol University"
+        },
+        "details": "Conducted postgraduate research on severe periodontitis in the Thai population under the supervision of [Ammarin Thakkinstian](https://www.scopus.com/authid/detail.uri?authorId=6602111727) and [Anuchate Pattanateepapon](https://www.scopus.com/authid/detail.uri?authorId=57193164364). \n\nThe work examined factors associated with disease development and involved the development of multiple screening models using statistical and machine-learning classification approaches.\n",
+        "evidence": "/general/msc-transcript/",
+        "role": "Graduate Student Researcher",
+        "role_lan": "นักศึกษาปริญญาโท",
+        "time": "2019 - 2021"
+       },
+       {
+        "company": {
+         "country": "Myanmar",
+         "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+         "name": "University of Dental Medicine Yangon"
+        },
+        "details": "Completed a one-year clinical training program at the university-affiliated hospital.\n\nClincal rotations across multiple dental and oral health specialties, including orthodontics, periodontology, prosthodontics, oral medicine, and community dentistry were undergone.\n",
+        "evidence": "/general/udmy-service/",
+        "role": "House Officer",
+        "role_lan": "အလုပ်သင်သွားဆရာဝန်",
+        "time": 2018
+       },
+       {
+        "company": {
+         "country": "Myanmar",
+         "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+         "name": "University of Dental Medicine Yangon"
+        },
+        "details": "Assisted faculty members and postgraduate researchers in data collection and data entry for projects within the Department of Preventive and Community Dentistry.\n\nIt was a great opportunity for gaining early exposure to population-based research and applied health data work.\n",
+        "role": "Undergraduate Research Assistant",
+        "role_lan": "အလုပ်သင်သွားဆရာဝန်",
+        "time": 2018
+       }
+      ],
+      "title": "Experiences"
+     },
+     "projects": {
+      "assignments": [
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/HT",
+        "role": "Data Manager",
+        "tagline": "Funded by National Research Council of Thailand (NRCT)",
+        "title": "CEB Data Warehouse's Hypertension Theme"
+       },
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Dementia",
+        "role": "Data Manager",
+        "tagline": "Funded by National Research Council of Thailand (NRCT)",
+        "title": "CEB Data Warehouse's Dementia Theme"
+       },
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/multicenter/ht",
+        "role": "Data Manager",
+        "tagline": "Collaboration across Ramathibodi Hospital, Siriraj Hospital (Mahidol University), and Srinagarind Hospital (Khon Kaen University)",
+        "title": "Development of multi-center cohort for hypertensive patients"
+       },
+       {
+        "link": null,
+        "role": "Data Manager",
+        "tagline": "Collaboration across Ramathibodi Hospital, Siriraj Hospital (Mahidol University), and Srinagarind Hospital (Khon Kaen University)",
+        "title": "Development of multi-center cohort for Dementia patients"
+       },
+       {
+        "link": null,
+        "role": "Data Manager",
+        "tagline": "Collaboration with Chulalongkorn University and the Royal College of Physicians of Thailand",
+        "title": "Association between Ambient Air Quality and Dementia in Thailand"
+       },
+       {
+        "link": null,
+        "role": "Data Analyst",
+        "tagline": "Methodological research within the CEB Data Warehouse Working Group",
+        "title": "Uncertainty-aware Missing Data Imputation Methods for Real-world Data"
+       },
+       {
+        "link": "https://web.archive.org/web/20231006064810/https://datathonthailand.org/",
+        "role": "Local Mentor",
+        "tagline": "Hosted by Khon Kaen University and MIT Critical Data",
+        "title": "Thailand Health AI Datathon 2023"
+       },
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Surgery",
+        "role": "Data Manager",
+        "tagline": "Funded by National Research Council of Thailand (NRCT)",
+        "title": "CEB Data Warehouse's Surgery Theme"
+       },
+       {
+        "link": null,
+        "role": "Data Consultant",
+        "tagline": "No external funding",
+        "title": "Epidemiology of SARS-CoV-2 in Myanmar"
+       },
+       {
+        "link": null,
+        "role": "Principal Investigator",
+        "tagline": "Funded by the Faculty of Medicine Ramathibodi Hospital and the Faculty of Graduate Studies, Mahidol University",
+        "title": "Clinical Prediction of Chronic Periodontitis"
+       }
+      ],
+      "title": "Projects"
+     },
+     "sidebar": {
+      "area": "asia",
+      "avatar": "/general/profile.webp",
+      "city": "Bangkok",
+      "cv": "general/cv/cv_htunteza.pdf",
+      "cv_short": "general/cv_short/cv_short_htunteza.pdf",
+      "email": "htun.tez@mahidol.ac.th",
+      "faculty": "Faculty of Medicine Ramathibodi Hospital",
+      "job_title": "Graduate Research Assistant",
+      "location": "bangkok",
+      "name": "Htun Teza",
+      "orcid": "0000-0002-1076-9513",
+      "phone": "(+66) 0-2201-0833",
+      "scholar_profile": "7waEOqcAAAAJ",
+      "university": "Mahidol University",
+      "vcard": "general/hteza.vcf",
+      "website": "www.rama.mahidol.ac.th/ceb/",
+      "websitename": "CEB-RAMA-MU"
+     },
+     "universities": {
+      "mahidol": {
+       "country": "Thailand",
+       "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+       "name": "Mahidol University"
+      },
+      "udmy": {
+       "country": "Myanmar",
+       "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+       "name": "University of Dental Medicine Yangon"
+      }
+     }
+    },
+    "homepage_mm": {
+     "career_profile": {
+      "para1": "ထိုင်းနိုင်ငံ၊ [ဘန်ကောက်မြို့](https://upload.wikimedia.org/wikipedia/commons/4/49/Th-Bangkok_ceremonial_name.ogg \"ကြုင်ဒေဝ မဟာနဂရ အမရ ရတနကောသိန္ဒြ မဟိန္ဒြာယုဒ္ဓျာ မဟာအတိလောကဘဝ နဝရတန ရာဇဌာနီ ပုရီရမ္မ ဥတ္တမ ရာဇနိဝေသန မဟာဌာန အမရဝိမာန အဝတာရဌိတ သက္ကဒတ္တိယ ဝိၐ္နုကရ်္မ ပြသိဒ္ဓိ\") အခြေစိုက်ဖြစ်ပြီး ကျန်းမာရေးစောင့်ရှောက်မှု သုတေသနနှင့် ကျန်းမာရေးဒေတာသိပ္ပံ (Health Data Science) နယ်ပယ်တွင် အဓိကလုပ်ကိုင်နေပါသည်။ အဓိကစိတ်ဝင်စားသည့် သုတေသနနယ်ပယ်မှာ လက်တွင်းရှိစုဆောင်းပြီး ဒေတာများ (Secondary data)၊ အထူးသဖြင့် ဆေးကုသမှုမှတ်တမ်း (Electronic Medical Records) များကို အခြေခံ၍ ကူးစက်ရောဂါဗေဒနှင့် လက်တွေ့ဆေးပညာဆိုင်ရာ မေးခွန်းများကို ဖြေရှင်းရန် **မည်သည့်အချိန်တွင်၊ မည်သည့်အကြောင်းကြောင့်၊ မည်သို့** ပြန်လည်အသုံးချနိုင်မည်နည်းဟူသည့်အချက်ကို လေ့လာရန်ဖြစ်ပါသည်။",
+      "para2": "လုပ်ငန်းဆောင်ရွက်မှုအနေဖြင့် ၂၀၁၀ ခုနှစ်မှ စတင်သော ဆေးကုသမှု မှတ်တမ်းများမှ ဆင်းသက်သည့် ကြီးမားသော ရေရှည်ဒေတာစုများ (Longitudinal cohorts) ကို ပြုစုပြင်ဆင်ခြင်းနှင့် ဆန်းစစ်ခြင်းတို့ကို ဦးစားပေးလုပ်ဆောင်ပါသည်။ လက်ရှိတွင် [သွေးတိုးရောဂါ](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/HT) နှင့် [မှတ်ဉာဏ်ချို့ယွင်းမှုရောဂါ](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Dementia) ဆိုင်ရာ ဒေတာစုများကို ထိန်းသိမ်းကိုင်တွယ်နေပြီး၊ ယခင်ကလည်း [ဝမ်းဗိုက်ပိုင်းဆိုင်ရာ ခွဲစိတ်ကုသမှု](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Surgery) ဒေတာစု တည်ဆောက်ခြင်းနှင့် အသုံးပြုခြင်းလုပ်ငန်းများတွင် ပါဝင်ဆောင်ရွက်ခဲ့ပါသည်။ ဤစီမံကိန်းများမှ သုတေသန စာတမ်းစာစောင်များစွာကို အထောက်အကူပြုနိုင်ခဲ့ပြီး နောက်ထပ်လေ့လာမှုများ ဆက်လက်ဆောင်ရွက်နေဆဲဖြစ်ပါသည်။",
+      "para3": "နည်းပညာပိုင်းတွင် Python ကို အဓိကအသုံးပြုပြီး R ကိုလည်း လိုအပ်သလို တွဲဖက်အသုံးပြုပါသည်။ အတိုင်းအတာကြီးမားသော လူဦးရေဆိုင်ရာ ဒေတာများကို ဆန်းစစ်ရာတွင် HPC cluster များနှင့် Job scheduler များကို အခြေခံ၍ ကိုင်တွယ်ဆောင်ရွက်ပါသည်။ အကျဉ်းချုပ်အနေဖြင့် ဆေးကုသမှုမှတ်တမ်းများကို အသုံးပြုပြီး ပြန်စစ်ဆေးခြင်း၊ အတည်ပြုခြင်းနှင့် သက်သေပြချက် ထုတ်ပေးခြင်း သုတေသနများအတွက် စံချိန်မှီ ရေရှည်ဒေတာစုများအဖြစ် ပြောင်းလဲတည်ဆောက်ပေးခြင်း ဖြစ်ပါသည်။ ",
+      "title": "လုပ်ငန်းခွင်ဆိုင်ရာ ကိုယ်ရေးအကျဉ်း"
+     },
+     "education": {
+      "info": [
+       {
+        "degree": "ကျန်းမာရေးဆိုင်ရာဒေတာသိပ္ပံ မဟာဘွဲ",
+        "diploma": "/general/msc-transcript/",
+        "time": "၂၀၁၉ - ၂၀၂၁",
+        "university": {
+         "country": "ထိုင်းနိုင်ငံ",
+         "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+         "name": "မဟီဒေါလ်တက္ကသိုလ်"
+        }
+       },
+       {
+        "degree": "သွားဘက်ဆိုင်ရာ ဆေးပညာဘွဲ့",
+        "diploma": "/general/bds-transcript/",
+        "time": "၂၀၁၂ - ၂၀၁၉",
+        "university": {
+         "country": "မြန်မာနိုင်ငံ",
+         "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+         "name": "သွားဘက်‌ဆိုင်ရာဆေးတက္ကသိုလ်(ရန်ကုန်)"
+        }
+       }
+      ],
+      "title": "ပညာအရည်အချင်း"
+     },
+     "experiences": {
+      "info": [
+       {
+        "company": {
+         "country": "ထိုင်းနိုင်ငံ",
+         "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+         "name": "မဟီဒေါလ်တက္ကသိုလ်"
+        },
+        "details": "မဟီဒေါလ်တက္ကသိုလ် ရာမာသီဘိုဒီ ဆေးကျောင်း လက်တွေ့ ကူးစက်ရောဂါဗေဒနှင့် ဇီဝစာရင်းအင်းပညာဌာန ရှိ ဒေတာသိပ္ပံနှင့် လက်တွေ့သတင်းအချက်အလက်ဗေဒဌာနခွဲ တွင် တာဝန်ထမ်းဆောင်လျက်ရှိပါသည်။\n\nလုပ်ငန်းဆောင်ရွက်မှုအနေဖြင့် ပုံမှန်စုဆောင်းရရှိသော ဆေးကုသမှုမှတ်တမ်းများကို သုတေသနစံချိန်မှီ ရေရှည်ဒေတာစုများ အဖြစ် ပြောင်းလဲတည်ဆောက်ပေးခြင်းကို အဓိကထား လုပ်ဆောင်ပါသည်။ [CEB ဒေတာသိုလှောင်ရုံ](https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Overview) ရှိ သွေးတိုးရောဂါနှင့် မှတ်ဉာဏ်ချို့ယွင်းမှုရောဂါဆိုင်ရာ ဒေတာစုများကို အဓိကတာဝန်ယူ ကိုင်တွယ်လျက်ရှိပြီး ကူးစက်ရောဂါဗေဒနှင့် လက်တွေ့ဆေးပညာဆိုင်ရာ သုတေသနလုပ်ငန်းများကို အထောက်အကူပြုလျက်ရှိပါသည်။\n",
+        "evidence": "/general/mahidol-employment/",
+        "role": "ဘွဲ့လွန် သုတေသန လက်ထောက်",
+        "time": "၂၀၂၁ - လက်ရှိ"
+       },
+       {
+        "company": {
+         "country": "ထိုင်းနိုင်ငံ",
+         "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+         "name": "မဟီဒေါလ်တက္ကသိုလ်"
+        },
+        "details": "ထိုင်းလူမျိုးများအကြား ဖြစ်ပွားသော သွားဖုံးရောင်ရောဂါ နှင့် ပတ်သက်သည့် ဘွဲ့လွန်သုတေသနလုပ်ငန်းများကို ပါမောက္ခ [Ammarin Thakkinstian](https://www.scopus.com/authid/detail.uri?authorId=6602111727) နှင့် [Anuchate Pattanateepapon](https://www.scopus.com/authid/detail.uri?authorId=57193164364) တို့၏ လမ်းညွှန်ကြီးကြပ်မှုအောက်တွင် ဆောင်ရွက်ခဲ့ပါသည်။ \n\nရောဂါဖြစ်ပွားမှုနှင့် ဆက်စပ်နေသော အချက်အလက်များကို လေ့လာဆန်းစစ်ခဲ့ပြီး၊ စာရင်းအင်းဗေဒ (Statistical) နှင့် စက်သင်ယူမှု (Machine Learning) ဆိုင်ရာ အမျိုးအစားခွဲခြားခြင်း နည်းလမ်းများကို အသုံးပြု၍ ရောဂါရှာဖွေစစ်ဆေးမှု မော်ဒယ် (Screening models)များကို တည်ဆောက်ဖော်ထုတ်ခဲ့ပါသည်။\n",
+        "evidence": "/general/msc-transcript/",
+        "role": "ဘွဲ့လွန် သုတေသန ကျောင်းသား",
+        "time": "၂၀၁၉ - ၂၀၂၁"
+       },
+       {
+        "company": {
+         "country": "မြန်မာနိုင်ငံ",
+         "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+         "name": "သွားဘက်‌ဆိုင်ရာဆေးတက္ကသိုလ်(ရန်ကုန်)"
+        },
+        "details": "တက္ကသိုလ်တွဲဖက်ဆေးရုံတွင် တစ်နှစ်တာ လက်တွေ့ကုသမှု လေ့ကျင့်ရေးအစီအစဉ်ကို ပြီးမြောက်ခဲ့ပါသည်။ ၎င်းကာလအတွင်း သွားညှိကုသပညာ၊ သွားဖုံးရောဂါကုပညာ၊ သွားတုဆေးပညာ၊ ခံတွင်းဆေးပညာ နှင့် ကာကွယ်ရေးနှင့်လူထုသွားကျန်းမာရေးပညာ အပါအဝင် ဘာသာရပ်အမျိုးမျိုးတွင် လက်တွေ့ဆင်း၍ လေ့လာသင်ယူခဲ့ပါသည်။\n",
+        "evidence": "/general/udmy-service/",
+        "role": "အလုပ်သင် သွားဆရာဝန်",
+        "time": "၂၀၁၈"
+       },
+       {
+        "company": {
+         "country": "မြန်မာနိုင်ငံ",
+         "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+         "name": "သွားဘက်‌ဆိုင်ရာဆေးတက္ကသိုလ်(ရန်ကုန်)"
+        },
+        "details": "ကာကွယ်ရေးနှင့်လူထုသွားကျန်းမာရေးပညာ ဌာနရှိ စီမံကိန်းများအတွက် ဒေတာကောက်ယူခြင်းနှင့် ဒေတာထည့်သွင်းခြင်းလုပ်ငန်းများတွင် ပါမောက္ခများ၊ ဘွဲ့လွန်သုတေသီများနှင့်အတူ ပူးပေါင်းဆောင်ရွက်ခဲ့ပါသည်။ \n\nလူဦးရေအခြေပြု သုတေသနလုပ်ငန်းများနှင့် လက်တွေ့အသုံးချ ကျန်းမာရေးဒေတာလုပ်ငန်းများကို စောစီးစွာ လေ့လာထိတွေ့ခွင့် ရရှိခဲ့သည့် အခွင့်အလမ်းတစ်ခု ဖြစ်ခဲ့ပါသည်။\n",
+        "role": "ဘွဲ့ကြို သုတေသန လက်ထောက်",
+        "time": "၂၀၁၈"
+       }
+      ],
+      "title": "သုတေသနနှင့် လုပ်ငန်းဆောင်ရွက်မှုများ"
+     },
+     "projects": {
+      "assignments": [
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/HT",
+        "role": "ဒေတာမန်နေဂျာ",
+        "tagline": "ထိုင်းနိုင်ငံ အမျိုးသားသုတေသနကောင်စီ (NRCT) မှ ပံ့ပိုးပါသည်",
+        "title": "CEB ဒေတာသိုလှောင်ရုံ — သွေးတိုးရောဂါ ကဏ္ဍ"
+       },
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Dementia",
+        "role": "ဒေတာမန်နေဂျာ",
+        "tagline": "ထိုင်းနိုင်ငံ အမျိုးသားသုတေသနကောင်စီ (NRCT) မှ ပံ့ပိုးပါသည်",
+        "title": "CEB ဒေတာသိုလှောင်ရုံ — မှတ်ဉာဏ်ချို့ယွင်းမှုရောဂါ ကဏ္ဍ"
+       },
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/multicenter/ht",
+        "role": "ဒေတာမန်နေဂျာ",
+        "tagline": "ရာမာသီဘိုဒီဆေးရုံ၊ သီရိရာဇ်ဆေးရုံ (မဟီဒေါလ်) နှင့် သီရိနဂရိန္ဒြဆေးရုံ (ခွမ်ကဲ့န်) တို့ ပူးပေါင်းဆောင်ရွက်ပါသည်",
+        "title": "သွေးတိုးရောဂါလူနာများအတွက် စင်တာအစုံပါဝင်သော ရေရှည်ဒေတာစု တည်ဆောက်ခြင်း"
+       },
+       {
+        "link": null,
+        "role": "ဒေတာမန်နေဂျာ",
+        "tagline": "ရာမာသီဘိုဒီဆေးရုံ၊ သီရိရာဇ်ဆေးရုံ (မဟီဒေါလ်) နှင့် သီရိနဂရိန္ဒြဆေးရုံ (ခွမ်ကဲ့န်) တို့ ပူးပေါင်းဆောင်ရွက်ပါသည်",
+        "title": "မှတ်ဉာဏ်ချို့ယွင်းမှုရောဂါလူနာများအတွက် စင်တာအစုံပါဝင်သော ရေရှည်ဒေတာစု တည်ဆောက်ခြင်း"
+       },
+       {
+        "link": null,
+        "role": "ဒေတာမန်နေဂျာ",
+        "tagline": "ချူလာလောင်ကွန်းတက္ကသိုလ် နှင့် ထိုင်းနိုင်ငံ တော်ဝင်ဆေးပညာကောလိပ် တို့ ပူးပေါင်းဆောင်ရွက်ပါသည်",
+        "title": "ထိုင်းနိုင်ငံရှိ လေထုအရည်အသွေးနှင့် မှတ်ဉာဏ်ချို့ယွင်းမှုရောဂါတို့၏ ဆက်နွှယ်မှု"
+       },
+       {
+        "link": null,
+        "role": "ဒေတာဆန်းစစ်သူ",
+        "tagline": "CEB ဒေတာသိုလှောင်ရုံ လုပ်ငန်းအဖွဲ့ အတွင်း နည်းလမ်းဆိုင်ရာ သုတေသန ဖြစ်ပါသည်",
+        "title": "Uncertainty-aware Missing Data Imputation Methods for Real-world Data"
+       },
+       {
+        "link": "https://web.archive.org/web/20231006064810/https://datathonthailand.org/",
+        "role": "ဒေသတွင်း အကြံပေးပညာရှင်",
+        "tagline": "ခွမ်ကဲ့န်တက္ကသိုလ်နှင့် MIT Critical Data တို့ မိတ်ဖက်ပြု ပူးပေါင်းဆောင်ရွက်ပါသည်",
+        "title": "Thailand Health AI Datathon 2023"
+       },
+       {
+        "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Surgery",
+        "role": "ဒေတာမန်နေဂျာ",
+        "tagline": "ထိုင်းနိုင်ငံ အမျိုးသားသုတေသနကောင်စီ (NRCT) မှ ပံ့ပိုးပါသည်",
+        "title": "CEB ဒေတာသိုလှောင်ရုံ — ခွဲစိတ်မှု ကဏ္ဍ"
+       },
+       {
+        "link": null,
+        "role": "ဒေတာအတိုင်ပင်ခံ",
+        "tagline": "ပြင်ပ ငွေကြေးထောက်ပံ့မှု မရှိပါ",
+        "title": "မြန်မာနိုင်ငံတွင် SARS-CoV-2 ကူးစက်ပျံ့နှံ့မှု ကပ်ရောဂါဗေဒ"
+       },
+       {
+        "link": null,
+        "role": "ပင်မသုတေသနတာဝန်ခံ",
+        "tagline": "ရာမာသီဘိုဒီဆေးရုံ ဆေးပညာဌာန နှင့် မဟိဒေါတက္ကသိုလ် ဘွဲ့လွန်သင်တန်းကျောင်း မှ ပညာသင်စရိတ် ထောက်ပံ့ပါသည်",
+        "title": "နာတာရှည် သွားဖုံးရောဂါ ဆေးဘက်ဆိုင်ရာ ကြိုတင်ခန့်မှန်းမှု"
+       }
+      ],
+      "title": "စီမံကိန်းများ"
+     },
+     "sidebar": {
+      "area": "asia",
+      "avatar": "/general/profile.webp",
+      "city": "Bangkok",
+      "cv": "general/cv/cv_htunteza.pdf",
+      "cv_short": "general/cv_short/cv_short_htunteza.pdf",
+      "email": "htun.tez@mahidol.ac.th",
+      "faculty": "Faculty of Medicine Ramathibodi Hospital",
+      "job_title": "ဘွဲ့လွန် သုတေသန လက်ထောက်",
+      "location": "bangkok",
+      "name": "ထွန်းတေဇာ",
+      "orcid": "0000-0002-1076-9513",
+      "phone": "(+66) 0-2201-0833",
+      "scholar_profile": "7waEOqcAAAAJ",
+      "university": "Mahidol University",
+      "vcard": "general/hteza.vcf",
+      "website": "www.rama.mahidol.ac.th/ceb/",
+      "websitename": "CEB-RAMA-MU"
+     },
+     "universities": {
+      "mahidol": {
+       "country": "ထိုင်းနိုင်ငံ",
+       "link": "https://en.wikipedia.org/wiki/Mahidol_University",
+       "name": "မဟီဒေါလ်တက္ကသိုလ်"
+      },
+      "udmy": {
+       "country": "မြန်မာနိုင်ငံ",
+       "link": "https://en.wikipedia.org/wiki/University_of_Dental_Medicine,_Yangon",
+       "name": "သွားဘက်‌ဆိုင်ရာဆေးတက္ကသိုလ်(ရန်ကုန်)"
+      }
+     }
+    }
+   }
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ }
+]

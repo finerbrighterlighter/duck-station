@@ -1,0 +1,38 @@
+{
+  "name": "htb-web",
+  "private": true,
+  "type": "module",
+  "description": "duck_station: static site build for htunteza.com (Astro), from PocketBase snapshots",
+  "scripts": {
+    "prebuild": "python3 ../ops/sync_private_assets.py",
+    "build": "astro build",
+    "build:fixtures": "HTB_SOURCE=fixtures astro build",
+    "dev": "astro dev",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.14",
+    "axe-core": "^4.14.1",
+    "jsdom": "^29.1.1",
+    "katex": "^0.19.1",
+    "node-html-parser": "^9.0.7",
+    "pa11y": "^10.0.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "typescript": "^6.0.3",
+    "unified": "^11.0.5",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261129.1": true,
+    "puppeteer@25.19.0": true
+  }
+}

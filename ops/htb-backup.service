@@ -1,0 +1,11 @@
+[Unit]
+Description=htunteza.com beta: nightly PocketBase backup to Google Drive
+After=htb-pocketbase.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Slice=agents.slice
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/bin/bash %h/Sandbox/duck_station/ops/backup.sh

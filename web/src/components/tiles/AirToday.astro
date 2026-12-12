@@ -1,0 +1,21 @@
+---
+/**
+ * Air today (small): the US AQI of the Based in city (a move between builds: tiles-feeds.js placeOf), its band and main pollutant. No station name. now.json `air`.
+ * Plan docs/plans/done/2026-12-05-tiles-b.md; markup lib/feed-tiles.ts (the admin board draws the same);
+ * live values public/js/tiles-feeds.js. The build writes the values of the mirrored now.json.
+ */
+import { readNow } from "../../lib/now";
+import { basedIn, packMoves } from "../../lib/based-in";
+import { airHtml } from "../../lib/feed-tiles";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import FeedsScript from "./FeedsScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"AirToday">;
+const { tile, site, lang } = Astro.props;
+const at = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const place = basedIn(site?.settings, at);
+const base = { zone: place.zone, city: place.city, moves: packMoves(site?.settings, at) || undefined };
+const html = airHtml(readNow(), { label: labelOf(tile, lang), lang, at, size: tile.size, base });
+---
+<InlineCss type="AirToday" base="_feed" /><FeedsScript /><Fragment set:html={html} />

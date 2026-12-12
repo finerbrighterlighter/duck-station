@@ -1,0 +1,11 @@
+[Unit]
+Description=htunteza.com beta: mirror now.json from oslo (every 5 minutes)
+
+[Timer]
+OnCalendar=*:2/5
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=20
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,39 @@
+---
+/**
+ * Clock tile (small, wide, tall): local time of a city.
+ * Step 3 (2026-12-04, lib/tile-options.ts clockModel): settings
+ *   view         "flap" (split-flap, default) | "plain" (large plain type)
+ *   zone         empty: Automatic (2026-12-05), where the owner is based (lib/based-in.ts, the
+ *                site-wide Based in; its city fills {city}); an IANA time zone pins the tile
+ *                (2026-12-04, before: a preset list; an unknown zone shows UTC, never a build error)
+ *   city         a pinned tile: the {city} in the label (default: the zone's last part)
+ *   show_label   false: no label line; label: the label text (default "Time in {city}")
+ *   hours        "24" (default) | "12"; date: a date line; offset_from (an IANA zone) and offset_city: a "+N h from <city>" line
+ * The build writes the build time; tiles-runtime.js keeps the time, the date and the
+ * difference current (data-tz, data-h12, data-off-tz). An Automatic tile with a move still to
+ * come also carries data-moves, data-city and data-label-t (the label with {city}), so the
+ * browser switches its zone and city at the move without a rebuild. The time is the focal point:
+ * "l" cells on a small tile, "xl" on wide and tall tiles (both fit the width).
+ */
+import { clockModel, pageLabel } from "../../lib/tile-options";
+import { basedIn, packMoves } from "../../lib/based-in";
+import SplitFlap from "../board/SplitFlap.astro";
+type Props = TileProps<"Clock">;
+const { tile, lang, site } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const c = clockModel(tile.settings, now, lang, pageLabel(tile, lang), basedIn(site?.settings, now));
+const moves = c.auto ? packMoves(site?.settings, now) || undefined : undefined;
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+---
+<InlineCss type="Clock" />
+<div class:list={["clock", `v-${c.view}`]} data-clock data-tz={c.tz} data-h12={c.h12 ? "1" : undefined}
+  data-off-tz={c.offset?.tz} data-off-name={c.offset?.name}
+  data-moves={moves} data-city={moves && c.city} data-label-t={moves && (c.labelT || undefined)}>
+  {c.label && <span class="k">{c.label}</span>}
+  {c.view === "flap"
+    ? <SplitFlap value={c.time} max={8} size={tile.size === "small" ? "l" : "xl"} />
+    : <span class="clock-t" data-clock-t style={`--n:${c.time.length}`}>{c.time}</span>}
+  {c.date && <span class="status clock-date" data-clock-date>{c.date}</span>}
+  {c.offset && <span class="status clock-off" data-clock-off>{c.offset.text}</span>}
+</div>

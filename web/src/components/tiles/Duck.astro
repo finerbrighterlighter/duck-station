@@ -1,0 +1,35 @@
+---
+/**
+ * Duck tile (all sizes). The station master, and the filler for any empty cell.
+ * settings: line (optional). Fillers (settings.filler) are decorative.
+ * Discovery paths (2026-12-03): the station master (not a filler) links to About;
+ * the whole tile is the link (a.stretch). Its name is the line plus "About Htun Teza".
+ * Duck pass (2026-12-04): the variant follows lib/ducks.ts tileDuck (navy on a yellow tile,
+ * chonk on a large tile and on a large "When it ends" holder, blink on a smaller holder).
+ * Shared renderer (streamline Phase 6): the markup is lib/core-tiles.ts duckParts, which the admin
+ * board also draws; the quack script (filler ducks) sits between its two parts.
+ */
+import { t } from "../../i18n/catalog";
+import { localUrl } from "../../i18n/versions";
+import { tileColour, type TileProps } from "../../lib/tiles";
+import { duckModel, duckParts } from "../../lib/core-tiles";
+import Quack from "../Quack.astro";
+type Props = TileProps<"Duck">;
+const { tile, site, lang } = Astro.props;
+const m = duckModel(tile, tileColour(tile), tile.size); // the owner's choice (lib/tile-duck.ts), else the rules
+const [head, tail] = duckParts(m, { about: { href: localUrl(site, lang, "/about/").href, label: t(lang, "name.about") },
+  srLang: lang.default ? undefined : lang.hreflang, lang });
+---
+<Fragment set:html={head} />{m.filler && !m.blank && <Quack />}<Fragment set:html={tail} />
+
+<style is:global>
+  .t-Duck { align-items: center; justify-content: center; }
+  /* the duck is square: its width also stays within the tile height (100cqh), less two
+     label lines and the gap when the tile has a line (2026-12-03, wide phone tiles) */
+  .t-Duck .lay { --dk-h: 100cqh; }
+  .t-Duck .lay:has(.line) { --dk-h: calc(100cqh - 2 * var(--kline) - 6px); }
+  .t-Duck .duck { width: min(62%, var(--dk-h)); max-width: 310px; }
+  .t-Duck .s-small .duck, .t-Duck.filler .duck { width: min(50%, var(--dk-h)); }
+  .t-Duck .line { align-self: flex-start; font-size: var(--step--1); }
+  .t-Duck a.stretch:hover, .t-Duck a.stretch:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
+</style>

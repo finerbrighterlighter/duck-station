@@ -1,0 +1,129 @@
+<!doctype html>
+<html
+  lang="en"
+  data-top-ink="paper"
+  data-ed-ink="paper"
+  data-dock-ink="paper"
+>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Htun Teza — Between Observations</title>
+  <meta name="description" content="From clinical dentistry in Yangon to large RWD cohorts in Bangkok and causal machine learning in Trondheim." />
+  <meta name="theme-color" content="#FFDC00" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Htun Teza" />
+  <meta property="og:description" content="understanding when, why, and how health data can be responsibly reused" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://htunteza.com/exhibition/" />
+  <meta property="og:image" content="https://htunteza.com/general/og_image.webp" />
+  <link rel="canonical" href="https://htunteza.com/exhibition/" />
+  <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/AtkinsonHyperlegibleMono.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Favicons: the same tags and root paths as htunteza.com, so a subpage there follows the main site. -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="layouts.css?v=8" />
+  <script type="module" src="/js/count-main-v2.js"></script>
+</head>
+<body>
+  <a class="skip" href="#monograph">Skip to story</a>
+
+  <!-- Canvas: all four acts and the lens. The scene draws inside #stage-slot. -->
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+  <div id="stage-slot" aria-hidden="true"></div>
+
+  <!-- Faint paper grain, inset from the top and bottom edges so iOS Safari samples the solid bars. -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Header: the house-style mark as on htunteza.com (lockup; logo duck alone on phones), one-colour navy on
+       yellow and white on navy/dark, plus the Sound toggle. Solid colour tints the iOS status bar. -->
+  <header class="top-bar" id="top-bar">
+    <a class="mark" href="/" aria-label="htun teza, home: htunteza.com">
+      <img class="mark-img mark-lockup mark-paper" src="/house-style/lockup/lockup-single-mono-navy.svg" alt="" width="162" height="28" />
+      <img class="mark-img mark-lockup mark-dark" src="/house-style/lockup/lockup-single-white.svg" alt="" width="162" height="28" />
+      <img class="mark-img mark-duck mark-paper" src="/house-style/logo/duck-mono-navy.svg" alt="" width="34" height="27" />
+      <img class="mark-img mark-duck mark-dark" src="/house-style/logo/duck-white.svg" alt="" width="34" height="27" />
+    </a>
+
+    <a class="site-link" href="/">Enter site<span aria-hidden="true">&nbsp;→</span></a>
+
+    <button type="button" class="sound-toggle" id="btn-sound" aria-pressed="true" aria-label="Toggle sound">
+      <span class="sound-pip" aria-hidden="true"></span>
+      <span>Sound</span>
+    </button>
+  </header>
+
+  <!-- Caption: kicker, headline, body and links for the current act. -->
+  <main id="monograph" class="editorial-placard" tabindex="-1">
+    <article class="editorial-inner" id="editorial-card" aria-live="polite">
+      <p class="chapter-kicker" id="live-coords">01 / 04 · From Pyinmana · Yangon · 2012–2019 · BDS</p>
+      <h1 class="chapter-headline" id="ch-headline">Six sites on every tooth.</h1>
+      <p class="chapter-body" id="ch-body">
+        From Pyinmana to dental school in Yangon. Measuring six periodontal sites per tooth on rural field trips showed what clinical effort alone couldn’t solve: incomplete reality.
+      </p>
+      <div class="chapter-links" id="ch-links">
+        <a href="/posts/I_was_a_dentist/">I was a dentist<span aria-hidden="true"> →</span></a>
+        <a href="/posts/third_publication/">Master’s thesis<span aria-hidden="true"> →</span></a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Dock: act ruler (a capsule on phones) and the "Last played" line. Solid colour tints the iOS bottom bar. -->
+  <footer class="bottom-dock" id="bottom-dock">
+    <nav class="act-scrubber" aria-label="Chapters">
+      <ol class="rail-list">
+        <li>
+          <button type="button" class="rail-stop is-active" data-act="0" aria-current="step">
+            <span class="stop-name">Yangon</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rail-stop" data-act="1">
+            <span class="stop-name">Bangkok</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rail-stop" data-act="2">
+            <span class="stop-name">Trondheim</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="rail-stop" data-act="3">
+            <span class="stop-name">Between</span>
+          </button>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="dock-meta">
+      <p class="gesture-hint" id="gesture-hint">Drag lens · Scroll or keys 1–4 · Tap duck</p>
+    </div>
+  </footer>
+
+  <!-- The work dots as links (main.ts fills the list): canvas dots cannot take focus. -->
+  <nav class="sr-only" aria-label="Works on the arc">
+    <ol id="works-list"></ol>
+  </nav>
+
+  <noscript>
+    <section class="noscript-sheet">
+      <h2>Htun Teza</h2>
+      <p>understanding when, why, and how health data can be responsibly reused</p>
+      <p><strong>01 · Yangon (2012–2019, from Pyinmana):</strong> Bachelor of Dental Surgery, University of Dental Medicine, Yangon.</p>
+      <p><strong>02 · Bangkok (2019–2027):</strong> MSc in Data Science for Healthcare and Graduate Research Assistant in Clinical Epidemiology and Biostatistics, Mahidol University.</p>
+      <p><strong>03 · Trondheim (From 2027):</strong> PhD Research Fellow at NTNU (NorHead &amp; aiD), studying causal machine learning for migraine treatments.</p>
+    </section>
+  </noscript>
+
+  <!-- The works on the Act IV arc. On htunteza.com the site build replaces this sample at each publish
+       (duck_station: the exhibition integration). Shape: {"works":[{slug, url, date, type, label}]}. -->
+  <script type="application/json" id="exhibition-data">{"works":[{"slug":"2017_oral_health_status_taung_tha","url":"/works/report/2017_oral_health_status_taung_tha/","date":"2018-01-01","type":"report","label":"Taung-Tha survey"},{"slug":"2020_sars_cov2_epidemiology_myanmar","url":"/works/preprint/2020_sars_cov2_epidemiology_myanmar/","date":"2020-08-04","type":"preprint","label":"SARS-CoV-2 Myanmar"},{"slug":"2021_clincal_prediction_of_chronic_periodontitis","url":"/works/conference/2021_clincal_prediction_of_chronic_periodontitis/","date":"2021-01-16","type":"conference","label":"Perio prediction"},{"slug":"2021_periodontitis_ml_dissertation","url":"/works/dissertation/2021_periodontitis_ml_dissertation/","date":"2021-05-27","type":"dissertation","label":"Perio ML thesis"},{"slug":"2022_big_cohort_data_for_ncds","url":"/works/conference/2022_big_cohort_data_for_ncds/","date":"2022-07-20","type":"conference","label":"Big cohort NCDs"},{"slug":"2022_screening_models_for_periodontitis","url":"/works/conference/2022_screening_models_for_periodontitis/","date":"2022-08-21","type":"conference","label":"Perio screening"},{"slug":"2023_transitions_from_hypertension_to_cvd_outcomes","url":"/works/journal/2023_transitions_from_hypertension_to_cvd_outcomes/","date":"2023-05-02","type":"journal","label":"HTN transitions"},{"slug":"2023_ispor_hypertension_real_world_cohort","url":"/works/conference/2023_ispor_hypertension_real_world_cohort/","date":"2023-05-07","type":"conference","label":"HTN cohort"},{"slug":"2023_ceb_data_warehouse_showcase","url":"/works/conference/2023_ceb_data_warehouse_showcase/","date":"2023-09-20","type":"conference","label":"CEB data warehouse"},{"slug":"2023_development_of_risk_prediction_models_for_severe_periodontitis","url":"/works/journal/2023_development_of_risk_prediction_models_for_severe_periodontitis/","date":"2023-12-14","type":"journal","label":"Perio model"},{"slug":"2023_external_validation_penn_hernia_model","url":"/works/journal/2023_external_validation_penn_hernia_model/","date":"2024-01-18","type":"journal","label":"Penn hernia"},{"slug":"2024_effects_of_sglt2_inhibitors_on_ckd_progression","url":"/works/journal/2024_effects_of_sglt2_inhibitors_on_ckd_progression/","date":"2024-11-23","type":"journal","label":"SGLT2i and CKD"},{"slug":"2025_uncertainty_aware_approach_for_multiple_imputation","url":"/works/journal/2025_uncertainty_aware_approach_for_multiple_imputation/","date":"2025-04-17","type":"journal","label":"Imputation"},{"slug":"2025_factors_associated_with_new_onset_atrial_fibrillation","url":"/works/journal/2025_factors_associated_with_new_onset_atrial_fibrillation/","date":"2025-08-09","type":"journal","label":"New-onset AF"},{"slug":"2026_incidence-and-prognosis-of-apparent-treatment-resistant-hypertension-a-multi-state-analysis-using-real-world-evidence","url":"/works/journal/2026_incidence-and-prognosis-of-apparent-treatment-resistant-hypertension-a-multi-state-analysis-using-real-world-evidence/","date":"2026-02-01","type":"journal","label":"Resistant HTN"},{"slug":"2026_rcpt_pm25_association","url":"/works/conference/2026_rcpt_pm25_association/","date":"2026-03-20","type":"conference","label":"PM2.5 & dementia"}]}</script>
+
+  <script src="app.js?v=11" defer></script>
+</body>
+</html>

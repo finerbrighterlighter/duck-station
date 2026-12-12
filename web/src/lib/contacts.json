@@ -1,0 +1,32 @@
+{
+  "_doc": "Profile contacts (decisions.md 'Profile: one source for identity and contacts', 2026-12-07). Read by web/src/lib/contacts.ts (site, admin) and py/htb/contacts.py (CV PDFs, site profile migrate). Keep one copy: edit here only.",
+  "kinds": [
+    { "kind": "email", "label": "Email" },
+    { "kind": "phone", "label": "Phone" },
+    { "kind": "fax", "label": "Fax" },
+    { "kind": "address", "label": "Address" },
+    { "kind": "link", "label": "Link" }
+  ],
+  "_id_links": "A link whose label is one of these (any case) and whose value is not a web address gets this href, {value} filled in. Every other link: its value, with https:// when it has no scheme. A stored href wins.",
+  "id_links": [
+    { "label": "ORCID", "href": "https://orcid.org/{value}" },
+    { "label": "Google Scholar", "href": "https://scholar.google.com/citations?user={value}" }
+  ],
+  "_social": "vCard: a link to one of these hosts (or a subdomain) is X-SOCIALPROFILE with this type; other links are URL.",
+  "social": {
+    "linkedin.com": "linkedin",
+    "github.com": "github",
+    "x.com": "twitter",
+    "twitter.com": "twitter",
+    "bsky.app": "bluesky"
+  },
+  "_vcard_type": "vCard TYPE by the first word of the label (any case): Work -> WORK, Personal or Home -> HOME, others none.",
+  "vcard_type": { "work": "WORK", "personal": "HOME", "home": "HOME" },
+  "_address": "An address has parts {building, street, district, city, postcode, country} (2026-12-07). Readers join them: building, street, district, city and postcode, country. vCard ADR: PO box empty, extended = building, street, then locality = district and region = city when the district is set, else locality = city. An older address is one text, one part per line: seven lines are the seven vCard ADR parts (PO box and extended join into building); other line counts go into the street part.",
+  "_phone": "A phone or fax has value = E.164 (+6622010833, the tel: link) and display = the international form (+66 2 201 0833). Readers show display (else value). The admin reads typed numbers with libphonenumber-js; nothing else loads it.",
+  "surfaces": [
+    { "key": "cv_full", "label": "Full CV" },
+    { "key": "cv_short", "label": "One-page CV" },
+    { "key": "about", "label": "About page" }
+  ]
+}

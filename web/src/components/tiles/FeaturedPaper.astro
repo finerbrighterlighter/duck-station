@@ -1,0 +1,78 @@
+---
+/**
+ * Featured paper tile (round 2; replaces "Latest paper").
+ *   settings.work      a works record id (picked in the admin inspector)
+ *   settings.headline  text the tile shows (the admin prefills the work's short_title)
+ * The whole tile links to the work page; the link's accessible name is the full title.
+ *   small  headline + year
+ *   wide   headline + journal and year + the work's two shown facts
+ *   tall   wide + "Read the paper"
+ *   large  headline in display size + journal and year + facts + cited-by count (OpenAlex)
+ * The headline is the focal point: its size follows the tile width (cqi units).
+ * Step 3 (2026-12-04, lib/tile-options.ts paperParts): `facts` false hides the facts (never on
+ * small: no room); `cited` "" (large only, the default) | "show" (tall and large) | "hide";
+ * `label` overrides "Featured paper". No red dot before the cited-by line since 2026-12-04
+ * (decisions "Red dot"); an older `live_dot` key is ignored.
+ * A work that is not on the site (unpublished, removed, render = false) makes
+ * Tile.astro leave the tile out (featuredWork returns undefined).
+ */
+import type { Tile, Work } from "../../lib/pb";
+import { META_BUDGET, featuredWork, paperHeadline, venueLine, type TileProps } from "../../lib/tiles";
+import { TYPE_LABEL, citationCounts, doiOf, shownFacts } from "../../lib/works";
+import { labelOf, paperParts } from "../../lib/tile-options";
+import { t } from "../../i18n/catalog";
+type Props = TileProps<"FeaturedPaper">;
+const { tile, site, lang } = Astro.props;
+const w = featuredWork(tile, site.works) as Work;
+const size = tile.size;
+const year = w.date ? w.date.slice(0, 4) : "";
+const journal = w.venue || TYPE_LABEL[w.type] || t("en", "paper.work");
+const venue = [journal, year].filter(Boolean).join(", ");
+const vb = META_BUDGET.FeaturedPaper[size]!;
+const parts = paperParts(tile.settings, size);
+const facts = parts.facts ? shownFacts(w) : [];
+let cited: number | null = null;
+if (parts.cited) {
+  const doi = doiOf(w);
+  const counts = doi ? await citationCounts(site) : {};
+  cited = doi && counts[doi] !== undefined ? counts[doi] : null;
+}
+const fmt = (n: number) => n.toLocaleString("en-US");
+---
+<span class="k">{labelOf(tile, lang)}</span>
+<a class="stretch" href={w.url} aria-label={w.title} title={w.title}><h2 class="fp-head">{paperHeadline(tile, w)}</h2></a>
+<span class="sub fp-venue" title={size === "small" ? undefined : venue}>{size === "small" ? year : <><span class="sr-only">{venue}</span><span class="cut-d" aria-hidden="true">{venueLine(journal, year, vb.desktop)}</span><span class="cut-p" aria-hidden="true">{venueLine(journal, year, vb.phone)}</span></>}</span>
+{facts.length > 0 && (
+  <dl class="fp-facts">
+    {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+  </dl>
+)}
+{parts.cited && cited !== null && (
+  <span class="fp-cited">{cited === 1 ? t(lang, "paper.cited_one") : t(lang, "paper.cited_other", { n: fmt(cited) })}</span>
+)}
+{(size === "tall" || size === "large") && <span class="fp-read" aria-hidden="true">{t(lang, "paper.read")}</span>}
+
+<style is:global>
+  /* the headline is the tile's focal point (polish 2026-12-03): it scales with the tile width (cqi) */
+  /* 2026-12-03: also bounded by the tile height (cqh): 3 headline lines (2 on wide) plus the label
+     and the venue line fit any span */
+  .t-FeaturedPaper .fp-head { font-size: clamp(1.3rem, min(10cqi, calc((100cqh - 2 * var(--kline) - 12px) / 3.24)), 2.4rem); line-height: 1.08; display: -webkit-box; -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; text-transform: none; }
+  .t-FeaturedPaper .s-wide .fp-head { font-size: clamp(1.3rem, min(4.8cqi, calc((100cqh - 4 * var(--kline) - 36px) / 2.16)), 2.6rem); -webkit-line-clamp: 2; line-clamp: 2; }
+  .t-FeaturedPaper .s-tall .fp-head { -webkit-line-clamp: 5; line-clamp: 5; }
+  .t-FeaturedPaper .s-large .fp-head { font-size: clamp(2.07rem, 8cqi, 4.6rem); line-height: 1; -webkit-line-clamp: 4; line-clamp: 4; }
+  .t-FeaturedPaper .fp-venue { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-FeaturedPaper .fp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 6px 0 0; }
+  .t-FeaturedPaper .fp-facts dd { margin: 0; font-family: var(--mono); font-size: var(--step-0); color: var(--t-hi);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-FeaturedPaper .fp-facts dt { font-size: 13px; line-height: 1.25; opacity: .9; order: 2;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .t-FeaturedPaper .fp-facts div { display: flex; flex-direction: column; min-width: 0; }
+  /* /mm/ (line height 1.8): a wide tile's fact labels take one line, so the 190 px phone row holds
+     the label, the headline, the venue and the facts (step 3 stress board: 11 px over before) */
+  .tiles:lang(my) .t-FeaturedPaper .s-wide .fp-facts dt { -webkit-line-clamp: 1; line-clamp: 1; }
+  .t-FeaturedPaper .fp-cited { font-size: var(--step--1); }
+  .t-FeaturedPaper .fp-cited .live { margin-right: 6px; }
+  .t-FeaturedPaper .fp-read { font-weight: 700; font-size: var(--step-0); margin-top: 4px; }
+  .t-FeaturedPaper .fp-read { color: var(--t-hi); } /* white on a dark tile (tiles.css) */
+</style>

@@ -1,0 +1,121 @@
+[
+ {
+  "collectionId": "pbc_2769025244",
+  "collectionName": "settings",
+  "id": "cy88ejg7n1ju0mx",
+  "published": {
+   "data": {
+    "github_repository": {
+     "groups": [
+      {
+       "label": "Data Science & Clinical Informatics",
+       "owner": "CEB-Data-Science-Clinical-Informatics",
+       "repos": [
+        {
+         "label": "Hypertension",
+         "name": "Hypertension-Cohort"
+        },
+        {
+         "label": "Dementia",
+         "name": "Dementia-Cohort"
+        }
+       ]
+      },
+      {
+       "label": "finerbrighterlighter",
+       "owner": "finerbrighterlighter",
+       "repos": [
+        {
+         "label": "MM-COVID19",
+         "name": "myanmar_covid19"
+        },
+        {
+         "label": "Hugo-TUI",
+         "name": "personal_web_hugo"
+        },
+        {
+         "label": "Hugo-Between",
+         "name": "hugo_between"
+        }
+       ]
+      },
+      {
+       "label": "Collaborators",
+       "owner": "rrwabina",
+       "repos": [
+        {
+         "label": "Uncertainty Imputation",
+         "name": "uncertainty-imputation"
+        }
+       ]
+      }
+     ]
+    },
+    "ielts": {
+     "sittings": [
+      {
+       "date": "2019-01-19",
+       "listening": 8.5,
+       "overall": 7.5,
+       "reading": 9,
+       "speaking": 6,
+       "writing": 6.5
+      },
+      {
+       "date": "2020-10-15",
+       "listening": 8.5,
+       "overall": 7,
+       "reading": 7.5,
+       "speaking": 6,
+       "writing": 6
+      },
+      {
+       "date": "2023-06-30",
+       "listening": 8.5,
+       "overall": 8,
+       "reading": 8.5,
+       "speaking": 8,
+       "writing": 6.5
+      },
+      {
+       "date": "2026-09-03",
+       "listening": 8.5,
+       "overall": 7.5,
+       "reading": 9,
+       "speaking": 6.5,
+       "writing": 6
+      },
+      {
+       "date": "2026-09-06",
+       "listening": 8.5,
+       "overall": 8,
+       "reading": 9,
+       "retake": "writing",
+       "speaking": 6.5,
+       "writing": 7.5
+      }
+     ]
+    },
+    "work_filters": {
+     "conditions": [
+      "Hypertension",
+      "Chronic Kidney Disease",
+      "Chronic Periodontitis"
+     ],
+     "datasource": [
+      "Electronic Health Records",
+      "Thailand",
+      "Myanmar"
+     ],
+     "methods": [
+      "Cox Proportional Hazards",
+      "Time-varying",
+      "Machine Learning"
+     ]
+    },
+    "burmese_enabled": true
+   }
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ }
+]

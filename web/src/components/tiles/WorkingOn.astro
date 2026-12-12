@@ -1,0 +1,25 @@
+---
+/**
+ * Working on tile (small, wide): a short word on a split-flap, a detail line, a status.
+ * settings: text (max 12), detail, status, href (optional link)
+ * The split-flap word is the focal point (polish 2026-12-03): "l" on small, "xl" on wide.
+ * Step 3 (2026-12-04): `view` "flap" (default) | "plain" (the word in large plain type);
+ * `label` overrides "Working on".
+ */
+import { labelOf, viewOf } from "../../lib/tile-options";
+import SplitFlap from "../board/SplitFlap.astro";
+type Props = TileProps<"WorkingOn">;
+const { tile, lang } = Astro.props;
+const s = tile.settings ?? {};
+const plain = viewOf(tile.type, s) === "plain";
+const text = s.text ? String(s.text) : "";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+---
+<InlineCss type="WorkingOn" />
+<span class="k">{labelOf(tile, lang)}</span>
+{text && (plain
+  ? <span class="wo-plain" style={`--n:${Math.max(4, text.length)}`}>{text}</span>
+  : <SplitFlap value={text} size={tile.size === "wide" ? "xl" : "l"} />)}
+{s.detail && (s.href ? <a class="stretch" href={s.href}><h2 class="detail">{s.detail}</h2></a> : <h2 class="detail">{s.detail}</h2>)}
+{s.status && <span class="status">{s.status}</span>}

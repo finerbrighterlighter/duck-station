@@ -1,0 +1,774 @@
+{
+ "source": "live PocketBase, 2026-12-06",
+ "tiles": [
+  {
+   "id": "3f40472a4e3fe52",
+   "type": "Name",
+   "size": "large",
+   "position": 1,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 1,
+     "size": "large",
+     "span": {
+      "cols": 6,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": "2026-12-03 00:00:00.000Z",
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "rmggi9fmaqwf4dw",
+   "type": "MyPhoto",
+   "size": "large",
+   "position": 2,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 2,
+     "size": "large",
+     "span": {
+      "cols": 6,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow",
+    "source": "portrait",
+    "tint": "navy"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "844vps24xygsvd3",
+   "type": "Text",
+   "size": "large",
+   "position": 3,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 3,
+     "size": "large",
+     "span": {
+      "cols": 6,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "navy"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "ncj43ihxg6ftogi",
+   "type": "CitedBy",
+   "size": "small",
+   "position": 4,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 4,
+     "size": "small"
+    }
+   },
+   "settings": {
+    "colour": "navy"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "g6upcd2i1qgab5v",
+   "type": "WorkHours",
+   "size": "small",
+   "position": 5,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 5,
+     "size": "small",
+     "span": {
+      "cols": 5,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow",
+    "view": "clock"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "qpw73z3c84hkgax",
+   "type": "Unsplash",
+   "size": "small",
+   "position": 6,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 6,
+     "size": "small",
+     "span": {
+      "cols": 7,
+      "rows": 2
+     }
+    }
+   },
+   "settings": {
+    "colour": "white",
+    "source": "unsplash"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "7173e5a85ad7376",
+   "type": "NextStop",
+   "size": "wide",
+   "position": 7,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 7,
+     "size": "wide",
+     "span": {
+      "cols": 5,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": "2027-01-18 00:00:00.000Z",
+   "successor": "aj08uli147azre0",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "2onzaza94hdn3z6",
+   "type": "FeaturedPaper",
+   "size": "small",
+   "position": 8,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 8,
+     "size": "small",
+     "span": {
+      "cols": 3,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "navy"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "bua44tp8z2nvi22",
+   "type": "Watching",
+   "size": "large",
+   "position": 9,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 9,
+     "size": "large",
+     "span": {
+      "cols": 3,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "light"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "qkjocq7af76r6fd",
+   "type": "Reading",
+   "size": "large",
+   "position": 10,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 10,
+     "size": "large",
+     "span": {
+      "cols": 3,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "light"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "c9a5ba5bb7b15ac",
+   "type": "Listening",
+   "size": "wide",
+   "position": 11,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 11,
+     "size": "wide",
+     "span": {
+      "cols": 6,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "navy",
+    "source": "listenbrainz"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "aj08uli147azre0",
+   "type": "Text",
+   "size": "small",
+   "position": 23,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 23,
+     "size": "small",
+     "span": {
+      "cols": 5,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "joe3azek1z1t53i",
+   "type": "Quack",
+   "size": "wide",
+   "position": 33,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 33,
+     "size": "wide"
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "q4tpv1px1figr7r",
+   "type": "Text",
+   "size": "small",
+   "position": 43,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 43,
+     "size": "small"
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "xjl47n5kzsyx74t",
+   "type": "Text",
+   "size": "small",
+   "position": 53,
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 53,
+     "size": "small"
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "ng26f4li5gagu8n",
+   "type": "Name",
+   "size": "large",
+   "position": 1,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 1,
+     "size": "large",
+     "span": {
+      "cols": 2,
+      "rows": 2.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": "2026-12-03 00:00:00.000Z",
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "7zl3lz7altngwrq",
+   "type": "WorkHours",
+   "size": "small",
+   "position": 3,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 3,
+     "size": "small",
+     "span": {
+      "cols": 2,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "navy",
+    "view": "clock"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "72yph4u0m1yfqr3",
+   "type": "NextStop",
+   "size": "wide",
+   "position": 4,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 4,
+     "size": "wide",
+     "span": {
+      "cols": 2,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "navy"
+   },
+   "show_from": null,
+   "show_until": "2027-01-18 00:00:00.000Z",
+   "successor": "0y2ckxsdyjxhhk7",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "xuntii3du9jbpxo",
+   "type": "Text",
+   "size": "large",
+   "position": 6,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 6,
+     "size": "large",
+     "span": {
+      "cols": 1,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "white"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "wcnirz3eq61j4ek",
+   "type": "MyPhoto",
+   "size": "small",
+   "position": 7,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 7,
+     "size": "small",
+     "span": {
+      "cols": 1,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "white",
+    "source": "portrait",
+    "tint": "navy"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "myu9n2gqwqcl0hx",
+   "type": "CitedBy",
+   "size": "small",
+   "position": 8,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 8,
+     "size": "small",
+     "span": {
+      "cols": 1,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "qqrz9uy6xx7ts5e",
+   "type": "Unsplash",
+   "size": "small",
+   "position": 9,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 9,
+     "size": "small",
+     "span": {
+      "cols": 2,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "white",
+    "source": "unsplash"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "wuhmeczou8y0ol6",
+   "type": "Listening",
+   "size": "wide",
+   "position": 10,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 10,
+     "size": "wide",
+     "span": {
+      "cols": 2,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "navy",
+    "source": "listenbrainz"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "ps1d4deh28e7ewo",
+   "type": "FeaturedPaper",
+   "size": "small",
+   "position": 12,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 12,
+     "size": "small",
+     "span": {
+      "cols": 1,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "94bdmuq71qwyyf0",
+   "type": "Reading",
+   "size": "large",
+   "position": 13,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 13,
+     "size": "large",
+     "span": {
+      "cols": 1,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "light"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "8bwbevw82lgbory",
+   "type": "Watching",
+   "size": "tall",
+   "position": 35,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 35,
+     "size": "tall",
+     "span": {
+      "cols": 1,
+      "rows": 1.5
+     }
+    }
+   },
+   "settings": {
+    "colour": "light"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "0y2ckxsdyjxhhk7",
+   "type": "Text",
+   "size": "small",
+   "position": 45,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 45,
+     "size": "small",
+     "span": {
+      "cols": 2,
+      "rows": 1
+     }
+    }
+   },
+   "settings": {
+    "colour": "navy"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "j7quci9yywi1aka",
+   "type": "Text",
+   "size": "small",
+   "position": 55,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 55,
+     "size": "small"
+    }
+   },
+   "settings": {
+    "colour": "yellow"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  },
+  {
+   "id": "o64wau298dj5sua",
+   "type": "Text",
+   "size": "small",
+   "position": 65,
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 65,
+     "size": "small"
+    }
+   },
+   "settings": {
+    "colour": "white"
+   },
+   "show_from": null,
+   "show_until": null,
+   "successor": "",
+   "collectionId": "",
+   "collectionName": "tiles",
+   "published_at": null,
+   "label_mm": ""
+  }
+ ]
+}

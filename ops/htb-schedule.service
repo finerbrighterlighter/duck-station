@@ -1,0 +1,13 @@
+[Unit]
+Description=htunteza.com beta: scheduled publish (posts and works with a Publish-at time)
+After=network-online.target htb-pocketbase.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Slice=agents.slice
+Nice=19
+IOSchedulingClass=idle
+# a due publish runs the full astro build (up to 30 min in run.astro_build)
+TimeoutStartSec=2400
+ExecStart=%h/Sandbox/duck_station/py/.venv/bin/site schedule run

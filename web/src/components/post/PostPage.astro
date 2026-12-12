@@ -1,0 +1,131 @@
+---
+/**
+ * One post page (mockup post.html), the post template of every language (localisation S5).
+ * Used by /posts/<slug>/, any post URL outside /posts/, and /<prefix>/posts/<slug>/ (the post's
+ * `lang` names its language in the registry; its dates use that language's digits).
+ *
+ *   red reading-progress line (sticky, 4px; post-progress.js)
+ *   yellow title block: kind, title, summary, date, minutes, place
+ *     (polish 2026-12-03: on desktop the block uses the body's column grid, so the
+ *     title, kind and meta start on the body's left edge)
+ *   desktop TOC in the left margin, sticky, with the current section underlined
+ *     in red (post-toc.js), when the post has 2 or more headings
+ *   body (markdown.render), end card, older/newer tiles
+ *   phones and tablets (up to 1080 px): the aside moves after the body and shows only the
+ *     post end duck (Toc.astro; phone duck pass 2026-12-04); "Hide the duck" leaves it out;
+ *     a chosen duck (posts.duck, more ducks pass) shows as a plain image instead of the scroll duck
+ *
+ * Private posts build with noindex; lists, sitemap and llms*.txt leave them out.
+ */
+import Base from "../../layouts/Base.astro";
+import Toc from "./Toc.astro";
+import EndCard from "./EndCard.astro";
+import Prose from "./Prose.astro";
+import JsonLd from "../seo/JsonLd.astro";
+import { blogPostingLd } from "../../lib/jsonld";
+import type { Post, Site } from "../../lib/pb";
+import { renderWithToc } from "../../lib/markdown";
+import { mermaidIn } from "../../lib/features";
+import { t } from "../../i18n/catalog";
+import {
+  clip, coverAlt, coverHref, imageMap, isBurmese, kindLabel, listed, minutes, neighbours, postIsBurmese, when,
+} from "../../lib/posts";
+import { defaultLanguage, language } from "../../i18n/languages";
+import { postVersions } from "../../i18n/versions";
+import { postDuck, postDuckWarning } from "../../lib/tile-duck";
+
+interface Props { post: Post; site: Site }
+const { post, site } = Astro.props;
+
+const { html, headings } = renderWithToc(post.body, { math: post.math, images: imageMap(post) });
+const burmese = postIsBurmese(post);
+const lang = language(site.settings, post.lang) ?? defaultLanguage(site.settings);
+const pageLang = lang.hreflang;
+// Burmese text on a default-language page (archive posts) carries lang="my"
+const contentLang = burmese && lang.default ? "my" : undefined;
+const titleLang = lang.default && isBurmese(post.title) ? "my" : undefined;
+const { older, newer } = neighbours(post, listed(site, post.lang));
+// a post in another language links to its default-language original under the title
+const original = lang.default ? undefined : postVersions(site, post).find((v) => v.lang.default);
+const place = (post as any).company as string | undefined;
+// diagrams load when the body has a ```mermaid fence, or the stored flag is on (lib/features.ts)
+const mermaid = Boolean((post as any).mermaid) || mermaidIn(html);
+const summary = clip(post.summary || "", 200);
+const cover = coverHref(post);
+const duckWarn = postDuckWarning(post);
+if (duckWarn) console.warn(duckWarn);
+const showDek = summary && !(burmese && post.body.trim().startsWith(post.summary.trim().slice(0, 40)));
+---
+<Base
+  title={post.title}
+  description={clip(post.summary || "", 160) || undefined}
+  lang={pageLang}
+  noindex={post.private}
+  versions={postVersions(site, post)}
+  image={cover ?? undefined}
+  imageAlt={cover ? coverAlt(post) : undefined}
+>
+  {!post.private && <JsonLd slot="head" data={blogPostingLd(post, site)} />}
+  {post.math && <link slot="head" rel="stylesheet" href="/vendor/katex/katex.min.css" />}
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <article class="post" data-post={post.url}>
+    <header class="top" data-head="yellow"><div class="top-in">
+      <span class="kind">{kindLabel(post, lang, site.settings)}</span>
+      <h1 lang={titleLang}>{post.title}</h1>
+      {showDek && <p class="dek" lang={contentLang}>{summary}</p>}
+      <div class="meta">
+        <span>{post.date && !(post as any).archive ? <time datetime={post.date.slice(0, 10)}>{when(post, true, lang)}</time> : when(post, true, lang)}</span>
+        <span>{t(lang, minutes(post.body) === 1 ? "post.minutes_one" : "post.minutes_other", { n: minutes(post.body) })}</span>
+        {place && <span>{place}</span>}{original && <span><a href={original.href} hreflang={original.lang.hreflang}>{t(lang, "post.read_english")}</a></span>}
+      </div>
+    </div></header>
+    <div class="body">
+      <aside><Toc headings={headings} label={t(lang, "post.toc")} duck={!post.hide_duck} pick={postDuck(post.duck)} /></aside>
+      <Prose html={html} lang={contentLang} class="post-body" />
+    </div>
+    <div class="wrapend"><div>
+      <EndCard older={older} newer={newer} lang={lang} />
+    </div></div>
+  </article>
+  <Fragment slot="end">
+    <script type="module" src="/js/post-progress.js"></script>
+    <script type="module" src="/js/post-toc.js"></script>
+    <script type="module" src="/js/end-mood.js"></script>
+    {mermaid && <script type="module" src="/js/mermaid-init-v2.js"></script>}
+  </Fragment>
+</Base>
+
+<style>
+  .progress { position: sticky; top: 0; height: 4px; z-index: 5; margin-bottom: -4px; pointer-events: none; }
+  .progress i { display: block; height: 100%; width: 100%; background: var(--red);
+    transform: scaleX(0); transform-origin: left center; }
+  .top { background: var(--head-bg); color: var(--head-fg); padding: 56px var(--pad-r) 44px var(--pad-l);
+    display: grid; grid-template-columns: 1fr minmax(0, 680px) 1fr; }
+  .top-in { grid-column: 2; min-width: 0; }
+  .top .kind { font-size: 17px; font-weight: 700; }
+  .top h1 { font-size: clamp(36px, 1.2rem + 3.6vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.02em;
+    max-width: 18ch; margin-top: 10px; overflow-wrap: break-word; }
+  .top h1:lang(my) { line-height: 1.45; letter-spacing: 0; }
+  .top .dek { font-size: 24px; margin-top: 16px; max-width: 40ch; }
+  .top .meta { margin-top: 22px; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .body { display: grid; grid-template-columns: 1fr minmax(0, 680px) 1fr; padding: 48px var(--pad-r) 24px var(--pad-l); }
+  .body aside { grid-column: 1; grid-row: 1; padding-right: 40px; justify-self: end; width: min(100%, 300px); }
+  .body :global(.post-body) { grid-column: 2; grid-row: 1; }
+  .wrapend { display: grid; grid-template-columns: 1fr minmax(0, 680px) 1fr; padding: 0 var(--pad-r) 56px var(--pad-l); }
+  .wrapend > div { grid-column: 2; }
+  @media (max-width: 1080px) {
+    .top, .body, .wrapend { grid-template-columns: minmax(0, 680px); justify-content: center; }
+    .top-in { grid-column: 1; }
+    /* the aside holds only the end duck here (Toc.astro), after the body */
+    .body aside { grid-column: 1; grid-row: 2; justify-self: center; width: auto; padding: 0; }
+    .body aside:not(:has(.toc-duck)) { display: none; }
+    .body :global(.post-body), .wrapend > div { grid-column: 1; }
+  }
+  @media (max-width: 760px) {
+    .top { padding: 26px 18px 22px; }
+    .top .dek { font-size: 18px; }
+    .top .meta { gap: 6px 16px; font-size: 14px; }
+    .body { padding: 24px 18px 8px; }
+    .wrapend { padding: 0 18px 32px; }
+  }
+</style>

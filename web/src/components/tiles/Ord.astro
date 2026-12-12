@@ -1,0 +1,17 @@
+---
+/**
+ * Dagens ord tile (plan docs/plans/done/2026-12-05-tiles-a.md D9; sizes small, wide): one Norwegian word of
+ * settings.data.words with its IPA and gloss, picked by the UTC day. /js/day-tiles.js picks again in the
+ * browser. With no word the home board leaves the tile out (tiles.dropMissingPapers).
+ */
+import { ordHtml, wordsOf } from "../../lib/tiles-a";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import PageScript from "./PageScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Ord">;
+const { tile, site, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const list = wordsOf(site.settings);
+---
+<InlineCss type="Ord" /><Fragment set:html={ordHtml(list, now, { label: labelOf(tile, lang), size: tile.size, lang })} />{list.length > 1 && <PageScript src="/js/day-tiles.js" />}

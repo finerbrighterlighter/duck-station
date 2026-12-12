@@ -1,0 +1,233 @@
+---
+/**
+ * Working hours tile (2026-12-04; sizes small, wide, large): the owner's working day in the site's voice
+ * ("At work.", "Not yet at work.", "Done for the day.", "Day off.", "Public holiday.", "Away.").
+ * Since 2026-12-07 (plan docs/plans/done/2026-12-07-work-dayplan.md) the tile only draws: py/htb/now.py on oslo
+ * writes now.json `work`, a plan of yesterday, today and tomorrow from the global Settings (schedule,
+ * texts, public holidays, 24/12 h, Away dates), and public/js/work-plan.js turns it into the state, the
+ * texts, the drum and the bar (the build reads the mirrored var/now.json; the browser now.json each minute).
+ * Without a plan for today the tile shows only the clock, the city and the time difference (class no-plan).
+ * Settings of the tile:
+ *   view          "clock" (default): the label as a small title on top, the time large on split-flaps, the
+ *                 status and the hint ("At work. 2 h 20 min to go.") on one line, and the day drum
+ *                 (day_bar, on by default; docs/plans/done/2026-12-07-workhours-drum.md): 24 hour cells on a
+ *                 wheel seen from the side, now ± n hours in front, the sunlight of each hour in 3 steps,
+ *                 the work line above, the red now line, work events above and sunrise and sunset under it;
+ *                 a public holiday or an Away range puts its name in the centre. On a drum under 260 px
+ *                 "tomorrow" drops from the hint. The label gets the visitor's time difference ("· 6 h
+ *                 ahead of you"), in the browser only. A short tile drops the drum, then the hint, then the status.
+ *                 | "bar" (the status large, the time small, a 24 h bar with labels)
+ *                 | "compact" (the status large, the time small, a thin bar)
+ *   ticks         marks at 00, 06, 12, 18 on the bar;  next: the hint ("Back Monday 09:00.")
+ *   text_<state>  optional overrides of the status texts (empty: the text in Settings, else the default)
+ *   label         overrides "Working hours in {city}"; live_dot: the red dot, shown only while at work
+ *   (zone, city)  none since 2026-12-05: the tile is where the owner is based (lib/based-in.ts). With a
+ *                 move still to come the root carries data-moves and data-label-t (the browser switches
+ *                 the clock's zone, the city and the label at the move). An older pinned zone keeps its clock.
+ * The drum and the bar are decorative (aria-hidden); the .sr-only line is their text. tiles-runtime.js
+ * draws the tile again each minute from now.json `work` (else the build's copy, data-work-plan).
+ */
+import { TEXTS, drumParts } from "../../lib/work-plan";
+import { flapEm, workModel, pageLabel } from "../../lib/tile-options";
+import { basedIn, packMoves } from "../../lib/based-in";
+import { readNow } from "../../lib/now";
+import SplitFlap from "../board/SplitFlap.astro";
+import LiveDot from "./LiveDot.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"WorkHours">;
+const { tile, lang, site, which } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const m = workModel(tile.settings, now, lang, pageLabel(tile, lang), basedIn(site?.settings, now), readNow());
+const w = m.w;
+const moves = m.auto ? packMoves(site?.settings, now) || undefined : undefined;
+const span = (s: { from: number; to: number }) => `left:${s.from}%;width:${Math.max(0, s.to - s.from)}%`;
+// the drum: the browser draws it again at its real width; the build guesses a width per layout and size
+const drumW = (which === "phone" ? 160 : 220) * ((tile as any).size === "small" ? 1 : 2);
+const drum = w && m.view === "clock" && m.dayBar ? drumParts(w.drum, drumW, w.h12) : null;
+const hint = w?.hint ?? "";
+const next = w?.next ?? "";
+const status = w?.status ?? "";
+// "Back tomorrow 08:30.": "tomorrow" in its own span (hidden on a narrow drum)
+const [hintA, hintB] = hint.split("tomorrow ");
+// the page language's default texts, only where they differ from the module's English ones
+const def = Object.fromEntries(Object.entries(m.def).filter(([k, v]) => (TEXTS as Record<string, string>)[k] !== v));
+const json = (o: object) => (Object.keys(o).length ? JSON.stringify(o) : undefined);
+---
+<div class:list={["wh", `v-${m.view}`, `s-${w?.state ?? "none"}`, { "no-plan": !w }]} data-work data-tz={m.tz} data-h12={m.h12 ? "1" : undefined}
+  data-clock={m.view === "clock" ? "" : undefined} style={m.view === "clock" ? `--whc-n:${m.time.length};--whc-em:${flapEm(m.time)}` : undefined}
+  data-city={m.city} data-work-texts={json(m.own)} data-work-def={json(def)}
+  data-next={m.showNext ? "1" : undefined} data-ticks={m.showTicks ? "1" : undefined}
+  data-moves={moves} data-label-t={moves && (m.labelT || undefined)}
+  data-work-plan={m.plan ? JSON.stringify(m.plan) : undefined}>
+  <span class="k"><LiveDot tile={tile} lang={lang} on={w?.state === "work"} />{m.label}{m.view === "clock" && <span class="wh-off" aria-hidden="true" data-work-off hidden></span>}</span>
+  {m.view === "clock" ? (
+    <span class="whc-main">
+      <SplitFlap value={m.time} max={8} size="xl" attrs={{ "aria-hidden": "true" }} />
+      <span class="whc-side" aria-hidden="true">
+        <span class="wh-st" data-work-status data-open={/[.!?…]\s*$/.test(status) ? undefined : ""}>{status}</span>
+        <span class="wh-next" data-work-next hidden={hint ? undefined : true}>{hintB === undefined ? hint : <Fragment>{hintA}<span class="wh-tmr">tomorrow </span>{hintB}</Fragment>}</span>
+      </span>
+    </span>
+  ) : (
+    <Fragment>
+      <span class="wh-st" aria-hidden="true" data-work-status style={`--n:${Math.max(status.length, 9)}`}>{status}</span>
+      <span class="status wh-meta" aria-hidden="true"><span class="wh-time" data-work-time>{m.time}</span><span class="wh-next" data-work-next hidden={next ? undefined : true}>{next}</span></span>
+    </Fragment>
+  )}
+  {m.view === "clock" && m.dayBar && (
+  <span class="wh-drum" aria-hidden="true" data-work-drum data-dw={drumW} title={w?.label || undefined}>
+    {drum && drum.cells.map((c) => <span class:list={["dr-c", c.l && `l${c.l}`]} style={`left:${c.x}%;width:${c.w}%`}></span>)}
+    {drum && drum.cells.filter((c) => c.s > 0).map((c) => <span class="dr-w" style={`left:${c.x}%;width:${c.w}%;opacity:${c.s}`}></span>)}
+    {drum && drum.labels.filter((l) => l.tick !== null).map((l) => <span class={`dr-t ${l.row}`} style={`left:${l.tick}%`}></span>)}
+    {drum && drum.labels.map((l) => <span class:list={["dr-l", l.row, { end: l.end }]} style={`left:${l.x}%`}>{l.text}</span>)}
+    <span class="dr-n"></span>
+  </span>
+  )}
+  {m.view !== "clock" && (
+  <span class="wh-bar" aria-hidden="true" data-work-bar>
+    <span class="wh-track">
+      {w && <span class="wh-pass" style={`width:${w.bar.now}%`}></span>}
+      {w?.bar.win.map((s) => <span class="wh-win" style={span(s)}></span>)}
+      {w?.bar.brk.map((s) => <span class="wh-brk" style={span(s)}></span>)}
+      {w?.bar.ticks.map((t) => <span class="wh-tick" style={`left:${t}%`}></span>)}
+      {w?.bar.marks.map((x) => <span class="wh-mark" style={`left:${x}%`}></span>)}
+      {w && <span class="wh-now" style={`left:${w.bar.now}%`}></span>}
+    </span>
+    <span class="wh-labels">{w?.bar.labels.map((l) => <span class:list={["wh-l", l.edge && `at-${l.edge}`]} style={`left:${l.at}%`}>{l.text}</span>)}</span>
+  </span>
+  )}
+  <span class="sr-only" data-work-sr>{w ? w.sr : `${m.city} time. Now ${m.time}.`}</span>
+</div>
+
+<style is:global>
+  /* the label stays on one line (the height budgets count one line) */
+  .t-WorkHours .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .t-WorkHours .wh { display: flex; flex-direction: column; gap: 6px; min-height: 0;
+    --wh-bar: 40px; --wh-meta: var(--kline); }
+  .t-WorkHours .wh.v-compact { --wh-bar: 12px; }
+  .t-WorkHours [hidden] { display: none !important; }
+  .t-WorkHours .k, .t-WorkHours .wh-meta, .t-WorkHours .wh-bar { flex: none; }
+  /* the status is the focal point: as wide as the tile allows and as tall as the budget */
+  .t-WorkHours .wh-st { display: block; flex: none; font-weight: 800; line-height: 1.12; color: var(--t-hi, var(--navy));
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    font-size: max(12px, min(calc(100cqi / (var(--n, 12) * .56)), calc((100cqh - var(--kline) - var(--wh-meta) - var(--wh-bar) - 22px) / 1.15), 5rem)); }
+  .t-WorkHours .wh-meta { display: flex; gap: 10px; line-height: 1.45; white-space: nowrap; overflow: hidden; min-width: 0; }
+  .t-WorkHours .wh-time { font-family: var(--mono); font-weight: 700; flex: none; }
+  .t-WorkHours .wh-next { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  /* the bar: 24 wall-clock hours from local midnight */
+  .t-WorkHours .wh-bar { display: block; position: relative; height: var(--wh-bar); padding-top: 6px; box-sizing: border-box; }
+  .t-WorkHours .wh-track { display: block; position: relative; height: 12px; background: var(--t-rule, rgba(0, 32, 91, .22)); }
+  .t-WorkHours .wh-track > span { position: absolute; top: 0; bottom: 0; }
+  .t-WorkHours .wh-pass { left: 0; background: var(--t-ring); opacity: .4; }
+  .t-WorkHours .wh-win { box-shadow: inset 0 0 0 2px var(--t-ring); }
+  .t-WorkHours .wh-brk { background: repeating-linear-gradient(135deg, var(--t-ring) 0 2px, transparent 2px 5px); opacity: .75; }
+  .t-WorkHours .wh-tick { width: 1px; background: var(--t-fg, var(--navy)); opacity: .5; }
+  .t-WorkHours .wh-track > .wh-mark { top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--t-ring); }
+  .t-WorkHours .wh-track > .wh-now { top: -6px; bottom: -6px; width: 4px; margin-left: -2px; background: var(--t-fg, var(--navy));
+    box-shadow: 0 0 0 1px var(--t-bg, var(--white)); }
+  .t-WorkHours .wh-labels { display: block; position: relative; height: 15px; margin-top: 6px; }
+  .t-WorkHours .wh-l { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; line-height: 15px;
+    white-space: nowrap; color: var(--t-fg, var(--navy)); }
+  .t-WorkHours .wh-l.at-start { transform: none; }
+  .t-WorkHours .wh-l.at-end { transform: translateX(-100%); }
+  /* compact: a thin bar, no labels */
+  .t-WorkHours .v-compact .wh-bar { padding-top: 4px; }
+  .t-WorkHours .v-compact .wh-track { height: 6px; }
+  .t-WorkHours .v-compact .wh-track > .wh-mark { top: -3px; bottom: -3px; }
+  .t-WorkHours .v-compact .wh-track > .wh-now { top: -3px; bottom: -3px; width: 3px; }
+  .t-WorkHours .v-compact .wh-labels { display: none; }
+  /* a short tile: the labels go, then the time line */
+  @container (max-height: 150px) {
+    .t-WorkHours .wh-labels { display: none; }
+    .t-WorkHours .wh { --wh-bar: 20px; }
+    .t-WorkHours .wh.v-compact { --wh-bar: 12px; }
+  }
+  @container (max-height: 105px) {
+    .t-WorkHours .wh-meta { display: none; }
+    .t-WorkHours .wh { --wh-meta: -6px; }
+  }
+  /* a narrow tile: the next-time hint goes (the screen-reader line keeps it) */
+  @container (max-width: 220px) { .t-WorkHours .wh:not(.v-clock) .wh-next { display: none; } }
+
+  /* Clock view (2026-12-04): the title, then the time as the largest element, then the status.
+     --whc-f is the flap font size: the smallest of the xl ceiling (40 % of a board row), the
+     width (--whc-n cells, --whc-em em wide (flapEm) + 3 px gaps, in --whc-w) and the height budget
+     (--whc-fh, 100cqh after the title, the status line, the drum and the gaps).
+     --whc-s is the status size. The tile is the size container, so cqi / cqh are its box.
+     Taller tiles (150 px and up): the status and the hint on one line under the flaps. */
+  .t-WorkHours .wh.v-clock { gap: 6px; --dr-c: 18px; --dr-h: calc(37px + var(--dr-c)); --wh-bar: var(--dr-h);
+    --whc-s: clamp(12px, 4.4cqi, 1.25rem); --whc-w: 100cqi;
+    --whc-below: calc(var(--whc-s) * 1.25 + 6px + var(--wh-bar) + 6px);
+    --whc-fh: calc(100cqh - var(--kline) - 6px - var(--whc-below));
+    --whc-f: max(10px, min(calc(var(--row, 270px) * .4), calc((var(--whc-w) - (var(--whc-n, 5) - 1) * 3px) / var(--whc-em, 6)),
+      calc((var(--whc-fh) - 2px) / 1.35))); }
+  .t-WorkHours .wh.v-clock:not(:has(.wh-drum)) { --wh-bar: -6px; }
+  .t-WorkHours .v-clock .whc-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: none; }
+  .t-WorkHours .v-clock .flap { font-size: var(--whc-f); align-self: flex-start; }
+  /* the status and the hint: one line ("At work. 2 h 20 min to go.") */
+  .t-WorkHours .v-clock .whc-side { display: block; min-width: 0; font-size: var(--whc-s); line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-WorkHours .v-clock .wh-st { display: inline; font-size: inherit; line-height: inherit; font-weight: 700; color: var(--t-fg, var(--navy)); }
+  .t-WorkHours .v-clock .wh-next { display: inline; }
+  /* owner 2026-12-07: a status with no end mark ("Coffee first") takes " ·" before the hint */
+  .t-WorkHours .v-clock .wh-st[data-open]:has(+ .wh-next:not([hidden]))::after { content: " ·"; font-weight: 400; }
+  /* no plan for today (oslo down for more than a day): the clock, the city and the time difference only */
+  .t-WorkHours .wh.no-plan :is(.whc-side, .wh-drum, .wh-bar, .wh-st, .wh-next) { display: none !important; }
+  .t-WorkHours .wh.v-clock.no-plan { --wh-bar: -6px; --whc-below: 0px; }
+  /* the visitor's time difference after the city (work-plan.js aheadText) */
+  .t-WorkHours .wh-off { margin-left: .4em; }
+  .t-WorkHours .wh-off::before { content: "· "; }
+  /* a narrow drum: "Back 08:30." without "tomorrow" */
+  @container (max-width: 259.98px) { .t-WorkHours .wh-tmr { display: none; } }
+
+  /* The drum (2026-12-07; public/js/work-plan.js drumParts). Rows from the top: work labels (13 px),
+     the work line (4 px at 14 px), the cells (--dr-c at 21 px), sun labels. x is in % of the drum. */
+  .t-WorkHours .wh-drum { display: block; position: relative; flex: none; height: var(--dr-h); }
+  .t-WorkHours .wh-drum > span { position: absolute; }
+  .t-WorkHours .dr-c { top: 21px; height: var(--dr-c); background: #1E2128; }
+  .t-WorkHours .dr-c::after { content: ""; position: absolute; inset: 1.5px; }
+  .t-WorkHours .dr-c.l1::after { background: #5D551D; }
+  .t-WorkHours .dr-c.l2::after { background: #A59110; }
+  .t-WorkHours .dr-c.l3::after { background: #FFDC00; }
+  /* owner 2026-12-07: on a yellow tile full sun is white and half sun pale yellow (yellow cells read as empty there) */
+  .t-WorkHours.c-yellow .dr-c.l2::after { background: #FFF0A0; }
+  .t-WorkHours.c-yellow .dr-c.l3::after { background: #FFFFFF; }
+  .t-WorkHours .dr-w { top: 14px; height: 4px; background: var(--t-fg, var(--navy)); }
+  .t-WorkHours .dr-n { left: 50%; top: 12px; height: calc(var(--dr-c) + 11px); width: 2.5px; margin-left: -1.25px; background: var(--red); }
+  .t-WorkHours .dr-t { width: 1px; background: var(--t-fg, var(--navy)); opacity: .6; }
+  .t-WorkHours .dr-t.w { top: 12px; height: 9px; }
+  .t-WorkHours .dr-t.s { top: calc(21px + var(--dr-c)); height: 5px; }
+  .t-WorkHours .dr-l { transform: translateX(-50%); font-family: var(--mono); font-size: 11px; line-height: 13px; white-space: nowrap;
+    color: var(--t-fg, var(--navy)); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .t-WorkHours .dr-l.w { top: -1px; }
+  .t-WorkHours .dr-l.s { top: calc(24px + var(--dr-c)); }
+  .t-WorkHours .dr-l.end { transform: translateX(-100%); }
+  /* dark mode: a light edge keeps the cells visible on the near-black white and light tiles */
+  @media screen and (prefers-color-scheme: dark) {
+    .t-WorkHours:is(.c-white, .c-light) .dr-c { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+  }
+  @container (min-height: 220.02px) { .t-WorkHours .wh.v-clock { --dr-c: 22px; } }
+
+  /* a short tile (one grid row): the status and the hint beside the flaps, half the flap size;
+     the flaps take at most 58 % of the width */
+  @container (max-height: 149.98px) and (min-width: 260px) {
+    .t-WorkHours .wh.v-clock { --whc-w: 58cqi; --whc-below: calc(var(--wh-bar) + 6px);
+      --whc-s: max(11px, min(calc(var(--whc-f) * .5), 1.5rem)); }
+    .t-WorkHours .wh.v-clock { --whc-fh: calc(100cqh - var(--kline) - 6px - var(--whc-below)); }
+    .t-WorkHours .v-clock .whc-main { flex-direction: row; align-items: center; gap: 12px; }
+    .t-WorkHours .v-clock .whc-side { flex: 1; display: flex; flex-direction: column; gap: 2px; white-space: normal; }
+    .t-WorkHours .v-clock .wh-st, .t-WorkHours .v-clock .wh-next { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t-WorkHours .v-clock .wh-next { font-size: .8em; line-height: 1.3; }
+  }
+  /* hide order on a short tile: the drum, then the hint, then the status */
+  @container (max-height: 139.98px) {
+    .t-WorkHours .v-clock .wh-drum { display: none; }
+    .t-WorkHours .wh.v-clock { --wh-bar: -6px; }
+  }
+  @container (max-height: 149.98px) and (max-width: 259.98px) {
+    .t-WorkHours .v-clock .wh-drum, .t-WorkHours .v-clock .whc-side { display: none; }
+    .t-WorkHours .wh.v-clock { --whc-below: 0px; }
+  }
+  @container (max-height: 55px) { .t-WorkHours .v-clock .wh-next { display: none; } }
+  @container (max-height: 45px) { .t-WorkHours .v-clock .whc-side { display: none; } }
+</style>

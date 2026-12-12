@@ -1,0 +1,85 @@
+# now.htunteza.com origin (oslo, container duck-now, 127.0.0.1:8100). Serves three public files from
+# ~/Sandbox/duck_now/public: /now.json (now.py), /openalex.json and /github.json (2026-12-05: written there
+# by the feeds collectors openalex_cache.py and github_cache.py, mode 644). Nothing else in that folder is served.
+# 2026-12-08: the now_board data railway page is served from ~/Sandbox/now_board/www (mounted read-only at /usr/share/caddy; /srv/board cannot be a mount point on the read-only root):
+# / (index.html), /board.json, /app.js, /app.css, /map-wide.svg, /duck.svg and /fonts/*. Nothing else in www is served.
+# 2026-12-12: the pixel station is the front page (/ = index.html, /station.js, /ducks.json); the board moved to /hall.html.
+# Source of truth: ~/Sandbox/duck_station/ops/oslo-now/ (deploy.sh copies it to oslo ~/Sandbox/duck_now/).
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Vary Origin
+	}
+
+	# CORS: echo only the site origins. Cloudflare caches one copy for every Origin, so the
+	# edge transform rule "now: CORS" sets/removes the header again after the cache (expose_now.py).
+	@site_origin header_regexp Origin ^https://((beta\.|www\.)?htunteza\.com)$
+	header @site_origin Access-Control-Allow-Origin {http.request.header.Origin}
+
+	@now path /now.json /openalex.json /github.json
+	handle @now {
+		@write not method GET HEAD
+		respond @write 405 {
+			close
+		}
+		header Content-Type "application/json; charset=utf-8"
+		header Cache-Control "public, max-age=60"
+		root * /srv
+		file_server
+	}
+
+	# now_board page (2026-12-08): static files from /usr/share/caddy (oslo ~/Sandbox/now_board/www, read-only), GET/HEAD only.
+	handle / {
+		@write not method GET HEAD
+		respond @write 405 {
+			close
+		}
+		header Cache-Control "no-cache"
+		rewrite * /index.html
+		root * /usr/share/caddy
+		file_server
+	}
+
+	# the departure hall (the board page, opened over the station): HTML, so no long cache, like /
+	handle /hall.html {
+		@write not method GET HEAD
+		respond @write 405 {
+			close
+		}
+		header Cache-Control "no-cache"
+		root * /usr/share/caddy
+		file_server
+	}
+
+	handle /board.json {
+		@write not method GET HEAD
+		respond @write 405 {
+			close
+		}
+		header Cache-Control "public, max-age=15"
+		root * /usr/share/caddy
+		file_server
+	}
+
+	@board_assets path /app.js /app.css /map-wide.svg /duck.svg /station.js /ducks.json /fonts/*
+	handle @board_assets {
+		@write not method GET HEAD
+		respond @write 405 {
+			close
+		}
+		header Cache-Control "public, max-age=300"
+		root * /usr/share/caddy
+		file_server
+	}
+
+	handle {
+		respond 404
+	}
+}

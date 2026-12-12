@@ -1,0 +1,661 @@
+[
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "pebggei4rv70yfx",
+  "published": {
+   "body": "",
+   "data": {},
+   "lang": "mm",
+   "slug": "home",
+   "title": "ထွန်းတဇာ",
+   "url": "/mm/"
+  },
+  "published_at": "2026-12-02 19:36:57.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "n5evqi7cxmffxns",
+  "published": {
+   "body": "## Yangon, 2012–2019\n\nI trained as a dentist at the University of Dental Medicine, Yangon, from 2012 to 2019, and hold a general practitioner's licence in Myanmar. The final year was a house officer post at the university hospital, rotating through orthodontics, periodontology, prosthodontics, oral medicine and community dentistry.\n\nResearch came in through community dentistry. In 2017 I helped with a cross-sectional survey of oral health in Taung-Tha township, Myingyan district, and in 2018 I worked as an undergraduate research assistant in the Department of Preventive and Community Dentistry, collecting and entering data. On field trips we recorded periodontal pocket depths at six sites on every tooth for every participant. The days were long and the team still often fell short of its target sample. A better way of choosing whom to examine would have helped; we did not have one.\n\nResearch methods were not a large part of the curriculum. What I learned came from small local projects and occasional training run by Myanmar scholars who had studied abroad. On graduation a professor suggested I train overseas, and I moved to Thailand.\n\n## Bangkok, 2019–2021\n\nI joined the Master of Science in Data Science for Healthcare at the Faculty of Medicine Ramathibodi Hospital, Mahidol University, having barely encountered formal statistics. The programme was quantitative from the first semester and I spent the early months catching up, mostly through Stack Exchange and course forums. Debugging my own code turned out to be the most useful way to learn.\n\nMy thesis, supervised by Ammarin Thakkinstian and Anuchate Pattanateepapon, asked whether severe periodontitis could be predicted from data already collected in a prospective cardiovascular cohort, rather than from a new full-mouth examination. We compared mixed-effects logistic regression with machine-learning classifiers; the regression model performed best. The work was presented at a regional conference in 2021 and published in JMIR Formative Research in 2023.\n\nThat project is where my interest in secondary data started. Routinely collected clinical records, handled carefully, can answer questions that would otherwise need a new and expensive study.\n\n## Ramathibodi, since 2021\n\nSince graduating I have worked as a graduate research assistant in the Data Science and Clinical Informatics division of the Department of Clinical Epidemiology and Biostatistics. The division maintains the CEB Data Warehouse, which turns electronic medical records from routine visits since 2010 into research cohorts. I am the data manager for the hypertension and dementia cohorts, worked earlier on the abdominal-surgery warehouse, and help extend the hypertension and dementia cohorts to Siriraj and Srinagarind hospitals.\n\nDay to day this means extracting records, standardising and harmonising them, handling missing data, and producing datasets that epidemiologists, clinicians, surgeons, pharmacists, economists and biostatisticians can analyse. Most of it is in Python, some in R, with larger jobs on an HPC cluster.\n\nIn 2023 I was a local mentor at the Thailand Health AI Datathon in Khon Kaen, run with MIT Critical Data, and prepared the hypertension dataset, the largest at the event with about 100,000 patients. The team I mentored with Michael G. Morley finished second runner-up; the teams that took the grand prize and the runner-up prize also worked on that dataset.\n\n## What I am working on\n\nElectronic health records capture only what one system sees. Patients are treated elsewhere, referred outside the network, move away, or simply do not come back, and none of that is recorded. Without a health information exchange these gaps censor follow-up, distort exposure–outcome estimates and weaken the calibration of prediction models outside the group of patients with complete records. My current work is on describing this loss of continuity and adjusting for it, alongside uncertainty-aware imputation for missing data in real-world datasets. The settings where such methods would matter most, including Myanmar, are the ones where records are most fragmented.\n\n## Off duty\n\nI donate blood when I can; the centres and records are on the [blood page](/blood/). Some photographs are on [Unsplash](https://unsplash.com/@finerbrighterlighter). Reading and watching are logged on [AniList](https://anilist.co/user/finer) and [Simkl](https://simkl.com/).",
+   "data": {
+    "description": "How a dentist trained in Yangon became a health-data researcher in Bangkok, and what changed along the way."
+   },
+   "lang": "en",
+   "slug": "about",
+   "title": "About",
+   "url": "/about/"
+  },
+  "published_at": "2026-12-02 19:36:57.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "g90bqbyxeu9x0i3",
+  "published": {
+   "body": "## အစပြုရာ\n\n:opening[သုတေသနလောကသို့ စတင်ဝင်ရောက်လာခြင်းမှာ] ဓာတ်ခွဲခန်းတစ်ခုအတွင်းမှ မဟုတ်ဘဲ ရန်ကုန်မြို့ရှိ လူထုကွင်းဆင်းလေ့လာရေး ခရီးစဉ်တစ်ခုမှ ဖြစ်ပါသည်။ အလုပ်သင်သွားဆရာဝန် (House officer) တစ်ဦးအနေဖြင့် လူနာတစ်ဦးချင်းစီ၏ သွား ၂၈ ချောင်းလုံးရှိ တစ်ချောင်းချင်းစီ၏ သွားဖုံးအိတ်နက်ရှိုင်းမှု (Pocket depths) များကို နေရာ ၆ နေရာစီ လိုက်လံတိုင်းတာရင်း ခံတွင်းကျန်းမာရေး စစ်တမ်းများအတွက် အချိန်များစွာ ပေးခဲ့ရပါသည်။ ထိုသို့ အပင်ပန်းခံ ဆောင်ရွက်သော်လည်း သတ်မှတ်ထားသည့် လူနာအရေအတွက် ပြည့်မီရန် ခဲယဉ်းလှပါသည်။ ထိုအတွေ့အကြုံမှတစ်ဆင့် လူနာများကို ဦးစားပေးရွေးချယ်နိုင်မည့် ပိုမိုကောင်းမွန်သော နည်းလမ်းများ ရှိနိုင်ကြောင်း သိမြင်ခဲ့သော်လည်း ထိုစဉ်က ကျွန်ုပ်တို့တွင် လိုအပ်သော နည်းပညာကိရိယာများ မရှိခဲ့ပါ။ ထိုအချိန်က မြန်မာနိုင်ငံရှိ သုတေသနအသိုက်အဝန်းမှာ သေးငယ်ပြီး အရင်းအမြစ် နည်းပါးလှပါသည်။ သုတေသန နည်းနာဗေဒ (Methodologies) များမှာ သင်ရိုးညွှန်းတမ်းတွင် အဓိကမပါဝင်ဘဲ ဒေသတွင်း ပညာရှင်များ၏ သင်တန်းများမှသာ လေ့လာသင်ယူခဲ့ရပါသည်။ ဘွဲ့ရပြီးချိန်တွင် ပါမောက္ခတစ်ဦး၏ အကြံပြုချက်အရ ထိုင်းနိုင်ငံသို့ ပြောင်းရွှေ့ကာ ပိုမိုဆင့်ပွားသော ပညာရပ်များကို လေ့လာသင်ယူခဲ့ပါသည်။\n\n## လေ့လာသင်ယူမှု လမ်းခရီး\n\n:opening[မဟီဒေါလ်တက္ကသိုလ်ရှိ ပထမဆုံးပညာသင်နှစ်မှာ] မျှော်လင့်မထားသော စိန်ခေါ်မှုများနှင့် စတင်ခဲ့ပါသည်။ အတူတက်ရောက်သည့် ကျောင်းသားအများစုမှာ သုတေသနအတွေ့အကြုံ ကြွယ်ဝကြသော်လည်း မိမိမှာမူ စာရင်းအင်းဗေဒနှင့် အလှမ်းဝေးခဲ့သူ ဖြစ်ပါသည်။ သင်ရိုးညွှန်းတမ်းမှာ သင်္ချာနှင့် စာရင်းအင်းပိုင်း အထူးအားကောင်းလှသဖြင့် ပထမလများတွင် အခြားသူများကို မှီနိုင်ရန် အဆမတန် ကြိုးစားခဲ့ရပါသည်။ ChatGPT မပေါ်မီကာလ ဖြစ်သောကြောင့် Stack Exchange နှင့် အွန်လိုင်းဖိုရမ်များကိုသာ အဓိကအားကိုးခဲ့ရပါသည်။ ထိုသို့ ခက်ခဲစွာ လေ့လာခဲ့ရခြင်းက မိမိမသိသောအရာများကို အာရုံစိုက်နေမည့်အစား အမှားများကို ရှာဖွေပြင်ဆင်ခြင်း (Debugging) နှင့် ပြဿနာ၏ အရင်းအမြစ်ကို ခြေရာခံခြင်း (Tracing failures) က ပိုမိုထိရောက်ကြောင်း သင်ခန်းစာရရှိခဲ့ပါသည်။ ထိုအတွေ့အကြုံမှာ မည်သည့်သင်ခန်းစာထက်မဆို ပိုမိုတန်ဖိုးရှိသည့် \"မသေချာမှုများအပေါ် သည်းခံနိုင်စွမ်း\" (Tolerance for uncertainty) ကို ရရှိစေခဲ့ပါသည်။\n\n## အမြင်သစ်ရရှိခြင်း\n\n:opening[ဘွဲ့လွန်စာတမ်းမှတစ်ဆင့်] လက်တွင်းရှိစုဆောင်းပြီး ဒေတာများ (Secondary data) ကို အသုံးပြု၍ သုတေသနပြုခြင်းနှင့် စတင်ထိတွေ့ခဲ့ပါသည်။ အဓိကရည်ရွယ်ချက်မှာ အရင်းအမြစ်များစွာ သုံးရမည့် လက်တွေ့စစ်ဆေးမှုများ အသစ်ပြုလုပ်မည့်အစား ရှိပြီးသား ဆေးကုသမှုမှတ်တမ်းများမှတစ်ဆင့် သွားဖုံးရောဂါ ဖြစ်နိုင်ခြေကို ခန့်မှန်းရန်ဖြစ်ပါသည်။ ထိုမှတစ်ဆင့် ရရှိခဲ့သည့် အမြင်မှာ — စနစ်တကျ စုဆောင်းထားသော ဆေးဘက်ဆိုင်ရာမှတ်တမ်းများကို ဂရုတစိုက် ကိုင်တွယ်တတ်ပါက အရင်းအမြစ် အမြောက်အမြား အကုန်အကျခံရမည့် သုတေသနမေးခွန်းများကို အလွယ်တကူ ဖြေရှင်းနိုင်ကြောင်း ဖြစ်ပါသည်။ ထိုအတွေးအခေါ်သည် ယနေ့တိုင် မိမိ၏ လုပ်ငန်းစဉ်များကို ပုံဖော်ပေးခဲ့ပါသည်။ ဘွဲ့ရပြီးနောက်ပိုင်း နှစ်များတွင် ကွန်ပျူတာစနစ်သုံး ဆေးကုသမှုမှတ်တမ်း (Electronic Medical Records) များမှတစ်ဆင့် ကြီးမားသော ရေရှည်ဒေတာစုများ (Longitudinal cohorts) ကို တည်ဆောက်ခြင်း၊ အကြမ်းထည်ဒေတာများကို သုတေသနအတွက် အသင့်ဖြစ်စေရန် (Analysis-ready) ပြင်ဆင်ခြင်းနှင့် လက်တွေ့နယ်ပယ်မှ ရရှိသောဒေတာများ (Real-world data) ၏ ယုံကြည်စိတ်ချရမှုအပေါ် စနစ်တကျ လေ့လာခြင်းတို့ကို ဆောင်ရွက်ခဲ့ပါသည်။\n\n## ဆုံမှတ်\n\n:opening[ထူးခြားသည့် အမှတ်တရတစ်ခုမှာ] Thailand Health AI Datathon တွင် အကြံပေးပညာရှင် (Mentor) အဖြစ် ဆောင်ရွက်ခဲ့ခြင်း ဖြစ်ပါသည်။ သုတေသနမေးခွန်းများ ရှိသော်လည်း ဆန်းစစ်မှုအပိုင်းတွင် လိုအပ်ချက်ရှိသော ဆေးဘက်ဆိုင်ရာ ပညာရှင်များနှင့် နည်းပညာပိုင်း ကျွမ်းကျင်သော်လည်း ဆေးဘက်ဆိုင်ရာ ယုတ္တိဗေဒကို နားလည်ရန် လိုအပ်နေသော ဒေတာပညာရှင်များအကြား ပေါင်းကူးပေးခဲ့ရပါသည်။ မိမိ၏ နောက်ခံသမိုင်းကြောင်းမှာ ထိုဆုံမှတ်တွင် တည့်တည့်ကျနေပါသည်။ မိမိ ပြုစုပြင်ဆင်ထားသော သွေးတိုးရောဂါ ဒေတာစုကို အသုံးပြုသည့် အသင်းများမှာ ပထမဆုနှင့် ဒုတိယဆုများကို အသီးသီး ဆွတ်ခူးသွားခဲ့ကြပါသည်။ ၎င်းမှာ နယ်ပယ်တစ်ခုတွင် အလွန်အမင်း ကျွမ်းကျင်နေခြင်းထက် မတူညီသော ပညာရပ်နှစ်ခုအကြား ချိတ်ဆက်ပေးနိုင်ခြင်းက မည်မျှအရေးကြီးကြောင်း သက်သေပြလိုက်ခြင်း ဖြစ်ပါသည်။\n\n## အဘယ်ကြောင့်နည်း\n\n:opening[လက်တွေ့နယ်ပယ်မှ ဒေတာများကို ပိုမိုနက်ရှိုင်းစွာ လေ့လာလေလေ] ပိုမိုစဉ်းစားစရာများ တွေ့ရှိလာရလေ ဖြစ်ပါသည်။ ဆေးဘက်ဆိုင်ရာ မှတ်တမ်းများသည် စနစ်အတွင်း မြင်တွေ့ရသည့် အစိတ်အပိုင်းကိုသာ မှတ်တမ်းတင်ထားခြင်း ဖြစ်ပါသည်။ အခြားဆေးရုံများသို့ သွားရောက်ခြင်း၊ လွှဲပြောင်းကုသမှုများ သို့မဟုတ် လူနာ၏ နေရပ်ပြောင်းရွှေ့မှုများကြောင့် ဖြစ်ပေါ်လာသော \"ဒေတာကွက်လပ်များ\" မှာ ရောဂါဖြစ်ပွားမှုနှင့် ရလဒ်ကြား ဆက်နွှယ်မှုကို လွဲမှားစေနိုင်ပါသည်။ မိမိ၏ လက်ရှိသုတေသနမှာ ထိုသို့သော ဒေတာကွက်လပ်များကို ဖော်ထုတ်ပြင်ဆင်ရန်နှင့် မပြည့်စုံသော ဒေတာပတ်ဝန်းကျင်တွင်ပင် မှန်ကန်သော ရလဒ်များ ထွက်ပေါ်လာစေမည့် နည်းလမ်းများကို ဖော်ထုတ်ရန် အာရုံစိုက်ထားပါသည်။ ၎င်း၏ အဓိက တွန်းအားမှာ — မိမိ၏ နေရပ်ကဲ့သို့သော ဒေတာများ ပြန့်ကျဲနေပြီး စနစ်တစ်ခုနှင့်တစ်ခု ချိတ်ဆက်မှု အားနည်းသည့် နေရာမျိုးတွင်ပင် လက်တွေ့နယ်ပယ်မှ ရရှိသော သက်သေအထောက်အထားများ (Real-world evidence) ဖော်ထုတ်နိုင်ရန် ဖြစ်ပါသည်။\n\n## အလုပ်မဟုတ်တာတွေ\n\nအဆင်ပြေရင် သွေးလှူတယ်။ centres တွေနဲ့ မှတ်တမ်းက [blood page](/mm/blood/) မှာ။ ရိုက်ထားတဲ့ပုံတချို့ [Unsplash](https://unsplash.com/@finerbrighterlighter) မှာ ရှိတယ်။ ဖတ်တာကြည့်တာတွေကို [AniList](https://anilist.co/user/finer) နဲ့ [Simkl](https://simkl.com/) မှာ မှတ်ထားတယ်။",
+   "data": {},
+   "lang": "mm",
+   "slug": "about",
+   "title": "သုတေသနဆိုင်ရာ ကိုယ်ရေးအကျဉ်း",
+   "url": "/mm/about/"
+  },
+  "published_at": "2026-12-02 19:36:57.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "xwc1o88mse7a17k",
+  "published": {
+   "body": "",
+   "data": {
+    "blood": {
+     "intro": null,
+     "title": "Blood Donation Centres"
+    },
+    "description": "A running record of blood and platelet donations in Myanmar and Thailand, with what the process is actually like.",
+    "layout": "blood"
+   },
+   "lang": "en",
+   "slug": "blood",
+   "title": "Blood Donation",
+   "url": "/blood/",
+   "images": [
+    "blood_th10_full_t61ltsrxfq.webp",
+    "blood_th10_thumb_adwmh0dkdb.webp",
+    "blood_th11_full_ughcybgkoi.webp",
+    "blood_th11_thumb_51jb6jzt3m.webp",
+    "blood_th4_full_j4tmadq8wh.webp",
+    "blood_th4_thumb_9zwnp7zo3c.webp",
+    "blood_th9_full_jhkjre25nv.webp",
+    "blood_th9_thumb_ku8sip97hz.webp",
+    "blood_th8_full_sp7vb93rd4.webp",
+    "blood_th8_thumb_vpwe1x51pi.webp",
+    "blood_th7_full_2qgdvkti08.webp",
+    "blood_th7_thumb_7a5y74ttr6.webp",
+    "blood_th6_full_ksgm82c8b9.webp",
+    "blood_th6_thumb_sbh2cnpyvj.webp",
+    "blood_th5_full_ngm81z255e.webp",
+    "blood_th5_thumb_aaiqx19j8o.webp",
+    "blood_th3_full_lt8hdmvtyl.webp",
+    "blood_th3_thumb_ebil8jv1vc.webp",
+    "blood_mm2_full_yll5rqq486.webp",
+    "blood_mm2_thumb_embri6rhis.webp",
+    "blood_mm1_full_jkahohuwle.webp",
+    "blood_mm1_thumb_8ig1vw01qg.webp",
+    "blood_th2_full_n04kv5g0p8.webp",
+    "blood_th2_thumb_kewqphrktd.webp",
+    "blood_th1_full_iwp5fc2j6t.webp",
+    "blood_th1_thumb_du4pp7crsq.webp",
+    "blood_th12_full_mzaf13we5r.webp",
+    "blood_th12_thumb_8gmozcgma2.webp",
+    "blood_th13_full_414fu22i03.webp",
+    "blood_th13_thumb_t0ribw28oj.webp",
+    "blood_th14_full_f5mifdms96.webp",
+    "blood_th14_thumb_z166wauqu1.webp",
+    "blood_th15_full_lipomnvq7c.webp",
+    "blood_th15_thumb_futl1odqgz.webp",
+    "blood_th16_full_b2c6zv7tlz.webp",
+    "blood_th16_thumb_9egxhpstyz.webp",
+    "blood_th17_full_ootw9wpmbm.webp",
+    "blood_th17_thumb_thra1cah2s.webp"
+   ],
+   "gallery": [
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 December 2022",
+     "date": "2022-12-12",
+     "full": "blood_th10_full_t61ltsrxfq.webp",
+     "height": 2667,
+     "name": "blood_th10.jpg",
+     "thumb": "blood_th10_thumb_adwmh0dkdb.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 December 2022",
+     "date": "2022-12-12",
+     "full": "blood_th11_full_ughcybgkoi.webp",
+     "height": 2667,
+     "name": "blood_th11.jpg",
+     "thumb": "blood_th11_thumb_51jb6jzt3m.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 November 2022",
+     "date": "2022-11-12",
+     "full": "blood_th4_full_j4tmadq8wh.webp",
+     "height": 2667,
+     "name": "blood_th4.jpg",
+     "thumb": "blood_th4_thumb_9zwnp7zo3c.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 November 2022",
+     "date": "2022-11-12",
+     "full": "blood_th9_full_jhkjre25nv.webp",
+     "height": 2667,
+     "name": "blood_th9.jpg",
+     "thumb": "blood_th9_thumb_ku8sip97hz.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 November 2022",
+     "date": "2022-11-12",
+     "full": "blood_th8_full_sp7vb93rd4.webp",
+     "height": 2667,
+     "name": "blood_th8.jpg",
+     "thumb": "blood_th8_thumb_vpwe1x51pi.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 November 2022",
+     "date": "2022-11-12",
+     "full": "blood_th7_full_2qgdvkti08.webp",
+     "height": 2667,
+     "name": "blood_th7.jpg",
+     "thumb": "blood_th7_thumb_7a5y74ttr6.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 November 2022",
+     "date": "2022-11-12",
+     "full": "blood_th6_full_ksgm82c8b9.webp",
+     "height": 2667,
+     "name": "blood_th6.jpg",
+     "thumb": "blood_th6_thumb_sbh2cnpyvj.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 12 November 2022",
+     "date": "2022-11-12",
+     "full": "blood_th5_full_ngm81z255e.webp",
+     "height": 2667,
+     "name": "blood_th5.jpg",
+     "thumb": "blood_th5_thumb_aaiqx19j8o.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 11 August 2022",
+     "date": "2022-08-11",
+     "full": "blood_th3_full_lt8hdmvtyl.webp",
+     "height": 2667,
+     "name": "blood_th3.jpg",
+     "thumb": "blood_th3_thumb_ebil8jv1vc.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Myanmar, photo from 20 May 2022",
+     "date": "2022-05-20",
+     "full": "blood_mm2_full_yll5rqq486.webp",
+     "height": 1500,
+     "name": "blood_mm2.JPG",
+     "thumb": "blood_mm2_thumb_embri6rhis.webp",
+     "width": 1125
+    },
+    {
+     "alt": "Blood donation record, Myanmar, photo from 20 May 2022",
+     "date": "2022-05-20",
+     "full": "blood_mm1_full_jkahohuwle.webp",
+     "height": 1019,
+     "name": "blood_mm1.JPG",
+     "thumb": "blood_mm1_thumb_8ig1vw01qg.webp",
+     "width": 1079
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 19 May 2022",
+     "date": "2022-05-19",
+     "full": "blood_th2_full_n04kv5g0p8.webp",
+     "height": 2667,
+     "name": "blood_th2.jpg",
+     "thumb": "blood_th2_thumb_kewqphrktd.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand, photo from 28 August 2020",
+     "date": "2020-08-28",
+     "full": "blood_th1_full_iwp5fc2j6t.webp",
+     "height": 2667,
+     "name": "blood_th1.JPG",
+     "thumb": "blood_th1_thumb_du4pp7crsq.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand",
+     "date": "",
+     "full": "blood_th12_full_mzaf13we5r.webp",
+     "height": 2667,
+     "name": "blood_th12.jpg",
+     "thumb": "blood_th12_thumb_8gmozcgma2.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand",
+     "date": "",
+     "full": "blood_th13_full_414fu22i03.webp",
+     "height": 1479,
+     "name": "blood_th13.jpg",
+     "thumb": "blood_th13_thumb_t0ribw28oj.webp",
+     "width": 1109
+    },
+    {
+     "alt": "Blood donation record, Thailand",
+     "date": "",
+     "full": "blood_th14_full_f5mifdms96.webp",
+     "height": 2048,
+     "name": "blood_th14.jpg",
+     "thumb": "blood_th14_thumb_z166wauqu1.webp",
+     "width": 1536
+    },
+    {
+     "alt": "Blood donation record, Thailand",
+     "date": "",
+     "full": "blood_th15_full_lipomnvq7c.webp",
+     "height": 2667,
+     "name": "blood_th15.jpg",
+     "thumb": "blood_th15_thumb_futl1odqgz.webp",
+     "width": 2000
+    },
+    {
+     "alt": "Blood donation record, Thailand",
+     "date": "",
+     "full": "blood_th16_full_b2c6zv7tlz.webp",
+     "height": 1479,
+     "name": "blood_th16.jpg",
+     "thumb": "blood_th16_thumb_9egxhpstyz.webp",
+     "width": 1109
+    },
+    {
+     "alt": "Blood donation record, Thailand",
+     "date": "",
+     "full": "blood_th17_full_ootw9wpmbm.webp",
+     "height": 1479,
+     "name": "blood_th17.jpg",
+     "thumb": "blood_th17_thumb_thra1cah2s.webp",
+     "width": 1109
+    }
+   ]
+  },
+  "published_at": "2026-12-02 19:36:57.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "i3tbzom7qgefc5a",
+  "published": {
+   "body": "",
+   "data": {
+    "blood": {
+     "intro": null,
+     "title": "သွေးလှူဒါန်းရေးဌာနများ"
+    },
+    "layout": "blood"
+   },
+   "lang": "mm",
+   "slug": "blood",
+   "title": "သွေးလှူဒါန်းမှု",
+   "url": "/mm/blood/"
+  },
+  "published_at": "2026-12-02 19:36:58.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "tue2i1ah899m0lh",
+  "published": {
+   "body": "",
+   "data": {
+    "description": "Htun Teza's curriculum vitae: education, experience, awards, publications and conferences, with the PDF and Markdown to download.",
+    "layout": "cv"
+   },
+   "lang": "en",
+   "slug": "cv",
+   "title": "Curriculum vitae",
+   "url": "/cv/"
+  },
+  "published_at": "2026-12-02 19:36:58.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "53r2tuok9j3d4yw",
+  "published": {
+   "body": "",
+   "data": {
+    "outputs": [
+     "HTML"
+    ],
+    "private": true
+   },
+   "lang": "en",
+   "slug": "general",
+   "title": "General",
+   "url": "/general/"
+  },
+  "published_at": "2026-12-02 19:36:58.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "1mfi4brtergv3to",
+  "published": {
+   "body": "",
+   "data": {
+    "outputs": [
+     "HTML"
+    ],
+    "private": true
+   },
+   "lang": "mm",
+   "slug": "general",
+   "title": "အထွေထွေ",
+   "url": "/mm/general/"
+  },
+  "published_at": "2026-12-02 19:36:59.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "omxyuwpe8k1vui7",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "udmy",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "bds-transcript",
+     "document_path": "/general/documents/7bc4ddb932d5a4c51da057b82c090cc7.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "en",
+   "slug": "bds-transcript",
+   "title": "Bachelor of Dental Surgery",
+   "url": "/general/bds-transcript/"
+  },
+  "published_at": "2026-12-02 19:36:59.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "6k972vp7vvuf4ji",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "udmy",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "bds-transcript",
+     "document_path": "/general/documents/7bc4ddb932d5a4c51da057b82c090cc7.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "mm",
+   "slug": "bds-transcript",
+   "title": "သွားဘက်ဆိုင်ရာ ဆေးပညာဘွဲ့",
+   "url": "/mm/general/bds-transcript/"
+  },
+  "published_at": "2026-12-02 19:36:59.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "7w9824lspcvjx5d",
+  "published": {
+   "body": "Almost nothing on a website is made by the person whose name is on it. This page names what is borrowed.\n\nEvery fact below was read from the files this site actually ships, not from memory, so it stays true as long\nas the files do.\n\n## Typefaces\n\n**Newsreader** sets the reading voice. Designed by Production Type and published under the SIL Open Font\nLicence 1.1. Shipped here as a Latin subset of the variable font.\n\n**Karla** sets the second voice: labels, metadata and anything that behaves like an instrument reading rather\nthan prose. Designed by Jonny Pinhorn, also under the SIL Open Font Licence 1.1, and also subset to Latin.\n\n**Thit Sar Shwe Si** carries the Burmese pages. Copyright Phoenix Digital Art, designed by Htun Naung. It is\nthe reason the Burmese side of this site reads as handwriting rather than as a system default.\n\n**Z01-Umoe002** is the alternative Burmese face behind the readability toggle on Burmese pages, for readers who\nwould rather have something plainer than handwriting. Copyright ZinBo, designed by Zin Bo. U Moe is a\ntrademark of ZinBo.\n\n**Padauk** sets the archived Burmese posts when they are read on the English pages, where the site's own\nBurmese faces are handwriting and would read as costume beside Newsreader. Copyright 2002-2022 SIL\nInternational, designed by Debbi Hosken and Becca Hirsbrunner Spalinger, under the\n[SIL Open Font Licence 1.1](/theme/font/Padauk-OFL.txt) — the credit is owed whether the whole font is served\nor only part of it, and it stays here either way. It is currently shipped whole and narrowed with\n`unicode-range` instead of being cut down, so a Latin word inside a Burmese sentence still falls to\nNewsreader. Anyone who does subset it later should note that the licence reserves the name: a cut-down copy\nhas to be called something other than Padauk.\n\n**Architects Daughter** supplies the Latin letters that sit inside Burmese handwriting, so a Latin word in a\nBurmese sentence does not fall back to something unrelated. Copyright 2012 Kimberly Geswein,\n[kimberlygeswein.com](http://kimberlygeswein.com).\n\n## Software\n\n**Hugo** builds the site. There is no theme and no framework underneath it.\n\n**KaTeX** 0.16.22 renders the mathematics, self-hosted rather than loaded from anyone's network. MIT licence.\n\n**Mermaid** 11 renders the diagrams, and is the one script loaded from a third party.\nMIT licence.\n\n**[GoatCounter](https://analytics.htunteza.com)** counts page views. It sets no cookies, records no personal\ndata and builds no profile of anyone. The dashboard is public: that link is the live figures for this\nsite, not a product page.\n\n## Data\n\nPublication metadata and citation counts come from **OpenAlex**, **Crossref**, **DataCite** and **PubMed**.\nThe \"Lately\" panels read from **AniList**, **Simkl**, **ListenBrainz** and **Unsplash**. None of these endorse\nanything here; they are simply where the numbers come from.\n\n## Institutional marks\n\nThe university marks shown on some work pages are the trademarks of those institutions, reproduced to identify\nwhere the work was done. They are not covered by this site's licence, and nothing on this site is endorsed or\nsponsored by either university. Their provenance is recorded in `data/institutions.yml`.\n\n## Everything else\n\nText and photographs are by Htun Teza and are licensed CC BY 4.0. If you reuse something here, the typefaces\nand software above belong to the people named above, under their own terms, not under mine.",
+   "data": {
+    "description": "The typefaces, software and marks this site borrows, and who made them."
+   },
+   "lang": "en",
+   "slug": "credits",
+   "title": "Credits",
+   "url": "/general/credits/"
+  },
+  "published_at": "2026-12-02 19:36:59.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "tiiyfa08t3ouoxc",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "mahidol",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "mahidol-employment",
+     "document_path": "/general/documents/4ad88c41e7c43a11d646f51448fbe218.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "en",
+   "slug": "mahidol-employment",
+   "title": "Certificate of Employment, Ramathibodi Hospital",
+   "url": "/general/mahidol-employment/"
+  },
+  "published_at": "2026-12-02 19:36:59.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "063xkupwz714v4n",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "mahidol",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "mahidol-employment",
+     "document_path": "/general/documents/4ad88c41e7c43a11d646f51448fbe218.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "mm",
+   "slug": "mahidol-employment",
+   "title": "Ramathibodi Hospital က employment certificate",
+   "url": "/mm/general/mahidol-employment/"
+  },
+  "published_at": "2026-12-02 19:37:00.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "8tsbpkwoj11ez85",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "mahidol",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "msc-transcript",
+     "document_path": "/general/documents/d6e5609a2d5acdbcd5627a56cdb2ea50.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "en",
+   "slug": "msc-transcript",
+   "title": "Master of Science in Data Science for Healthcare",
+   "url": "/general/msc-transcript/"
+  },
+  "published_at": "2026-12-02 19:37:00.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "1w7t4q7lkpqwxq0",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "mahidol",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "msc-transcript",
+     "document_path": "/general/documents/d6e5609a2d5acdbcd5627a56cdb2ea50.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "mm",
+   "slug": "msc-transcript",
+   "title": "ကျန်းမာရေးဆိုင်ရာ ဒေတာသိပ္ပံ မဟာဘွဲ့",
+   "url": "/mm/general/msc-transcript/"
+  },
+  "published_at": "2026-12-02 19:37:00.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "baztit0hw7qmotd",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "udmy",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "udmy-service",
+     "document_path": "/general/documents/f352169ae815889e3481d279c88d2f66.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "en",
+   "slug": "udmy-service",
+   "title": "Certificate of Service, University of Dental Medicine, Yangon",
+   "url": "/general/udmy-service/"
+  },
+  "published_at": "2026-12-02 19:37:00.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "p8i07alqhfgicox",
+  "published": {
+   "body": "",
+   "data": {
+    "institution": "udmy",
+    "layout": "protected-document",
+    "private": true,
+    "protected_document": {
+     "accepted_public_disclosure": true,
+     "document_id": "udmy-service",
+     "document_path": "/general/documents/f352169ae815889e3481d279c88d2f66.pdf",
+     "password_hash": "5ac8f514e5ab509ea915cb1aebd34335f29c06a4e35b68221fb2aaa9f0d37c0c",
+     "salt": "Pyinmana-"
+    }
+   },
+   "lang": "mm",
+   "slug": "udmy-service",
+   "title": "University of Dental Medicine, Yangon က service certificate",
+   "url": "/mm/general/udmy-service/"
+  },
+  "published_at": "2026-12-02 19:37:00.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "e35wttlno1a01g6",
+  "published": {
+   "body": "",
+   "data": {
+    "cascade": [
+     {
+      "build": {
+       "publishResources": false
+      },
+      "target": {
+       "description": "Notes on health data work: methods that did not survive contact with real records, talks given, and things learned late.",
+       "kind": "page",
+       "path": "/posts/**"
+      }
+     }
+    ]
+   },
+   "lang": "en",
+   "slug": "posts",
+   "title": "Posts",
+   "url": "/posts/"
+  },
+  "published_at": "2026-12-02 19:37:00.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "r8h9j5p6x9dg9n7",
+  "published": {
+   "body": "",
+   "data": {
+    "cascade": [
+     {
+      "build": {
+       "list": "always",
+       "render": "never"
+      },
+      "target": {
+       "kind": "page",
+       "path": "/works/conference/**"
+      }
+     },
+     {
+      "build": {
+       "list": "always",
+       "render": "never"
+      },
+      "target": {
+       "kind": "page",
+       "path": "/works/report/**"
+      }
+     },
+     {
+      "layout": "work",
+      "target": {
+       "kind": "page",
+       "path": "/works/**"
+      }
+     }
+    ],
+    "description": "Complete record of published papers, conference work and dissertations on real-world evidence and clinical prediction.",
+    "layout": "works"
+   },
+   "lang": "en",
+   "slug": "works",
+   "title": "Works",
+   "url": "/works/"
+  },
+  "published_at": "2026-12-02 19:37:00.000Z"
+ },
+ {
+  "collectionId": "pbc_3945946014",
+  "collectionName": "pages",
+  "id": "nnwln4mtcuwth4m",
+  "published": {
+   "body": "",
+   "data": {
+    "description": "ထုတ်ဝေခဲ့တဲ့ စာတမ်းတွေ၊ conference တွေနဲ့ dissertation တွေရဲ့ မှတ်တမ်းအပြည့်အစုံ။",
+    "layout": "works"
+   },
+   "lang": "mm",
+   "slug": "works",
+   "title": "Works",
+   "url": "/mm/works/"
+  },
+  "published_at": "2026-12-02 19:37:01.000Z"
+ }
+]

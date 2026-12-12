@@ -1,0 +1,37 @@
+---
+/**
+ * /general/ template (Task 8; localisation S5): the index of files kept for people who were
+ * sent a link. noindex. Routes: pages/general/index.astro, pages/[locale]/general/index.astro.
+ * Lists the language's protected documents; the files (CV PDFs, contact card) are English.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/page/PageHead.astro";
+import "../../components/page/prose.css";
+import type { Site } from "../../lib/pb";
+import { t } from "../../i18n/catalog";
+import type { Language } from "../../i18n/languages";
+import { pageVersions, twinUrl } from "../../i18n/versions";
+
+interface Props { lang: Language; site: Site }
+const { lang, site } = Astro.props;
+const page = site.pages.find((p) => p.url === twinUrl("/general/", lang));
+const docs = site.pages.filter((p) => p.lang === lang.id && p.data?.layout === "protected-document");
+const title = page?.title || t(lang, "general.title");
+---
+<Base title={title} lang={lang.hreflang} noindex versions={pageVersions(site, "/general/")}>
+  <PageHead title={title} intro={t(lang, "general.intro")} />
+  <div class="prose">
+    <h2>{t(lang, "general.documents")}</h2>
+    <p>{t(lang, "general.documents_note")}</p>
+    <ul>{docs.map((d) => <li><a href={d.url}>{d.title}</a></li>)}</ul>
+    <h2>{t(lang, "general.files")}</h2>
+    <ul>
+      <li><a href="/general/cv/cv_htunteza.pdf">{t(lang, "general.cv_full")}</a></li>
+      <li><a href="/general/cv_short/cv_short_htunteza.pdf">{t(lang, "general.cv_short")}</a></li>
+      <li><a href="/general/cv/cv_htunteza.md">{t(lang, "general.cv_md")}</a></li>
+      <li><a href="/general/hteza.vcf">{t(lang, "general.vcard")}</a></li>
+    </ul>
+    <h2>{t(lang, "general.this_site")}</h2>
+    <ul><li><a href="/general/credits/">{t(lang, "footer.credits")}</a></li></ul>
+  </div>
+</Base>

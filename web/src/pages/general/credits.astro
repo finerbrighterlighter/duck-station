@@ -1,0 +1,41 @@
+---
+/**
+ * /general/credits/ (Task 8): what the site borrows. Body in Markdown.
+ * Duck (owner, 2026-12-05): one scroll duck beside the text, like the About timeline panel.
+ * Desktop: a sticky right column; the duck starts as the blueprint (parts apart, lines only)
+ * and builds into the finished duck as the page scrolls (scroll(root)). Phones and tablets: no
+ * side column, so the duck sits after the text and builds as it comes into view (view()).
+ * No scroll-driven animation support, reduced motion or print: the finished duck, still.
+ * The bar carries `web-builder`; no duck in the page head.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/page/PageHead.astro";
+import ScrollDuck from "../../components/page/ScrollDuck.astro";
+import "../../components/page/prose.css";
+import { loadAll } from "../../lib/pb";
+import { renderMarkdown } from "../../lib/render-md";
+
+const site = await loadAll();
+const page = site.pages.find((p) => p.url === "/general/credits/");
+if (!page) throw new Error("pages: no record for /general/credits/");
+const html = await renderMarkdown(page.body);
+---
+<Base title={page.title} description={page.data?.description} lang="en">
+  <PageHead title={page.title} intro={page.data?.description} />
+  <div class="credits">
+    <article class="prose" set:html={html} />
+    <aside class="credits-duck"><ScrollDuck timeline="root" lines="var(--navy)" /></aside>
+  </div>
+</Base>
+
+<style>
+  .credits-duck { width: 200px; margin: 0 auto 48px; }
+  @media (min-width: 1081px) {
+    .credits { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); align-items: start; }
+    .credits-duck { position: sticky; top: 96px; justify-self: center; width: min(340px, 80%); margin: 48px 0 0; }
+  }
+  /* phones and tablets: after the text, the duck builds as it comes into view */
+  @media (max-width: 1080px) {
+    .credits-duck :global(.dk-root) { animation-timeline: view(); animation-range: cover 0% cover 25%; }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+/**
+ * Countdown tile (tile templates step 5, decision R2-Q7; sizes small, wide): whole days to a date
+ * on a split-flap number. lib/tile-options.ts countdownModel. Settings:
+ *   date        YYYY-MM-DD (no date: "No date yet.")
+ *   today       the text on the day (default "TODAY")
+ *   after       "text" (default: after_text, default "ARRIVED") | "date" (18 JAN 2027) |
+ *               "count" (Day N, 2026-12-05: count_text "DAY {n}", the day itself is day 1; count_sub the
+ *               line under it, count_label the label after the day; tiles-runtime.js fills {n}, and
+ *               /js/day-tiles.js swaps the line and the label on a page built before the day)
+ *               | "hide"
+ *               (lib/tiles.ts untilOf makes the next midnight UTC the tile's show_until, so its
+ *               successor, else its "When it ends" choice, takes the place, at the build and in the browser)
+ *   label       overrides "Days to go" (the i18n label on /mm/)
+ *   live_dot    the red dot, on the day itself only (decisions "Red dot"; LiveDot.astro)
+ * Days count from the UTC date, as the Next stop countdown. tiles-runtime.js turns the count over
+ * without a rebuild (data-days, data-today, data-after; data-days-sub for the line under it).
+ */
+import { countdownModel, pageLabel } from "../../lib/tile-options";
+import SplitFlap from "../board/SplitFlap.astro";
+import LiveDot from "./LiveDot.astro";
+import PageScript from "./PageScript.astro";
+import { t } from "../../i18n/catalog";
+type Props = TileProps<"Countdown">;
+const { tile, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const c = countdownModel(tile.settings, now, lang, pageLabel(tile, lang));
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+---
+<InlineCss type="Countdown" />
+<span class="k" data-up-label={c.countLabel && c.state !== "after" ? c.countLabel : undefined}><LiveDot tile={tile} lang={lang} />{c.label}</span>
+{c.state === "none"
+  ? <span class="cd-none">{t(lang, "countdown.none")}</span>
+  : <SplitFlap value={c.value} max={12} size={tile.size === "small" ? "l" : "xl"}
+      attrs={{ "data-days": c.date, "data-today": c.today, "data-after": c.after }} />}
+{c.state === "before" && <span class="status cd-sub" data-days-sub>{c.sub}</span>}
+{c.state !== "none" && c.countSub && <span class="status cd-sub" data-up hidden={c.state === "after" ? undefined : true}>{c.countSub}</span>}
+{c.state !== "none" && c.state !== "after" && (c.countSub || c.countLabel) && <PageScript src="/js/day-tiles.js" />}

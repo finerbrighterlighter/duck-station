@@ -1,0 +1,23 @@
+---
+/**
+ * Citations by year tile (plan docs/plans/done/2026-12-05-hugo-tiles.md H17; sizes wide, large): a
+ * lollipop per year from openalex.json `years_all` (citations by the citing work's year, the rule
+ * of the Glance research widget). Hugo reference: index.html #cite-years, static/js/openalex.js.
+ * Settings: span 5 | 8 (default) | all (a wide tile shows at most 8); href as the Cited by tile
+ * (empty: the OpenAlex author page). The build draws it; counts change on each publish.
+ */
+import { citeYearsHtml, citeYearsModel } from "../../lib/hugo-tiles";
+import { readOpenalex } from "../../lib/build-feeds";
+import { openalexAuthor } from "../../lib/works";
+import { citedLink, labelOf, optionOf } from "../../lib/tile-options";
+import { existsIn } from "../../i18n/versions";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"CiteYears">;
+const { tile, site, lang } = Astro.props;
+const year = (process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date()).getUTCFullYear();
+const m = citeYearsModel(readOpenalex(), String(optionOf("CiteYears", tile.settings, "span")), year);
+const link = citedLink(tile.settings, await openalexAuthor(site), lang, existsIn(site, lang));
+const html = citeYearsHtml(m, { label: labelOf(tile, lang), href: link.href, external: link.external, dest: link.dest, lang });
+---
+<InlineCss type="CiteYears" /><Fragment set:html={html} />

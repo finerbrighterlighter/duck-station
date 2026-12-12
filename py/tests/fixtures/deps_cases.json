@@ -1,0 +1,179 @@
+{
+  "about": "Shared cases for py/htb/publish/deps.py and admin/src/screens/Publish/deps.ts. Each case lists pending records; closure, dependents and refusals give input ids and the expected sorted output. A record with pending=false is published with no change and never counts.",
+  "cases": [
+    {
+      "name": "tile needs its Draft successor",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tA", "type": "Clock", "successor": "tS", "pending": true, "published": {"type": "Clock"}}},
+        {"coll": "tiles", "rec": {"id": "tS", "type": "Duck", "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["tA"], "expect": ["tA", "tS"]},
+      "dependents": {"ids": ["tS"], "expect": ["tA", "tS"]}
+    },
+    {
+      "name": "a Saved or unchanged successor is not needed",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tA", "type": "Clock", "successor": "tS", "pending": true, "published": {"type": "Clock"}}},
+        {"coll": "tiles", "rec": {"id": "tS", "type": "Duck", "pending": true, "published": {"type": "Duck"}}},
+        {"coll": "tiles", "rec": {"id": "tB", "type": "Clock", "successor": "tP", "pending": true, "published": null}},
+        {"coll": "tiles", "rec": {"id": "tP", "type": "Duck", "pending": false, "published": {"type": "Duck"}}}
+      ],
+      "closure": {"ids": ["tA", "tB"], "expect": ["tA", "tB"]},
+      "dependents": {"ids": ["tS"], "expect": ["tS"]}
+    },
+    {
+      "name": "FeaturedPaper tile needs its Draft work",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tF", "type": "FeaturedPaper", "settings": {"work": "w1"}, "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w1", "url": "/works/journal/x/", "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w2", "url": "/works/journal/y/", "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["tF"], "expect": ["tF", "w1"]},
+      "dependents": {"ids": ["w1"], "expect": ["tF", "w1"]}
+    },
+    {
+      "name": "old Works tile with settings.work counts as a FeaturedPaper",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tL", "type": "Works", "settings": {"work": "w1"}, "pending": true, "published": {"type": "Works"}}},
+        {"coll": "works", "rec": {"id": "w1", "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["tL"], "expect": ["tL", "w1"]},
+      "dependents": {"ids": ["w1"], "expect": ["tL", "w1"]}
+    },
+    {
+      "name": "FeaturedPaper with a Saved work needs nothing",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tF", "type": "FeaturedPaper", "settings": {"work": "w1"}, "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w1", "pending": true, "published": {"title": "old"}}}
+      ],
+      "closure": {"ids": ["tF"], "expect": ["tF"]},
+      "dependents": {"ids": ["w1"], "expect": ["w1"]}
+    },
+    {
+      "name": "FeaturedPaper needs its Removing work; removing the work alone is refused",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tF", "type": "FeaturedPaper", "settings": {"work": "w1"}, "pending": true, "published": {"type": "FeaturedPaper"}}},
+        {"coll": "works", "rec": {"id": "w1", "pending": true, "unpublish": true, "published": {"title": "x"}}}
+      ],
+      "closure": {"ids": ["tF"], "expect": ["tF", "w1"]},
+      "dependents": {"ids": ["w1"], "expect": ["tF", "w1"]},
+      "refusals": {"ids": ["w1"], "expect": [["w1", ["tF"]]]}
+    },
+    {
+      "name": "work needs its Draft or Saved PDF file record",
+      "records": [
+        {"coll": "works", "rec": {"id": "w1", "pdf_path": "/docs/a.pdf", "pending": true, "published": {"pdf_path": ""}}},
+        {"coll": "files", "rec": {"id": "f1", "path": "/docs/a.pdf", "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w2", "pdf_path": "/docs/b.pdf", "pending": true, "published": null}},
+        {"coll": "files", "rec": {"id": "f2", "path": "/docs/b.pdf", "pending": true, "published": {"path": "/docs/b.pdf"}}},
+        {"coll": "works", "rec": {"id": "w3", "pdf_path": "/docs/c.pdf", "pending": true, "published": null}},
+        {"coll": "files", "rec": {"id": "f3", "path": "/docs/c.pdf", "pending": false, "published": {"path": "/docs/c.pdf"}}}
+      ],
+      "closure": {"ids": ["w1", "w2", "w3"], "expect": ["f1", "f2", "w1", "w2", "w3"]},
+      "dependents": {"ids": ["f1"], "expect": ["f1", "w1"]}
+    },
+    {
+      "name": "work needs a Draft researcher author",
+      "records": [
+        {"coll": "works", "rec": {"id": "w1", "authors": [{"person": "ann", "affiliations": [], "highlight": false}, {"person": "me", "affiliations": [], "highlight": true}], "pending": true, "published": null}},
+        {"coll": "researchers", "rec": {"id": "r1", "key": "ann", "affiliations": [], "pending": true, "published": null}},
+        {"coll": "researchers", "rec": {"id": "r2", "key": "bob", "affiliations": [], "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["w1"], "expect": ["r1", "w1"]},
+      "dependents": {"ids": ["r1", "r2"], "expect": ["r1", "r2", "w1"]}
+    },
+    {
+      "name": "work needs a researcher edit that added an affiliation key it uses",
+      "records": [
+        {"coll": "works", "rec": {"id": "w1", "authors": [{"person": "ann", "affiliations": ["chula"], "highlight": false}], "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w2", "authors": [{"person": "ann", "affiliations": ["rama"], "highlight": false}], "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w3", "authors": [{"id": "ann", "highlight": false}], "pending": true, "published": null}},
+        {"coll": "researchers", "rec": {"id": "r1", "key": "ann", "affiliations": [{"key": "rama", "text": "Rama"}, {"key": "chula", "text": "Chula"}], "pending": true, "published": {"key": "ann", "affiliations": [{"key": "rama", "text": "Rama"}]}}}
+      ],
+      "closure": {"ids": ["w1", "w2", "w3"], "expect": ["r1", "w1", "w2", "w3"]},
+      "dependents": {"ids": ["r1"], "expect": ["r1", "w1", "w3"]}
+    },
+    {
+      "name": "post needs its Draft translation_of post",
+      "records": [
+        {"coll": "posts", "rec": {"id": "pMM", "url": "/mm/posts/x/", "translation_of": "pEN", "pending": true, "published": null}},
+        {"coll": "posts", "rec": {"id": "pEN", "url": "/posts/x/", "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["pMM"], "expect": ["pEN", "pMM"]},
+      "dependents": {"ids": ["pEN"], "expect": ["pEN", "pMM"]}
+    },
+    {
+      "name": "a changed url and its redirect travel together",
+      "records": [
+        {"coll": "posts", "rec": {"id": "p1", "url": "/posts/new/", "pending": true, "published": {"url": "/posts/old/"}}},
+        {"coll": "redirects", "rec": {"id": "d1", "from": "/posts/old/", "to": "/posts/new/", "code": 301, "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w1", "url": "/works/journal/b/", "pending": true, "published": {"url": "/works/journal/a/"}}},
+        {"coll": "redirects", "rec": {"id": "d2", "from": "/works/journal/a/", "to": "/works/journal/b/", "code": 301, "pending": true, "published": {"from": "/works/journal/a/", "to": "/works/journal/c/"}}},
+        {"coll": "redirects", "rec": {"id": "d3", "from": "/other/", "to": "/", "code": 301, "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["d1", "w1"], "expect": ["d1", "d2", "p1", "w1"]},
+      "dependents": {"ids": ["p1"], "expect": ["d1", "p1"]}
+    },
+    {
+      "name": "removing a researcher still used by a pending work is refused",
+      "records": [
+        {"coll": "researchers", "rec": {"id": "r1", "key": "bob", "pending": true, "unpublish": true, "published": {"key": "bob"}}},
+        {"coll": "works", "rec": {"id": "w1", "authors": [{"person": "bob", "affiliations": [], "highlight": false}], "pending": true, "published": {"title": "x"}}},
+        {"coll": "works", "rec": {"id": "w2", "authors": [{"person": "bob", "affiliations": [], "highlight": false}], "pending": true, "unpublish": true, "published": {"title": "y"}}}
+      ],
+      "closure": {"ids": ["r1"], "expect": ["r1"]},
+      "refusals": {"ids": ["r1"], "expect": [["r1", ["w1"]]]}
+    },
+    {
+      "name": "removing a tile, a work or a post still referenced: refused unless the referrers come along",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tOld", "type": "Clock", "pending": true, "unpublish": true, "published": {"type": "Clock"}}},
+        {"coll": "tiles", "rec": {"id": "tU", "type": "Duck", "successor": "tOld", "pending": true, "published": {"type": "Duck"}}},
+        {"coll": "posts", "rec": {"id": "pEN", "pending": true, "unpublish": true, "published": {"url": "/posts/x/"}}},
+        {"coll": "posts", "rec": {"id": "pMM", "translation_of": "pEN", "pending": true, "published": {"url": "/mm/posts/x/"}}}
+      ],
+      "closure": {"ids": ["tOld", "pEN"], "expect": ["pEN", "tOld"]},
+      "refusals": {"ids": ["pEN", "tOld"], "expect": [["pEN", ["pMM"]], ["tOld", ["tU"]]]}
+    },
+    {
+      "name": "referrers in the same publish: nothing refused",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tOld", "type": "Clock", "pending": true, "unpublish": true, "published": {"type": "Clock"}}},
+        {"coll": "tiles", "rec": {"id": "tU", "type": "Duck", "successor": "tOld", "pending": true, "published": {"type": "Duck"}}}
+      ],
+      "refusals": {"ids": ["tOld", "tU"], "expect": []}
+    },
+    {
+      "name": "needs are followed transitively",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tF", "type": "FeaturedPaper", "settings": {"work": "w1"}, "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "w1", "authors": [{"person": "ann", "affiliations": [], "highlight": false}], "pending": true, "published": null}},
+        {"coll": "researchers", "rec": {"id": "r1", "key": "ann", "pending": true, "published": null}},
+        {"coll": "tiles", "rec": {"id": "tX", "type": "Clock", "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["tF"], "expect": ["r1", "tF", "w1"]},
+      "dependents": {"ids": ["r1"], "expect": ["r1", "tF", "w1"]}
+    },
+    {
+      "name": "v3: a Photo tile needs its Draft image file; a Removing file is not added",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tP", "type": "MyPhoto", "settings": {"src": "/docs/home/me.webp"}, "pending": true, "published": null}},
+        {"coll": "files", "rec": {"id": "fM", "path": "/docs/home/me.webp", "pending": true, "published": null}},
+        {"coll": "tiles", "rec": {"id": "tQ", "type": "MyPhoto", "settings": {"src": "/docs/home/old.webp"}, "pending": true, "published": {"type": "MyPhoto"}}},
+        {"coll": "files", "rec": {"id": "fO", "path": "/docs/home/old.webp", "pending": true, "unpublish": true, "published": {"path": "/docs/home/old.webp"}}}
+      ],
+      "closure": {"ids": ["tP", "tQ"], "expect": ["fM", "tP", "tQ"]},
+      "dependents": {"ids": ["fM"], "expect": ["fM", "tP"]}
+    },
+    {
+      "name": "v3: a Text tile with the works feed needs its Draft featured work; without the feed it does not",
+      "records": [
+        {"coll": "tiles", "rec": {"id": "tT", "type": "Text", "settings": {"feed": "works", "work": "wD"}, "pending": true, "published": null}},
+        {"coll": "works", "rec": {"id": "wD", "pending": true, "published": null}},
+        {"coll": "tiles", "rec": {"id": "tU", "type": "Text", "settings": {"work": "wD"}, "pending": true, "published": null}}
+      ],
+      "closure": {"ids": ["tT", "tU"], "expect": ["tT", "tU", "wD"]},
+      "dependents": {"ids": ["wD"], "expect": ["tT", "wD"]}
+    }
+  ]
+}

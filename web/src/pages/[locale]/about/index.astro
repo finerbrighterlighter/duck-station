@@ -1,0 +1,15 @@
+---
+/** /<prefix>/about/ in every enabled language that has it (i18n/routes.ts); template about/index.astro (localisation S5). */
+import Page from "../../../templates/about/index.astro";
+import { loadAll } from "../../../lib/pb";
+import { routesFor } from "../../../i18n/routes";
+import type { Language } from "../../../i18n/languages";
+
+export async function getStaticPaths() {
+  return routesFor(await loadAll(), "/about/");
+}
+
+const site = await loadAll();
+const { language } = Astro.props as { language: Language };
+---
+<Page lang={language} site={site} />
