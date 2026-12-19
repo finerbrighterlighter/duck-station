@@ -1,0 +1,13 @@
+---
+/**
+ * One JSON-LD data block (lib/jsonld.ts). Pages put it in Base's head slot:
+ *   <JsonLd slot="head" data={blogPostingLd(post, site)} />
+ * CSP: a data block (type application/ld+json) is not a script the browser runs, so
+ * script-src does not apply to it (checked in Chromium, decisions.md "JSON-LD").
+ */
+import { ldJson } from "../../lib/jsonld";
+
+interface Props { data: Record<string, unknown> | Record<string, unknown>[] }
+const { data } = Astro.props;
+---
+<script is:inline type="application/ld+json" set:html={ldJson(data)} />

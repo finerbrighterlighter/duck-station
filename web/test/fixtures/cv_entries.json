@@ -1,0 +1,483 @@
+[
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "2iiiv3ef9zecha6",
+  "published": {
+   "fields": {
+    "text": "Electronic medical records"
+   },
+   "order": 0,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "zqto0ctyfsegaiz",
+  "published": {
+   "fields": {
+    "text": "Real world data"
+   },
+   "order": 1,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "968u79jso2cryb3",
+  "published": {
+   "fields": {
+    "text": "Data Observability"
+   },
+   "order": 2,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "2sseblbmni6q2b3",
+  "published": {
+   "fields": {
+    "text": "Biases inherent or introduced through data integration"
+   },
+   "order": 3,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "m3vkg4csbj82dkf",
+  "published": {
+   "fields": {
+    "text": "Imputation for missing data in real world data"
+   },
+   "order": 4,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "9fv0sb29you96jq",
+  "published": {
+   "fields": {
+    "text": "Secondary data analysis"
+   },
+   "order": 5,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "coqxkhu45d5lmww",
+  "published": {
+   "fields": {
+    "text": "Epidemiology"
+   },
+   "order": 6,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "06a6kpqzmhjgqwo",
+  "published": {
+   "fields": {
+    "text": "Risk prediction models"
+   },
+   "order": 7,
+   "section": "interests"
+  },
+  "published_at": "2026-12-02 19:36:43.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "n1bghpgv9evl4f6",
+  "published": {
+   "fields": {
+    "degree": "Data Science for Healthcare",
+    "field": "Master of Science",
+    "ranking": "QS WUR 2021 #252; by subject #142 (life sciences and medicine)",
+    "thesis": "Risk-factor based Diagnosis for Chronic Periodontitis using Machine Learning Models",
+    "time": "2019 - 2021",
+    "university": "Mahidol University, Thailand",
+    "proof": "/general/msc-transcript/",
+    "proof_label": "Transcript"
+   },
+   "order": 0,
+   "section": "education"
+  },
+  "published_at": "2026-12-02 19:36:43.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "dbi911k4b919hdi",
+  "published": {
+   "fields": {
+    "degree": "Dental Surgery",
+    "field": "6-year program",
+    "note": "General practitioner licensed in Myanmar",
+    "time": "2012 - 2019",
+    "university": "University of Dental Medicine Yangon, Myanmar"
+   },
+   "order": 1,
+   "section": "education"
+  },
+  "published_at": "2026-12-02 19:36:43.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "o8vfg7dspu886dv",
+  "published": {
+   "fields": {
+    "bullets": [
+     "Affiliated under the Data Science and Clinical Informatics division, Department of Clinical Epidemiology and Biostatistics",
+     {
+      "links": [
+       {
+        "label": "CEB Data Warehouse",
+        "url": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Overview"
+       },
+       {
+        "label": "Hypertension Cohort",
+        "url": "https://github.com/CEB-Data-Science-Clinical-Informatics/Hypertension-Cohort"
+       },
+       {
+        "label": "Dementia Cohort",
+        "url": "https://github.com/CEB-Data-Science-Clinical-Informatics/Dementia-Cohort"
+       }
+      ],
+      "text": "Build and refresh quarterly hospital EHR research cohorts for hypertension and dementia"
+     },
+     "Link national NHSO claims with PM2.5 data for a dementia study on HPC",
+     "Multidisciplinary collaborations with clinicians, surgeons, pharmacists, epidemiologists, biostatisticians, economists and data-scientists"
+    ],
+    "institution": "Mahidol University, Faculty of Medicine Ramathibodi Hospital",
+    "role": "Graduate Research Assistant",
+    "time": "2021 - Present"
+   },
+   "order": 1,
+   "section": "experience"
+  },
+  "published_at": "2026-12-02 19:36:43.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "3txrxgd3jetofnq",
+  "published": {
+   "fields": {
+    "area": "Programming and statistical software",
+    "items": [
+     "Python",
+     "R",
+     "Stata",
+     "SPSS"
+    ]
+   },
+   "order": 0,
+   "section": "skills"
+  },
+  "published_at": "2026-12-02 19:36:44.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "ttsahrpta4fc5sn",
+  "published": {
+   "fields": {
+    "area": "Methods",
+    "items": [
+     "Clinical risk prediction modelling",
+     "Machine learning",
+     "Multi-state survival analysis",
+     "Multiple imputation",
+     "External validation of prediction models"
+    ]
+   },
+   "order": 1,
+   "section": "skills"
+  },
+  "published_at": "2026-12-02 19:36:44.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "3ki544ym6x24us7",
+  "published": {
+   "fields": {
+    "area": "Data",
+    "items": [
+     "Electronic medical record extraction",
+     "Research data warehousing",
+     "Data standardization and harmonization",
+     "Real-world data cohorts"
+    ]
+   },
+   "order": 2,
+   "section": "skills"
+  },
+  "published_at": "2026-12-02 19:36:44.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "pniqvczil1x8uy1",
+  "published": {
+   "fields": {
+    "bullets": [
+     "Mentor for 2nd Runner up team alongside Dr. Michael G. Morley (Harvard Medical School)",
+     "Data engineer for the largest participating dataset comprising cohort of 100,000 subjects"
+    ],
+    "institution": "Khon Kaen University in conjunction with Massachusetts Institute of Technology (MIT) and Harvard Medical School",
+    "title": "Thailand Health AI Conference & Datathon 2023"
+   },
+   "order": 0,
+   "section": "additional"
+  },
+  "published_at": "2026-12-02 19:36:44.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "9tgfsxxjru2t0ir",
+  "published": {
+   "fields": {
+    "bullets": [
+     "Assessment of Oral Health Status in Taung-Tha Township, Myingyan District, Mandalay Division, Myanmar: A Cross-sectional Descriptive Study",
+     "Research to inform public health initiatives regarding dental health"
+    ],
+    "institution": "Department of Preventive and Community Dentistry, University of Dental Medicine Yangon",
+    "title": "Undergraduate Research Assistant"
+   },
+   "order": 1,
+   "section": "additional"
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "3bbeebubl7u4hxu",
+  "published": {
+   "fields": {
+    "institution": "Faculty of Medicine Ramathibodi Hospital, Mahidol University",
+    "title": "Scholarship for postgraduate students",
+    "year": 2019
+   },
+   "order": 0,
+   "section": "awards"
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "yk03igoyboh6ngk",
+  "published": {
+   "fields": {
+    "institution": "Faculty of Graduate Studies, Mahidol University",
+    "title": "Mahidol postgraduate scholarships for international students",
+    "year": 2019
+   },
+   "order": 1,
+   "section": "awards"
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "cigby0571a9h4m9",
+  "published": {
+   "fields": {
+    "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/HT",
+    "role": "Data Manager",
+    "tagline": "Funded by National Research Council of Thailand (NRCT)",
+    "title": "CEB Data Warehouse's Hypertension Theme"
+   },
+   "order": 0,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "nol9p8bwp7fc1j9",
+  "published": {
+   "fields": {
+    "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Dementia",
+    "role": "Data Manager",
+    "tagline": "Funded by National Research Council of Thailand (NRCT)",
+    "title": "CEB Data Warehouse's Dementia Theme"
+   },
+   "order": 1,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "5da989jefrx10r7",
+  "published": {
+   "fields": {
+    "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/multicenter/ht",
+    "role": "Data Manager",
+    "tagline": "Collaboration across Ramathibodi Hospital, Siriraj Hospital (Mahidol University), and Srinagarind Hospital (Khon Kaen University)",
+    "title": "Development of multi-center cohort for hypertensive patients"
+   },
+   "order": 2,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:48.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "lj3nd4aqsrlf26m",
+  "published": {
+   "fields": {
+    "link": null,
+    "role": "Data Manager",
+    "tagline": "Collaboration across Ramathibodi Hospital, Siriraj Hospital (Mahidol University), and Srinagarind Hospital (Khon Kaen University)",
+    "title": "Development of multi-center cohort for Dementia patients"
+   },
+   "order": 3,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:48.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "xjlgtecstdz0ovn",
+  "published": {
+   "fields": {
+    "link": null,
+    "role": "Data Manager",
+    "tagline": "Collaboration with Chulalongkorn University and the Royal College of Physicians of Thailand",
+    "title": "Association between Ambient Air Quality and Dementia in Thailand"
+   },
+   "order": 4,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:48.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "h5y3r47b5irmw54",
+  "published": {
+   "fields": {
+    "link": null,
+    "role": "Data Analyst",
+    "tagline": "Methodological research within the CEB Data Warehouse Working Group",
+    "title": "Uncertainty-aware Missing Data Imputation Methods for Real-world Data"
+   },
+   "order": 5,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:48.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "3hy48a2ukeeqlyh",
+  "published": {
+   "fields": {
+    "link": "https://web.archive.org/web/20231006064810/https://datathonthailand.org/",
+    "role": "Local Mentor",
+    "tagline": "Hosted by Khon Kaen University and MIT Critical Data",
+    "title": "Thailand Health AI Datathon 2023"
+   },
+   "order": 6,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:48.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "4lnu0ksq77xnsf5",
+  "published": {
+   "fields": {
+    "link": "https://www.rama.mahidol.ac.th/ceb/CEBdatawarehouse/Data/Surgery",
+    "role": "Data Manager",
+    "tagline": "Funded by National Research Council of Thailand (NRCT)",
+    "title": "CEB Data Warehouse's Surgery Theme"
+   },
+   "order": 7,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:49.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "sqa4cnrbusze5gz",
+  "published": {
+   "fields": {
+    "link": null,
+    "role": "Data Consultant",
+    "tagline": "No external funding",
+    "title": "Epidemiology of SARS-CoV-2 in Myanmar"
+   },
+   "order": 8,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:49.000Z"
+ },
+ {
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "id": "zwmdgnjo5sejghb",
+  "published": {
+   "fields": {
+    "link": null,
+    "role": "Principal Investigator",
+    "tagline": "Funded by the Faculty of Medicine Ramathibodi Hospital and the Faculty of Graduate Studies, Mahidol University",
+    "title": "Clinical Prediction of Chronic Periodontitis"
+   },
+   "order": 9,
+   "section": "projects"
+  },
+  "published_at": "2026-12-02 19:44:49.000Z"
+ },
+ {
+  "id": "97cb45c409bf506",
+  "collectionId": "pbc_2562838555",
+  "collectionName": "cv_entries",
+  "published": {
+   "section": "experience",
+   "order": 0,
+   "fields": {
+    "role": "PhD candidate",
+    "institution": "NTNU, Norwegian Centre for Headache Research",
+    "place": "Trondheim, Norway",
+    "time": "2027 -",
+    "summary": "Causal machine learning on registry data. Starts January 2027.",
+    "until": "2027-01-15",
+    "next": true
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ }
+]

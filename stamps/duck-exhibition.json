@@ -1,0 +1,32 @@
+{
+ "format": "stamp/1",
+ "source": "duck-exhibition",
+ "hash": "ff614f0feb9b5429",
+ "count": 19,
+ "items": {
+  "app.js": "4a6c09139d4675fb",
+  "apple-touch-icon.png": "81f9176d03a61a48",
+  "favicon-16x16.png": "dcc2b218ac670fa0",
+  "favicon-32x32.png": "114a905f7580a969",
+  "favicon.ico": "7ab335f5d25d9946",
+  "fonts/Arrows-OFL.txt": "0a9d46cf91dac6fe",
+  "fonts/Arrows.woff2": "1bbd19f0b52c0aa0",
+  "fonts/AtkinsonHyperlegibleMono-OFL.txt": "1ebb31cf7393164f",
+  "fonts/AtkinsonHyperlegibleMono.woff2": "9f4131382bb1d8af",
+  "fonts/AtkinsonHyperlegibleNext-OFL.txt": "aca6a428580965d2",
+  "fonts/AtkinsonHyperlegibleNext.woff2": "f46cf9d7703fba89",
+  "house-style/lockup/lockup-single-mono-navy.svg": "e5ab9294cd8a3c52",
+  "house-style/lockup/lockup-single-white.svg": "d0dbccd1b3504499",
+  "house-style/logo/duck-mono-navy.svg": "94abea225b12c9da",
+  "house-style/logo/duck-white.svg": "74757810259a1a15",
+  "index.html": "25e244b6e4560712",
+  "layouts.css": "da0a5f00c56501af",
+  "sounds/duck_quack.mp3": "83e3cccc91c48ad6",
+  "styles.css": "bde646e749c504b0"
+ },
+ "inputs": {},
+ "synced": {
+  "from": "~/Sandbox/duck_exhibition/dist/stamp.json",
+  "at": "2026-12-20"
+ }
+}

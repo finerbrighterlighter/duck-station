@@ -1,0 +1,11 @@
+[Unit]
+Description=duck_station now.json on oslo (holidays, daily)
+
+[Timer]
+OnCalendar=*-*-* 00:17:00 UTC
+OnBootSec=3min
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

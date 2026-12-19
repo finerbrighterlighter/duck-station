@@ -1,0 +1,46 @@
+# now.htunteza.com origin (oslo, container duck-now, 127.0.0.1:8100). Serves four public files from
+# ~/Sandbox/duck_now/public: /now.json (now.py), /openalex.json and /github.json (2026-12-05: written there
+# by the feeds collectors openalex_cache.py and github_cache.py, mode 644), and /status.json (2026-12-19: feeds status.py, the
+# public feed status: names, times and states only). Nothing else in that folder is served.
+# /board.json comes from ~/Sandbox/now_board/www (mounted read-only at /usr/share/caddy), written by now_board board.py.
+# 2026-12-20: the Cloudflare Worker now-edge (route now.htunteza.com/*, now_board cf/) serves the now_board pages and
+# sets CORS. This origin serves only the 5 data files, to the Worker. Plan: now_board docs/plans/cloudflare-edge.md.
+# Source of truth: ~/Sandbox/duck_station/ops/oslo-now/ (deploy.sh copies it to oslo ~/Sandbox/duck_now/).
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+	}
+
+	@now path /now.json /openalex.json /github.json /status.json
+	handle @now {
+		@write not method GET HEAD
+		respond @write 405 {
+			close
+		}
+		header Content-Type "application/json; charset=utf-8"
+		header Cache-Control "public, max-age=60"
+		root * /srv
+		file_server
+	}
+
+	handle /board.json {
+		@write not method GET HEAD
+		respond @write 405 {
+			close
+		}
+		header Cache-Control "public, max-age=15"
+		root * /usr/share/caddy
+		file_server
+	}
+
+	handle {
+		respond 404
+	}
+}

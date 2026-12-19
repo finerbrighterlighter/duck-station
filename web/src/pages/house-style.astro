@@ -1,0 +1,219 @@
+---
+/**
+ * /house-style/ (owner request 2026-12-07): a showcase of the owner's identity, from ~/Sandbox/house_style.
+ * One page, mostly showcase, not the full manual ("the intended user is only me"); downloads with a
+ * licence each. English only. Data: lib/house-style.ts. Files: ops/sync_house_style.py
+ * (web/public/house-style/, never edit the copies) and the kit ducks (ops/sync_ducks.py).
+ * Images below the header load lazily. Marks swap to their white files in dark mode (<picture>);
+ * the duck gallery, colour chips and mockups keep fixed light grounds, as designed.
+ * The link to the full guide shows only when HOUSE_STYLE_REPO_PUBLIC is true.
+ */
+import Base from "../layouts/Base.astro";
+import kit from "../lib/kit-ducks.json";
+import {
+  BASE, DOWNLOADS, DUCK_BUILDER, DUCK_REPO, DUCK_SCREENSAVER, HOUSE_STYLE_REPO, HOUSE_WALLPAPERS_REPO, HOUSE_STYLE_REPO_PUBLIC,
+  LICENCES, LOCKUP, MARKS, MOCKUPS, PAIRS, duckGallery,
+} from "../lib/house-style";
+import { PHONE_MEDIA } from "../lib/breakpoints";
+
+const ducks = duckGallery(kit as any);
+const kitCount = (kit as unknown[]).length;
+const f = (p: string) => BASE + p;
+const DARK = "screen and (prefers-color-scheme: dark)"; // print stays light, as dark.css
+const PHONE = PHONE_MEDIA;
+const PHONE_DARK = `screen and ${PHONE_MEDIA} and (prefers-color-scheme: dark)`;
+---
+<Base title="House style" lang="en"
+  description="The identity of Htun Teza: the marks, the ducks, colour, type, and the files to download.">
+  <header class="hs-head" data-head="white">
+    <h1>House style</h1>
+    <picture class="hs-lockup">
+      <source media={PHONE_DARK} srcset={f(LOCKUP.stacked.dark)} width={LOCKUP.stacked.w} height={LOCKUP.stacked.h} />
+      <source media={PHONE} srcset={f(LOCKUP.stacked.light)} width={LOCKUP.stacked.w} height={LOCKUP.stacked.h} />
+      <source media={DARK} srcset={f(LOCKUP.single.dark)} />
+      <img src={f(LOCKUP.single.light)} alt={LOCKUP.alt} width={LOCKUP.single.w} height={LOCKUP.single.h} />
+    </picture>
+    <p class="intro">The marks, colours and type of Htun Teza. The intended user is me. You may look.</p>
+  </header>
+
+  <div class="hs">
+    <section aria-labelledby="hs-marks">
+      <h2 id="hs-marks">The marks</h2>
+      <p class="lede">Three professional marks and one personal mark. The name always shows on professional work.</p>
+      <ul class="marks">
+        {MARKS.map((m) => (
+          <li>
+            <div class="mark-img">
+              <picture class:list={{ scr: m.dark !== m.light }}>
+                {m.dark !== m.light && <source media={DARK} srcset={f(m.dark)} />}
+                <img src={f(m.light)} alt={m.alt} width={m.w} height={m.h} />
+              </picture>
+              {/* paper: the navy file on the light card. Chromium can print the screen's dark source, so print shows this copy */}
+              {m.dark !== m.light && <img class="prt" src={f(m.light)} alt={m.alt} width={m.w} height={m.h} />}
+            </div>
+            <h3>{m.name}</h3>
+            <p>{m.use}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="hs-ducks">
+      <h2 id="hs-ducks">The ducks</h2>
+      <p class="lede">The mascot is the personal mark. It goes on personal pages and side-project READMEs, never on professional work. The kit has {kitCount} ducks. These are some of them.</p>
+      <ul class="ducks">
+        {ducks.map((d) => (
+          <li><img src={d.src} alt={d.alt} width="512" height="512" loading="lazy" /><span>{d.label}</span></li>
+        ))}
+      </ul>
+      <ul class="links">
+        <li><a href={DUCK_BUILDER}>Duck builder</a></li>
+        <li><a href={DUCK_SCREENSAVER}>Duck screensaver</a></li>
+        <li><a href={DUCK_REPO}>duck-mascot on GitHub</a></li>
+      </ul>
+      <p class="credit">Duck mascot by Htun Teza, <a href={LICENCES.ccby.href}>CC BY 4.0</a>.</p>
+    </section>
+
+    <section aria-labelledby="hs-colour">
+      <h2 id="hs-colour">Colour</h2>
+      <p class="lede">Navy is the main colour. Red and yellow are grounds only. The marks are navy, white or black.</p>
+      <img class="cards" src={f("guide/colour-cards.svg")} width="920" height="660" loading="lazy"
+        alt="Colour cards: navy #00205B, red #BA0C2F, yellow #FFDC00, dark #0B0E14, white and black, with RGB, CMYK and Pantone values" />
+      <table class="pairs">
+        <caption>Mark on ground</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col">Contrast</th><th scope="col">Allowed</th></tr></thead>
+        <tbody>
+          {PAIRS.map((p) => (
+            <tr>
+              <th scope="row"><span class="chip" style={`--fg:${p.fg};--bg:${p.bg}`} aria-hidden="true"></span>{p.mark} on {p.ground}</th>
+              <td>{p.ratio}</td>
+              <td>{p.ok ? "Yes" : "No"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="hs-type">
+      <h2 id="hs-type">Type</h2>
+      <dl class="type">
+        <div>
+          <dt>All text: Atkinson Hyperlegible Next</dt>
+          <dd class="sample" lang="en">Registry cohort 2027: Il1 0O</dd>
+          <dd>The Braille Institute made it for low-vision readers. I, l and 1 differ, and so do 0 and O. Fallback: Verdana.</dd>
+        </div>
+        <div>
+          <dt>The marks: Zen Maru Gothic</dt>
+          <dd>Bold and Black, converted to outlines. The mark files need no font. Never type the name to imitate the mark.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="hs-use">
+      <h2 id="hs-use">In use</h2>
+      <ul class="mocks">
+        {MOCKUPS.map((m) => (
+          <li class:list={{ tall: m.h > m.w }}>
+            <figure><img src={f(m.file)} alt={m.alt} width={m.w} height={m.h} loading="lazy" /><figcaption>{m.caption}</figcaption></figure>
+          </li>
+        ))}
+      </ul>
+      <ul class="links">
+        <li><a href={HOUSE_WALLPAPERS_REPO}>Wallpapers: house-wallpapers on GitHub</a></li>
+      </ul>
+      <p class="credit">Desktop and phone wallpapers made from the marks, for your own screens.</p>
+    </section>
+
+    <section aria-labelledby="hs-dl">
+      <h2 id="hs-dl">Downloads</h2>
+      <table class="dl" aria-labelledby="hs-dl">
+        <thead><tr><th scope="col">Mark</th><th scope="col">Files</th><th scope="col">Licence</th></tr></thead>
+        <tbody>
+          {DOWNLOADS.map((d) => (
+            <tr>
+              <th scope="row">{d.name}</th>
+              <td><ul>{d.files.map(([label, p]) => <li><a href={f(p)} download>{label}</a></li>)}</ul></td>
+              <td>{LICENCES[d.licence].href ? <a href={LICENCES[d.licence].href}>{LICENCES[d.licence].label}</a> : LICENCES[d.licence].label}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="credit">All rights reserved means: no licence to copy, change or share the mark. Ask first.</p>
+    </section>
+
+    <p class="close">{HOUSE_STYLE_REPO_PUBLIC
+      ? <Fragment>The full guide, with the rules for each mark: <a href={HOUSE_STYLE_REPO}>house-style on GitHub</a>.</Fragment>
+      : "The full guide, with the rules for each mark, is not public yet."}</p>
+  </div>
+</Base>
+
+<style>
+  .hs-head { background: var(--head-bg); color: var(--head-fg); padding: 48px var(--pad-r) 40px var(--pad-l); }
+  .hs-head h1 { font-size: var(--step-3); }
+  .hs-lockup img { display: block; width: min(100%, 720px); height: auto; margin-top: 28px; }
+  .intro { margin-top: 24px; max-width: 60ch; font-size: var(--step-1); color: var(--ink); }
+
+  .hs { padding: 8px var(--pad-r) 64px var(--pad-l); max-width: 1280px; }
+  .hs section { margin-top: 48px; }
+  .hs h2 { font-size: var(--step-2); color: var(--navy);
+    text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .hs h3 { font-size: var(--step-0); color: var(--navy); margin-top: 14px; }
+  .lede { margin-top: 16px; max-width: 68ch; }
+  .hs ul { list-style: none; }
+  .hs img { display: block; height: auto; max-width: 100%; }
+
+  .marks, .ducks, .mocks { display: grid; gap: 4px; margin-top: 24px; }
+  .marks { grid-template-columns: repeat(auto-fill, minmax(min(220px, 40vw), 1fr)); }
+  .marks li { background: var(--grey); padding: 20px; }
+  .mark-img { height: clamp(80px, 22vw, 120px); display: grid; place-items: center; }
+  .mark-img picture { display: contents; }
+  .mark-img .prt { display: none; }
+  @media print { .mark-img .scr { display: none; } .mark-img .prt { display: block; } }
+  .hs .mark-img img { max-width: 100%; max-height: clamp(80px, 22vw, 120px); width: auto; height: auto; }
+  .marks p { margin-top: 6px; font-size: var(--step--1); }
+
+  /* fixed light ground: the kit ducks are drawn for light grounds (the kit's night duck is the dark one) */
+  .ducks { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 960px; }
+  /* transparent cells: the ducks sit on the page itself (owner 2026-12-07); the names follow the theme */
+  .ducks li { padding: 12px 12px 10px; text-align: center; font-size: var(--step--1); }
+  /* the blueprint duck is navy lines: on the dark page it takes the yellow-line render */
+  @media (prefers-color-scheme: dark) { .ducks img[src="/ducks/blueprint/duck.svg"] { content: url(/ducks/blueprint-yellow/duck.svg); } }
+  .ducks img { width: 100%; }
+  .ducks span { display: block; margin-top: 4px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-weight: 700; }
+  .credit { margin-top: 12px; font-size: var(--step--1); color: var(--muted); }
+
+  .cards { margin-top: 24px; width: min(100%, 920px); }
+  table { border-collapse: collapse; margin-top: 24px; width: 100%; max-width: 640px; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 8px; text-align: left; vertical-align: top; }
+  thead th { font-size: var(--step--1); color: var(--muted); }
+  /* a swatch, not text: the forbidden pairs fail contrast on purpose, so the mark is a bar */
+  .chip { display: inline-grid; place-items: center; width: 40px; height: 28px; margin-right: 12px;
+    vertical-align: middle; background: var(--bg); outline: 1px solid var(--rule); }
+  .chip::before { content: ""; width: 22px; height: 8px; background: var(--fg); }
+
+  .type { margin-top: 24px; display: grid; gap: 28px; max-width: 68ch; }
+  .type dt { font-weight: 700; color: var(--navy); }
+  .type dd { margin-top: 6px; }
+  .sample { font-size: var(--step-4); line-height: 1.2; color: var(--navy); overflow-wrap: anywhere; }
+
+  .mocks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .mocks li.tall { grid-row: span 2; }
+  .mocks figcaption { margin-top: 8px; font-size: var(--step--1); color: var(--muted); }
+
+  .dl { max-width: 880px; }
+  .dl ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .close { margin-top: 48px; max-width: 68ch; }
+
+  @media (max-width: 760px) {
+    .hs-head { padding: 28px 18px 24px; }
+    .hs-lockup img { width: min(100%, 420px); }
+    .hs { padding: 0 18px 40px; }
+    .hs section { margin-top: 36px; }
+    .ducks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mocks { grid-template-columns: minmax(0, 1fr); }
+    .mocks li.tall { grid-row: auto; }
+    .dl th, .dl td { padding: 8px 4px; }
+  }
+</style>

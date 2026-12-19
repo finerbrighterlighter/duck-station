@@ -1,0 +1,28 @@
+{
+  "about": "Shared cases for the Text tile links: web/src/lib/text-tile.ts (textHref, textHrefError) and py/htb/cli/tiles.py (text_href, text_href_error) with pb migration 1700000020_text_links.js. web/test/text-links.test.ts and py/tests/test_text_links.py run this file. allowed: [input, the href written]; refused: inputs that give no href and an error; migration: tile settings before and after (link_on title or text moves href to title_href or text_href).",
+  "allowed": [
+    ["/about/", "/about/"],
+    ["https://example.org/a?b=1#c", "https://example.org/a?b=1#c"],
+    ["mailto:you@example.com", "mailto:you@example.com"],
+    ["mailto:you@example.com?subject=Hello there", "mailto:you@example.com?subject=Hello%20there"],
+    ["MAILTO:you@example.com?subject=Hello there", "mailto:you@example.com?subject=Hello%20there"],
+    ["tel:+66 2 201 0833", "tel:+6622010833"],
+    ["tel:+66-2-201-0833", "tel:+66-2-201-0833"]
+  ],
+  "refused": [
+    "http://example.org/", "javascript:alert(1)", "JaVaScRiPt:x", "data:text/html,x", "//example.org/", "about",
+    "#top", "mailto:nobody", "mailto:a@b.co?cc=c@d.co", "tel:(+66) 2", "tel:12", "tel:+66abc", "/a b/", "ftp://x.org/"
+  ],
+  "migration": [
+    {"id": "texttitle000001", "before": {"title": "Hi", "text": "b", "href": "https://x.org/", "link_on": "title"},
+     "after": {"title": "Hi", "text": "b", "title_href": "https://x.org/", "link_on": "tile"}},
+    {"id": "texttext0000001", "before": {"title": "Hi", "text": "b", "href": "/posts/", "link_on": "text", "colour": "white"},
+     "after": {"title": "Hi", "text": "b", "text_href": "/posts/", "link_on": "tile", "colour": "white"}},
+    {"id": "texttile0000001", "before": {"title": "Works", "href": "/works/", "link_on": "tile", "feed": "works"},
+     "after": {"title": "Works", "href": "/works/", "link_on": "tile", "feed": "works"}},
+    {"id": "textnotitle0001", "before": {"text": "b", "href": "/x/", "link_on": "title"},
+     "after": {"text": "b", "href": "/x/", "link_on": "tile"}},
+    {"id": "textcontact0001", "before": {"title": "me@x.org", "text": "+66", "link_on": "tile"},
+     "after": {"title": "me@x.org", "text": "+66", "link_on": "tile"}}
+  ]
+}

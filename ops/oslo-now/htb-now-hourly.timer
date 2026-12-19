@@ -1,0 +1,11 @@
+[Unit]
+Description=duck_station now.json on oslo (Watching, Reading and Photos, hourly)
+
+[Timer]
+OnCalendar=hourly
+OnBootSec=1min
+Persistent=true
+RandomizedDelaySec=20
+
+[Install]
+WantedBy=timers.target

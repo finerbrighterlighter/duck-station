@@ -1,0 +1,42 @@
+/* About timeline settings (Timeline.tsx, 2026-12-05): rows beside a small panel preview; one column on phones. */
+.tl-set { display: grid; gap: 16px; }
+@media (min-width: 1000px) { .tl-set { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; } }
+.tl-set-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0; }
+.tl-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tl-row { display: grid; gap: 8px; padding: 10px 12px; border: 2px solid #cfd6e4; }
+.tl-row.tl-off { background: #f3f5f9; }
+.tl-row.tl-off .tl-name { color: #4a5568; } /* 7.0:1 on the row grey */
+.tl-row-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tl-show { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.tl-name { font-weight: 700; }
+.tl-fields { display: grid; gap: 6px 12px; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+/* labels beside their controls (owner preference) */
+.tl-f { display: flex; align-items: center; gap: 8px; }
+.tl-f > span { flex: 0 0 auto; font-size: .8rem; white-space: nowrap; }
+.tl-f .input { min-width: 0; min-height: 38px; padding: 6px 8px; }
+/* the duck picker ends the row's first line ("Duck" beside it); open, it takes the full width */
+.tl-duck { margin-left: auto; }
+.tl-duck:has(.duck-pick-panel) { flex: 1 0 100%; }
+.tl-duck .duck-pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; }
+.tl-duck .duck-pick > .label { margin: 0; font-size: .8rem; }
+.tl-duck .duck-pick-now { width: 32px; height: 32px; }
+.tl-duck .duck-pick-row .btn { min-height: 36px; padding: 4px 10px; }
+.tl-duck .duck-pick-panel, .tl-duck .duck-pick > .error { flex: 1 0 100%; }
+.tl-noduck { margin-left: auto; }
+.tl-missing { border-style: dashed; border-color: var(--red); }
+.tl-missing-b { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.tl-prev { position: sticky; top: 12px; background: var(--navy); color: var(--white); padding: 16px 16px 12px; }
+.tl-prev-h { font-weight: 800; margin-bottom: 8px; }
+.tl-prev ol { list-style: none; margin: 0; padding: 0; }
+.tl-prev li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; padding: 8px 0 8px 14px; position: relative; border-left: 2px solid rgba(255, 255, 255, .35); }
+.tl-prev li::before { content: ""; position: absolute; left: -5px; top: 13px; width: 8px; height: 8px; background: var(--yellow); }
+.tl-prev li.next { border-left-style: dashed; }
+.tl-prev li.next::before { background: var(--red); border-radius: 50%; }
+.tl-prev li > span { grid-column: 1; }
+.tl-prev li > img { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.tl-prev .when { font-family: var(--mono); font-size: .75rem; color: var(--yellow); }
+.tl-prev .place { font-weight: 800; }
+.tl-prev .sub { font-size: .8rem; }
+.tl-prev-duck { display: block; margin: 8px 0 0 auto; }
+.tl-prev-note, .tl-prev-none { font-size: .75rem; opacity: .85; }

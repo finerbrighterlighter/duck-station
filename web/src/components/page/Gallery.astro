@@ -1,0 +1,60 @@
+---
+/**
+ * Photo gallery of a page (Blood page; hugo_between blood.html "Gallery").
+ * Square tiles edge to edge (no gaps, like the home board): 4 columns on
+ * desktop, 3 on phones. Each tile is a lazy thumbnail with its alt text and
+ * links to the full-size WebP in a new tab, as on hugo_between. The cells left
+ * in the last row are one yellow duck block (decorative), so the grid never
+ * shows a hole; `rest-d-N` / `rest-p-N` give its span per width.
+ */
+import { galleryOf, restCells } from "../../lib/gallery";
+import type { Page } from "../../lib/pb";
+
+interface Props { page: Page | undefined; title: string; id?: string }
+const { page, title, id = "gallery" } = Astro.props;
+const items = galleryOf(page);
+const restD = restCells(items.length, 4);
+const restP = restCells(items.length, 3);
+const thumbH = (w: number, h: number) => (w > 0 ? Math.round((480 * h) / w) : 480);
+---
+{items.length > 0 && (
+  <section class="photo-gallery" aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
+    <ul class="photo-grid" data-gallery data-count={items.length}>
+      {items.map((it) => (
+        <li>
+          <a href={it.href} target="_blank" rel="noreferrer noopener">
+            <img src={it.src} alt={it.alt} width="480" height={thumbH(it.width, it.height)} loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+      {(restD > 0 || restP > 0) && (
+        <li class:list={["rest", `rest-d-${restD}`, `rest-p-${restP}`]} aria-hidden="true">
+          <img src="/duck_mascot.svg" alt="" width="64" height="64" />
+        </li>
+      )}
+    </ul>
+  </section>
+)}
+
+<style is:global>
+  .photo-gallery h2 { font-size: var(--step-2); color: var(--navy); margin-bottom: 18px;
+    text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .photo-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .photo-grid li { aspect-ratio: 1; min-width: 0; background: var(--grey); }
+  .photo-grid a { display: block; width: 100%; height: 100%; }
+  .photo-grid a img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-grid a:focus-visible { outline: 3px solid var(--navy); outline-offset: -6px; box-shadow: inset 0 0 0 9px var(--yellow); }
+  .photo-grid .rest { aspect-ratio: auto; background: var(--yellow); display: flex; align-items: center; justify-content: center; }
+  .photo-grid .rest img { width: 40%; max-width: 96px; height: auto; }
+  .photo-grid .rest-d-0 { display: none; }
+  .photo-grid .rest-d-1 { grid-column: span 1; } .photo-grid .rest-d-2 { grid-column: span 2; } .photo-grid .rest-d-3 { grid-column: span 3; }
+  @media (max-width: 760px) {
+    .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .photo-grid .rest { display: flex; }
+    .photo-grid .rest-p-0 { display: none; }
+    .photo-grid .rest-p-1 { grid-column: span 1; } .photo-grid .rest-p-2 { grid-column: span 2; }
+  }
+  /* dark mode: a navy or yellow block keeps the light palette (an island, styles/dark.css) */
+  @media screen and (prefers-color-scheme: dark) { .photo-grid .rest { color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); } }
+</style>

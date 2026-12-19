@@ -1,0 +1,70 @@
+/* Raised controls: the rule is decisions.md "Raised controls" (owner, 2026-12-18).
+   Web only: the admin reads base.css but not this file. Loaded by the pages that have controls,
+   not by Base, so the home page keeps its weight budget. A new page with a control imports this file.
+   --raised is set on the ground, not on the control. A custom property that holds var() resolves
+   where it is set, so a control that is itself a dark-mode island (.btn.y, .btn.n) still reads
+   its ground's colour. */
+:root {
+  --r-ctl: 4px;
+  --raised: var(--navy);
+  --raised-pale: #CFDBF2;
+  --raised-d: 4px;   /* buttons and inputs */
+  --raised-d-s: 3px; /* chips */
+}
+.on-dark, .c-navy { --raised: var(--raised-pale); }
+.c-yellow, .toast { --raised: var(--navy-b); }
+@media screen and (prefers-color-scheme: dark) {
+  /* islands that stay light in dark mode (dark.css, works.css) */
+  .toast, .c-yellow, .c-photo { --raised: var(--navy-b); }
+  /* the work page head (works.css islands): the yellow title block on phones, the facts on desktop */
+  @media (max-width: 760px) { .work-title { --raised: var(--navy-b); } }
+  @media (min-width: 761px) { .facts { --raised: var(--navy-b); } }
+  .on-dark, .c-navy { --raised: var(--raised-pale); }
+}
+
+/* raised controls */
+.btn, .topics-toggle, .works-head input[type="search"] {
+  border-radius: var(--r-ctl);
+  box-shadow: calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--raised);
+}
+.filter-tag, .filters button {
+  border-radius: var(--r-ctl);
+  box-shadow: calc(-1 * var(--raised-d-s)) var(--raised-d-s) 0 var(--raised);
+  min-height: 40px; display: inline-flex; align-items: center;
+}
+.topics-toggle { min-height: 40px; }
+@media (pointer: coarse) { .filter-tag, .filters button, .topics-toggle { min-height: 44px; } }
+.works-head input[type="search"] { min-height: 48px; }
+/* the cite format tabs are one segmented control: corners on the group, the tabs inside stay square */
+.fmt { border-radius: var(--r-ctl); overflow: hidden; }
+/* topic tags are links in running lists: corners, no shadow */
+.tag.topic { border-radius: var(--r-ctl); }
+
+/* pressed, and on: the control moves into its shadow */
+.btn:active, .topics-toggle:active, .topics-toggle[aria-expanded="true"],
+.actions .btn[aria-expanded="true"] {
+  transform: translate(calc(-1 * var(--raised-d)), var(--raised-d)); box-shadow: none;
+}
+.filter-tag:active, .filters button:active,
+.filter-tag[aria-pressed="true"], .filters button[aria-pressed="true"] {
+  transform: translate(calc(-1 * var(--raised-d-s)), var(--raised-d-s)); box-shadow: none;
+}
+
+/* focus: the base ring (outline plus a 6 px yellow ring) and the press shadow together;
+   the press shadow comes first, so it paints on top of the ring */
+:is(.btn, .topics-toggle, .works-head input[type="search"]):focus-visible {
+  box-shadow: calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--raised), 0 0 0 6px var(--yellow);
+}
+:is(.filter-tag, .filters button):focus-visible {
+  box-shadow: calc(-1 * var(--raised-d-s)) var(--raised-d-s) 0 var(--raised), 0 0 0 6px var(--yellow);
+}
+.on-dark :is(.btn, .topics-toggle, .works-head input[type="search"]):focus-visible {
+  box-shadow: calc(-1 * var(--raised-d)) var(--raised-d) 0 var(--raised), 0 0 0 6px var(--navy);
+}
+.on-dark :is(.filter-tag, .filters button):focus-visible {
+  box-shadow: calc(-1 * var(--raised-d-s)) var(--raised-d-s) 0 var(--raised), 0 0 0 6px var(--navy);
+}
+:is(.btn, .topics-toggle, .filter-tag, .filters button)[aria-pressed="true"]:focus-visible,
+:is(.topics-toggle, .actions .btn)[aria-expanded="true"]:focus-visible { box-shadow: 0 0 0 6px var(--yellow); }
+.on-dark :is(.btn, .topics-toggle, .filter-tag, .filters button)[aria-pressed="true"]:focus-visible,
+.on-dark .topics-toggle[aria-expanded="true"]:focus-visible { box-shadow: 0 0 0 6px var(--navy); }

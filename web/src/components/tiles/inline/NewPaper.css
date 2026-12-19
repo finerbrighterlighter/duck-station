@@ -1,0 +1,4 @@
+/* New in my field (lib/feed-tiles.ts newPaperHtml): the title (cut at a word), feed and date, the quip; the shared base is _feed.css */
+.t-NewPaper .np-t { font-weight: 700; font-size: var(--step-0); line-height: 1.25; color: inherit; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.t-NewPaper .np-t:hover, .t-NewPaper .np-t:focus-visible { text-decoration: underline; }
+.t-NewPaper .np-q { font-size: var(--step--1); font-style: italic; }

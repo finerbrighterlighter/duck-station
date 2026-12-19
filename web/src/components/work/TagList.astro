@@ -1,0 +1,17 @@
+---
+/** One labelled group of topic tags on a work page. Each tag opens /works/ filtered by it. */
+interface Props { title: string; tags: string[] }
+const { title, tags } = Astro.props;
+const list = tags.map((t) => t.trim()).filter(Boolean);
+const id = `tags-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+---
+{list.length > 0 && (
+  <div class="taglist">
+    <h2 id={id}>{title}</h2>
+    <ul class="tags" aria-labelledby={id}>
+      {list.map((t) => (
+        <li><a class="tag topic" href={`/works/?tags=${encodeURIComponent(t.toLowerCase())}`}>{t}</a></li>
+      ))}
+    </ul>
+  </div>
+)}

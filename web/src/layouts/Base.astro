@@ -1,0 +1,120 @@
+---
+/**
+ * Page shell (Task 5). Every page uses it.
+ *
+ * Props:
+ *   title        page title (the site name is appended unless it is already the title)
+ *   description  meta description
+ *   lang         the page's HTML lang: a registry `hreflang` ("en", "my", "nb")
+ *   noindex      robots noindex (private posts, /general/ pages)
+ *   versions     the page in every enabled language, this one included (i18n/versions.ts
+ *                pageVersions / postVersions). Localisation S5: when one of them is another
+ *                page, the head lists them all as hreflang alternates plus `x-default` (the
+ *                default language's); with no other version (a language off, an English-only
+ *                page) it lists none
+ *   bar          show the top bar (default true); it shows the house style lockup on every page
+ *                (owner, 2026-12-07; lib/lockup.ts)
+ *   barTone      "home": the taller top bar of the home pages (v3). The bar colour follows
+ *                the first block (data-head, styles/base.css "Block tones")
+ *   footer       show the site footer: About, Credits, House style and the data railway line (default true)
+ *   image        og:image path or URL (default /general/og_image.webp); made absolute on htunteza.com
+ *   imageAlt     og:image:alt (only written with `image`)
+ *
+ * CSP: no inline scripts. Pages add scripts only as <script type="module" src="/js/...">.
+ */
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/dark.css";
+import Bar from "../components/Bar.astro";
+import Footer from "../components/Footer.astro";
+import { language } from "../i18n/languages";
+import type { Version } from "../i18n/versions";
+import { script } from "../i18n/scripts";
+import { jsTexts, t } from "../i18n/catalog";
+import { liveLocale } from "../i18n/format";
+import { loadAll } from "../lib/pb";
+import OWNER from "../lib/owner.json";
+
+interface Props {
+  title: string;
+  description?: string;
+  lang: string;
+  noindex?: boolean;
+  versions?: Version[];
+  bar?: boolean;
+  barTone?: "home";
+  /** Layouts ("desktop", "phone") where the bar hides its lockup (home: the Name tile is first). */
+  brandOff?: string[];
+  footer?: boolean;
+  image?: string;
+  imageAlt?: string;
+}
+
+const SITE_NAME = OWNER.name;
+// visit counting: /js/count-main-v2.js adds the GoatCounter tag on htunteza.com only (crossover R1)
+const { title, description, lang, noindex = false, versions = [], bar = true, barTone, brandOff = [], footer = true, image, imageAlt } = Astro.props;
+const settings = (await loadAll()).settings;
+// fonts the page's script preloads (i18n/scripts.ts; Burmese: Myanmar Tagu)
+const pageLang = language(settings, lang);
+const preloads = script(pageLang?.script ?? "latn").preload;
+// runtime scripts (public/js) read their display texts and date locale from <html> on a page
+// in another language (catalog js.* keys; i18n/catalog.ts jsTexts). English pages carry neither.
+const js = jsTexts(pageLang ?? lang);
+const dataI18n = Object.keys(js).length ? JSON.stringify(js) : undefined;
+const dataLocale = pageLang && !pageLang.default ? liveLocale(pageLang) : undefined;
+const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://htunteza.com").href;
+// print colophon (plan 2026-12-05-hugo-tiles H21): the day of the build (the real clock, not the
+// publish clock HTB_NOW), as the printed sheet cannot run a script
+const built = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const site = Astro.site ?? new URL("https://htunteza.com");
+// reciprocal hreflang (S5): only languages that are on, and only when another version exists
+const on = versions.filter((v) => v.lang.enabled);
+const alternates = on.length > 1 ? on : [];
+const xDefault = alternates.find((v) => v.lang.default);
+const DEFAULT_IMAGE = "/general/og_image.webp";
+const ogImage = new URL(image || DEFAULT_IMAGE, site).href;
+---
+<!doctype html>
+<html lang={lang} data-locale={dataLocale} data-i18n={dataI18n}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <slot name="first" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map((v) => <link rel="alternate" hreflang={v.lang.hreflang} href={new URL(v.href, site).href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.href, site).href} />}
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {image && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0E14" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME}: works`} href="/index.xml" />
+    <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin />
+    {preloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
+    <script type="module" src="/js/count-main-v2.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(pageLang ?? lang, "base.skip")}</a>
+    {bar && <Bar lang={lang} tone={barTone} brandOff={brandOff} />}
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {footer && <Footer lang={lang} />}
+    <aside class="pc"><img src="/house-style/lockup/lockup-single-navy.svg" alt="" width="115" height="20" /><p><b>{SITE_NAME}</b> · htunteza.com<br />{t(pageLang ?? lang, "pc.from", { url: canonical })}<br />{t(pageLang ?? lang, "pc.built", { date: built })}</p></aside>
+    <slot name="end" />
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "base.skip": "အကြောင်းအရာသို့",
+  "bar.nav": "အဓိက",
+  "nav.works": "စာတမ်း",
+  "nav.posts": "ပို့စ်",
+  "nav.cv": "CV",
+  "footer.about": "အကြောင်း",
+  "footer.blood": "သွေးလှူတာ",
+  "footer.credits": "fonts နဲ့ software တွေကို ဒီမှာ credit ပေးထားတယ်",
+  "common.in_english": "(English)",
+
+  "notfound.title": "404",
+  "notfound.heading": "ဒီလိပ်စာမှာ ဘာမှမရှိဘူး။",
+  "notfound.body": "ဆိုက်ပြန်ဆောက်တုန်း စာမျက်နှာ ရွှေ့သွားတာဖြစ်နိုင်တယ်။ works စာရင်း၊ posts တွေဘက်က ရှာကြည့်ပါ၊ ဒါမှမဟုတ် အရှေ့ကနေ ပြန်စပါ။",
+  "notfound.home": "ပင်မစာမျက်နှာ",
+
+  "about.title": "အကြောင်း",
+
+  "blood.title": "သွေးလှူတာ",
+  "blood.intro": "အဆင်ပြေရင် ဘန်ကောက်မှာ၊ အိမ်ပြန်ရောက်ရင် ရန်ကုန်မှာ သွေးလှူတယ်။ အနီးနားမှာရှိရင် ဒီမှာသွားလှူနိုင်တယ်။",
+  "blood.address": "လိပ်စာ",
+  "blood.telephone": "ဖုန်း",
+  "blood.gallery": "ပုံတွေ",
+
+  "general.title": "စာရွက်စာတမ်းများ",
+
+  "doc.explain": "privacy အတွက် ဒီ document ကို တောင်းဆိုမှ ပြပါတယ်။ PIN ထည့်ပါ၊ PIN မရှိရင်",
+  "doc.ask": "စာရေးလိုက်ပါ",
+  "doc.explain_end": "။",
+  "doc.noscript": "ဖွင့်ဖို့ JavaScript လိုပါတယ်။ မရှိရင် file အတွက်",
+  "doc.noscript_end": "။",
+  "doc.pin": "PIN",
+  "doc.unlock": "ဖွင့်မယ်",
+  "doc.prompt": "ဆက်ဖို့ PIN ထည့်ပါ။",
+  "doc.checking": "စစ်နေတယ်...",
+  "doc.loading": "document ဖွင့်နေတယ်...",
+  "doc.incorrect": "PIN မမှန်ဘူး။ ထပ်စမ်းကြည့်ပါ။",
+  "doc.error": "document ဖွင့်မရဘူး။ ထပ်စမ်းကြည့်ပါ။",
+  "doc.unlocked": "document ပွင့်သွားပြီ။",
+  "doc.unsupported": "ဒီ browser နဲ့ PIN စစ်မရဘူး။",
+  "doc.viewer": "document ကြည့်တဲ့အပိုင်း",
+  "doc.open": "PDF ဖွင့်မယ်",
+
+  "posts.title": "ပို့စ်များ",
+  "posts.all_in_english": "Posts အားလုံး (English)",
+  "post.read_english": "English လို ဖတ်မယ်",
+
+  "works.title": "စာတမ်းများ",
+  "works.note": "စာတမ်းတွေကို English လိုပဲ ရေးထားပါတယ်။",
+
+  "name.about": "ထွန်းတေဇာ အကြောင်း",
+  "js.new_tab": " (tab အသစ်မှာ ပွင့်မယ်)"
+}

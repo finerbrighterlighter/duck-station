@@ -1,0 +1,5 @@
+/* Two climates (lib/feed-tiles.ts climatesHtml): two cities side by side, then the gap; the shared base is _feed.css */
+.t-Climates .cl-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.t-Climates .cl-c { display: flex; flex-direction: column; min-width: 0; }
+.t-Climates .cl-t { line-height: 1.05; font-size: clamp(1.6rem, 9cqi, var(--step-4, 3rem)); }
+.t-Climates .cl-gap { font-weight: 700; }

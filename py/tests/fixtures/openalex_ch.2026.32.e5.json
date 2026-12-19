@@ -1,0 +1,1189 @@
+{
+ "id": "https://openalex.org/W7124295705",
+ "doi": "https://doi.org/10.5646/ch.2026.32.e5",
+ "title": "Incidence and prognosis of apparent-treatment resistant hypertension: a multi-state analysis using real world evidence",
+ "publication_date": "2026-01-01",
+ "abstract_inverted_index": {
+  "Background:": [
+   0
+  ],
+  "There": [
+   1
+  ],
+  "is": [
+   2
+  ],
+  "limited": [
+   3
+  ],
+  "evidence": [
+   4
+  ],
+  "regarding": [
+   5
+  ],
+  "the": [
+   6,
+   23,
+   29,
+   130,
+   171,
+   178,
+   187,
+   209,
+   238
+  ],
+  "incidence": [
+   7,
+   24,
+   188
+  ],
+  "and": [
+   8,
+   27,
+   33,
+   69,
+   103,
+   115,
+   120,
+   145,
+   176,
+   225,
+   228,
+   235,
+   257,
+   272,
+   288,
+   316
+  ],
+  "prognosis": [
+   9,
+   179,
+   239,
+   301
+  ],
+  "of": [
+   10,
+   25,
+   31,
+   99,
+   132,
+   174,
+   180,
+   189,
+   213,
+   240,
+   253,
+   265,
+   279,
+   312
+  ],
+  "apparent": [
+   11
+  ],
+  "resistant": [
+   12
+  ],
+  "hypertension": [
+   13,
+   136
+  ],
+  "(aRHT)": [
+   14
+  ],
+  "in": [
+   15,
+   36,
+   283
+  ],
+  "hypertensive": [
+   16,
+   58,
+   185,
+   284,
+   303
+  ],
+  "patients.": [
+   17
+  ],
+  "This": [
+   18,
+   50
+  ],
+  "study": [
+   19,
+   53
+  ],
+  "aimed": [
+   20
+  ],
+  "to": [
+   21,
+   41,
+   128,
+   139,
+   156,
+   169,
+   243,
+   292
+  ],
+  "estimate": [
+   22,
+   129
+  ],
+  "aRHT": [
+   26,
+   39,
+   72,
+   175,
+   190,
+   214,
+   248,
+   280,
+   297
+  ],
+  "assess": [
+   28,
+   170,
+   177
+  ],
+  "risk": [
+   30,
+   131,
+   172,
+   211,
+   252,
+   278
+  ],
+  "cardiovascular": [
+   32,
+   102,
+   227,
+   287
+  ],
+  "kidney": [
+   34,
+   104,
+   117,
+   229,
+   289
+  ],
+  "complications": [
+   35,
+   105,
+   138,
+   230,
+   290
+  ],
+  "patients": [
+   37,
+   59,
+   285,
+   304
+  ],
+  "with": [
+   38,
+   91,
+   150,
+   247,
+   260,
+   286,
+   296
+  ],
+  "compared": [
+   40,
+   242,
+   291
+  ],
+  "those": [
+   42,
+   246,
+   293
+  ],
+  "without": [
+   43,
+   137,
+   305
+  ],
+  "aRHT,": [
+   44,
+   140,
+   241,
+   306
+  ],
+  "using": [
+   45,
+   82,
+   92
+  ],
+  "a": [
+   46,
+   151,
+   299
+  ],
+  "multi-state": [
+   47,
+   124
+  ],
+  "analysis.": [
+   48
+  ],
+  "Methods:": [
+   49
+  ],
+  "retrospective": [
+   51
+  ],
+  "cohort": [
+   52
+  ],
+  "utilized": [
+   54
+  ],
+  "real-world": [
+   55
+  ],
+  "data": [
+   56
+  ],
+  "from": [
+   57,
+   135,
+   202
+  ],
+  "treated": [
+   60
+  ],
+  "at": [
+   61
+  ],
+  "Ramathibodi": [
+   62
+  ],
+  "Hospital,": [
+   63
+  ],
+  "Bangkok,": [
+   64
+  ],
+  "Thailand,": [
+   65
+  ],
+  "between": [
+   66
+  ],
+  "January": [
+   67
+  ],
+  "2010": [
+   68
+  ],
+  "June": [
+   70
+  ],
+  "2024.": [
+   71
+  ],
+  "was": [
+   73,
+   126,
+   167,
+   191,
+   281
+  ],
+  "defined": [
+   74
+  ],
+  "as": [
+   75,
+   307
+  ],
+  "having": [
+   76,
+   88,
+   226
+  ],
+  "uncontrolled": [
+   77
+  ],
+  "blood": [
+   78
+  ],
+  "pressure": [
+   79
+  ],
+  "(BP),": [
+   80
+  ],
+  "while": [
+   81
+  ],
+  "≥": [
+   83,
+   93
+  ],
+  "3": [
+   84
+  ],
+  "antihypertensive": [
+   85,
+   95
+  ],
+  "medications": [
+   86
+  ],
+  "or": [
+   87
+  ],
+  "controlled": [
+   89
+  ],
+  "BP": [
+   90
+  ],
+  "4": [
+   94
+  ],
+  "medications.": [
+   96
+  ],
+  "The": [
+   97,
+   277
+  ],
+  "outcomes": [
+   98
+  ],
+  "interest": [
+   100
+  ],
+  "were": [
+   101,
+   154,
+   215
+  ],
+  "including": [
+   106,
+   231
+  ],
+  "coronary": [
+   107
+  ],
+  "artery": [
+   108
+  ],
+  "disease": [
+   109,
+   118,
+   133
+  ],
+  "(CAD),": [
+   110
+  ],
+  "stroke,": [
+   111,
+   142,
+   233
+  ],
+  "heart": [
+   112
+  ],
+  "failure": [
+   113
+  ],
+  "(HF),": [
+   114
+  ],
+  "chronic": [
+   116
+  ],
+  "(CKD),": [
+   119
+  ],
+  "all-cause": [
+   121,
+   146,
+   258,
+   317
+  ],
+  "mortality.": [
+   122
+  ],
+  "A": [
+   123
+  ],
+  "analysis": [
+   125,
+   166,
+   206
+  ],
+  "applied": [
+   127,
+   168
+  ],
+  "progression": [
+   134
+  ],
+  "CAD,": [
+   141,
+   232,
+   254,
+   313
+  ],
+  "HF,": [
+   143,
+   256,
+   315
+  ],
+  "CKD,": [
+   144,
+   234,
+   255,
+   314
+  ],
+  "death.": [
+   147,
+   318
+  ],
+  "Kaplan-Meier": [
+   148
+  ],
+  "estimates": [
+   149
+  ],
+  "clock-reset": [
+   152
+  ],
+  "approach": [
+   153
+  ],
+  "used": [
+   155
+  ],
+  "calculate": [
+   157
+  ],
+  "transition": [
+   158
+  ],
+  "probabilities": [
+   159
+  ],
+  "for": [
+   160
+  ],
+  "each": [
+   161
+  ],
+  "progression.": [
+   162
+  ],
+  "Multivariate": [
+   163
+  ],
+  "Cox": [
+   164,
+   204
+  ],
+  "regression": [
+   165,
+   205
+  ],
+  "factors": [
+   173,
+   212
+  ],
+  "aRHT.": [
+   181
+  ],
+  "Results:": [
+   182
+  ],
+  "Among": [
+   183
+  ],
+  "114,364": [
+   184
+  ],
+  "patients,": [
+   186,
+   245
+  ],
+  "2.61": [
+   192
+  ],
+  "per": [
+   193
+  ],
+  "100": [
+   194
+  ],
+  "person-years": [
+   195
+  ],
+  "(95%": [
+   196,
+   263
+  ],
+  "confidence": [
+   197
+  ],
+  "interval": [
+   198
+  ],
+  "[CI],": [
+   199
+  ],
+  "2.56-2.65).": [
+   200
+  ],
+  "Results": [
+   201
+  ],
+  "multivariate": [
+   203
+  ],
+  "found": [
+   207
+  ],
+  "that": [
+   208
+  ],
+  "independent": [
+   210
+  ],
+  "increasing": [
+   216
+  ],
+  "age,": [
+   217
+  ],
+  "males,": [
+   218
+  ],
+  "obesity,": [
+   219
+  ],
+  "type": [
+   220
+  ],
+  "2": [
+   221
+  ],
+  "diabetes": [
+   222
+  ],
+  "mellitus,": [
+   223
+  ],
+  "dyslipidemia,": [
+   224
+  ],
+  "HF.": [
+   236
+  ],
+  "Regarding": [
+   237
+  ],
+  "non-aRHT": [
+   244
+  ],
+  "had": [
+   249,
+   298
+  ],
+  "significant": [
+   250
+  ],
+  "higher": [
+   251,
+   282,
+   310
+  ],
+  "mortality": [
+   259
+  ],
+  "hazard": [
+   261
+  ],
+  "ratios": [
+   262
+  ],
+  "CI)": [
+   264
+  ],
+  "1.80": [
+   266
+  ],
+  "(1.56-2.08),": [
+   267
+  ],
+  "1.93": [
+   268
+  ],
+  "(1.79-2.08),": [
+   269
+  ],
+  "4.24": [
+   270
+  ],
+  "(3.54-5.08),": [
+   271
+  ],
+  "2.84": [
+   273
+  ],
+  "(1.89-4.27),": [
+   274
+  ],
+  "respectively.": [
+   275
+  ],
+  "Conclusions:": [
+   276
+  ],
+  "without.": [
+   294
+  ],
+  "Patients": [
+   295
+  ],
+  "worse": [
+   300
+  ],
+  "than": [
+   302
+  ],
+  "evidenced": [
+   308
+  ],
+  "by": [
+   309
+  ],
+  "risks": [
+   311
+  ]
+ },
+ "primary_location": {
+  "id": "doi:10.5646/ch.2026.32.e5",
+  "doi": "https://doi.org/10.5646/ch.2026.32.e5",
+  "is_oa": true,
+  "landing_page_url": "https://doi.org/10.5646/ch.2026.32.e5",
+  "pdf_url": "https://clinicalhypertension.org/Synapse/Data/PDFData/0273CH/ch-32-e5.pdf",
+  "source": {
+   "id": "https://openalex.org/S2738430511",
+   "display_name": "Clinical Hypertension",
+   "issn_l": "2056-5909",
+   "issn": [
+    "2056-5909"
+   ],
+   "is_oa": true,
+   "is_in_doaj": true,
+   "is_core": true,
+   "listed_in": [
+    "cwts-core",
+    "doaj",
+    "kci-registered",
+    "oarl",
+    "poland-20",
+    "russia-white-list-1"
+   ],
+   "host_organization": "https://openalex.org/P4310320256",
+   "host_organization_name": "BioMed Central",
+   "host_organization_lineage": [
+    "https://openalex.org/P4310320256",
+    "https://openalex.org/P4310319965"
+   ],
+   "host_organization_lineage_names": [
+    "BioMed Central",
+    "Springer Nature"
+   ],
+   "type": "journal"
+  },
+  "license": "cc-by-nc",
+  "license_id": "https://openalex.org/licenses/cc-by-nc",
+  "version": "publishedVersion",
+  "is_accepted": true,
+  "is_published": true,
+  "raw_source_name": "Clinical Hypertension",
+  "raw_type": "journal-article"
+ },
+ "authorships": [
+  {
+   "author_position": "first",
+   "author": {
+    "id": "https://openalex.org/A5065083669",
+    "display_name": "Htun Teza",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0002-1076-9513",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-1076-9513"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I25399158",
+     "display_name": "Mahidol University",
+     "ror": "https://ror.org/01znkr924",
+     "country_code": "TH",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I25399158"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210140007",
+     "display_name": "Ramathibodi Hospital",
+     "ror": "https://ror.org/04884sy85",
+     "country_code": "TH",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ],
+   "countries": [
+    "TH"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "Htun Teza",
+   "raw_affiliation_strings": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0002-1076-9513",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand",
+     "institution_ids": [
+      "https://openalex.org/I25399158",
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "middle",
+   "author": {
+    "id": "https://openalex.org/A5025744752",
+    "display_name": "Thunyarat Anothaisintawee",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0003-1002-8536",
+    "observed_orcids": [
+     "https://orcid.org/0000-0003-1002-8536"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I25399158",
+     "display_name": "Mahidol University",
+     "ror": "https://ror.org/01znkr924",
+     "country_code": "TH",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I25399158"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210140007",
+     "display_name": "Ramathibodi Hospital",
+     "ror": "https://ror.org/04884sy85",
+     "country_code": "TH",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ],
+   "countries": [
+    "TH"
+   ],
+   "is_corresponding": true,
+   "contributor_roles": [],
+   "raw_author_name": "Thunyarat Anothaisintawee",
+   "raw_affiliation_strings": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0003-1002-8536",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand",
+     "institution_ids": [
+      "https://openalex.org/I25399158",
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "middle",
+   "author": {
+    "id": "https://openalex.org/A5084787340",
+    "display_name": "Thosaphol Limpijankit",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0002-1457-350X",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-1457-350X"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I25399158",
+     "display_name": "Mahidol University",
+     "ror": "https://ror.org/01znkr924",
+     "country_code": "TH",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I25399158"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210140007",
+     "display_name": "Ramathibodi Hospital",
+     "ror": "https://ror.org/04884sy85",
+     "country_code": "TH",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ],
+   "countries": [
+    "TH"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "Thosaphol Limpijankit",
+   "raw_affiliation_strings": [
+    "Cardiology Unit, Department of Medicine, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0002-1457-350X",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Cardiology Unit, Department of Medicine, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand",
+     "institution_ids": [
+      "https://openalex.org/I25399158",
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "middle",
+   "author": {
+    "id": "https://openalex.org/A5003406491",
+    "display_name": "Amarit Tansawet",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0002-2040-7970",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-2040-7970"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I279583474",
+     "display_name": "Navamindradhiraj University",
+     "ror": "https://ror.org/01qkghv97",
+     "country_code": "TH",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I279583474"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I2801262096",
+     "display_name": "Vajira Hospital",
+     "ror": "https://ror.org/04evmpa20",
+     "country_code": "TH",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I2801262096"
+     ]
+    }
+   ],
+   "countries": [
+    "TH"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "Amarit Tansawet",
+   "raw_affiliation_strings": [
+    "Department of Research and Medical Innovation, Faculty of Medicine Vajira Hospital, Navamindradhiraj University, Bangkok, Thailand"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0002-2040-7970",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Department of Research and Medical Innovation, Faculty of Medicine Vajira Hospital, Navamindradhiraj University, Bangkok, Thailand",
+     "institution_ids": [
+      "https://openalex.org/I279583474",
+      "https://openalex.org/I2801262096"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "middle",
+   "author": {
+    "id": "https://openalex.org/A5024265987",
+    "display_name": "Suparee Wisawapipat Boonmanunt",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0003-0474-9986",
+    "observed_orcids": [
+     "https://orcid.org/0000-0003-0474-9986"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I25399158",
+     "display_name": "Mahidol University",
+     "ror": "https://ror.org/01znkr924",
+     "country_code": "TH",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I25399158"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210140007",
+     "display_name": "Ramathibodi Hospital",
+     "ror": "https://ror.org/04884sy85",
+     "country_code": "TH",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ],
+   "countries": [
+    "TH"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "Suparee Boonmanunt",
+   "raw_affiliation_strings": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0003-0474-9986",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand",
+     "institution_ids": [
+      "https://openalex.org/I25399158",
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "middle",
+   "author": {
+    "id": "https://openalex.org/A5064518453",
+    "display_name": "Anuchate Pattanateepapon",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0003-1246-9482",
+    "observed_orcids": [
+     "https://orcid.org/0000-0003-1246-9482"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I25399158",
+     "display_name": "Mahidol University",
+     "ror": "https://ror.org/01znkr924",
+     "country_code": "TH",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I25399158"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210140007",
+     "display_name": "Ramathibodi Hospital",
+     "ror": "https://ror.org/04884sy85",
+     "country_code": "TH",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ],
+   "countries": [
+    "TH"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "Anuchate Pattanateepapon",
+   "raw_affiliation_strings": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0003-1246-9482",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand",
+     "institution_ids": [
+      "https://openalex.org/I25399158",
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "middle",
+   "author": {
+    "id": "https://openalex.org/A5054848879",
+    "display_name": "Gareth J. McKay",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0001-8197-6280",
+    "observed_orcids": [
+     "https://orcid.org/0000-0001-8197-6280"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I126231945",
+     "display_name": "Queen's University Belfast",
+     "ror": "https://ror.org/00hswnk62",
+     "country_code": "GB",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I126231945"
+     ]
+    }
+   ],
+   "countries": [
+    "GB"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "Gareth J McKay",
+   "raw_affiliation_strings": [
+    "Centre for Public Health, School of Medicine, Dentistry, and Biomedical Sciences, Queen's University Belfast, Belfast, Northern Ireland, UK"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0001-8197-6280",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Centre for Public Health, School of Medicine, Dentistry, and Biomedical Sciences, Queen's University Belfast, Belfast, Northern Ireland, UK",
+     "institution_ids": [
+      "https://openalex.org/I126231945"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "middle",
+   "author": {
+    "id": "https://openalex.org/A5053331577",
+    "display_name": "John Richard Attia",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0001-9800-1308",
+    "observed_orcids": [
+     "https://orcid.org/0000-0001-9800-1308"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I4210087646",
+     "display_name": "Hunter Medical Research Institute",
+     "ror": "https://ror.org/0020x6414",
+     "country_code": "AU",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210087646"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I78757542",
+     "display_name": "University of Newcastle Australia",
+     "ror": "https://ror.org/00eae9z71",
+     "country_code": "AU",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I78757542"
+     ]
+    }
+   ],
+   "countries": [
+    "AU"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "John Attia",
+   "raw_affiliation_strings": [
+    "Centre for Clinical Epidemiology and Biostatistics, School of Medicine and Public Health, Hunter Medical Research Institute, University of Newcastle, New Lambton, NSW, Australia"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0001-9800-1308",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Centre for Clinical Epidemiology and Biostatistics, School of Medicine and Public Health, Hunter Medical Research Institute, University of Newcastle, New Lambton, NSW, Australia",
+     "institution_ids": [
+      "https://openalex.org/I4210087646",
+      "https://openalex.org/I78757542"
+     ]
+    }
+   ]
+  },
+  {
+   "author_position": "last",
+   "author": {
+    "id": "https://openalex.org/A5056464791",
+    "display_name": "Ammarin Thakkinstian",
+    "type": null,
+    "orcid": "https://orcid.org/0000-0001-9991-386X",
+    "observed_orcids": [
+     "https://orcid.org/0000-0001-9991-386X"
+    ]
+   },
+   "acted_on_behalf_of": [],
+   "institutions": [
+    {
+     "id": "https://openalex.org/I25399158",
+     "display_name": "Mahidol University",
+     "ror": "https://ror.org/01znkr924",
+     "country_code": "TH",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I25399158"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210140007",
+     "display_name": "Ramathibodi Hospital",
+     "ror": "https://ror.org/04884sy85",
+     "country_code": "TH",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ],
+   "countries": [
+    "TH"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": [],
+   "raw_author_name": "Ammarin Thakkinstian",
+   "raw_affiliation_strings": [
+    "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand"
+   ],
+   "raw_orcid": "https://orcid.org/0000-0001-9991-386X",
+   "affiliations": [
+    {
+     "raw_affiliation_string": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand",
+     "institution_ids": [
+      "https://openalex.org/I25399158",
+      "https://openalex.org/I4210140007"
+     ]
+    }
+   ]
+  }
+ ],
+ "type": "article"
+}

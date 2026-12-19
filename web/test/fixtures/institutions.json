@@ -1,0 +1,40 @@
+[
+ {
+  "collectionId": "pbc_2630615650",
+  "collectionName": "institutions",
+  "id": "5jbian75at74l8t",
+  "published": {
+   "country": "Thailand",
+   "data": {
+    "fit": "fill",
+    "logo": "images/institutions/mahidol.png",
+    "rights": "Trademark of Mahidol University. Used for nominative identification of the author's affiliation at the time of the work. Not covered by this site's CC BY 4.0 licence; no endorsement or sponsorship is implied.",
+    "source": "Mahidol University corporate identity mark"
+   },
+   "key": "mahidol",
+   "name": "Mahidol University",
+   "short_name": "Mahidol",
+   "url": "https://mahidol.ac.th/"
+  },
+  "published_at": "2026-12-02 19:36:33.000Z"
+ },
+ {
+  "collectionId": "pbc_2630615650",
+  "collectionName": "institutions",
+  "id": "noky6d5a90alcsv",
+  "published": {
+   "country": "Myanmar",
+   "data": {
+    "fit": "fill",
+    "logo": "images/institutions/udmy.png",
+    "rights": "Trademark of the University of Dental Medicine, Yangon. Used for nominative identification of the author's affiliation at the time of the work. Not covered by this site's CC BY 4.0 licence; no endorsement or sponsorship is implied.",
+    "source": "University of Dental Medicine, Yangon institutional seal"
+   },
+   "key": "udmy",
+   "name": "University of Dental Medicine, Yangon",
+   "short_name": "UDMY",
+   "url": "https://www.udmy.edu.mm/"
+  },
+  "published_at": "2026-12-02 19:36:33.000Z"
+ }
+]

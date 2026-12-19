@@ -1,0 +1,135 @@
+[
+ {
+  "collectionId": "pbc_268752357",
+  "collectionName": "profile",
+  "id": "yy8ci916wfbytjw",
+  "published": {
+   "data": {
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "identity": {
+     "name": "Htun Teza",
+     "nickname": "Blue",
+     "gender": "M",
+     "photo": "/general/profile.webp",
+     "job_title": "Graduate Research Assistant",
+     "department": "Department of Clinical Epidemiology and Biostatistics",
+     "faculty": "Faculty of Medicine Ramathibodi Hospital",
+     "affiliation": "Mahidol University"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "htun.tez@mahidol.ac.th"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "owner@example.com"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "(+66) 0-2201-0833"
+     },
+     {
+      "id": "fx1",
+      "kind": "fax",
+      "label": "Work",
+      "value": "(+66) 0-2201-1284"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "value": "4th Floor\nSukho Place Building\nSukhothai Road\nDusit\nBangkok\n10300\nThailand"
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "htunteza.com"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "CEB-RAMA-MU",
+      "href": "https://www.rama.mahidol.ac.th/ceb/"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "ORCID",
+      "value": "0000-0002-1076-9513"
+     },
+     {
+      "id": "ln4",
+      "kind": "link",
+      "label": "Google Scholar",
+      "value": "7waEOqcAAAAJ"
+     },
+     {
+      "id": "ln5",
+      "kind": "link",
+      "label": "Work site",
+      "value": "ceb-rama.org",
+      "href": "http://ceb-rama.org"
+     },
+     {
+      "id": "ln6",
+      "kind": "link",
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/htunteza"
+     }
+    ],
+    "picks": {
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1",
+       "ln3"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1",
+       "ln3"
+      ]
+     },
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln3",
+       "ln4"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "fx1",
+      "ad1",
+      "ln1",
+      "ln5",
+      "ln6"
+     ],
+     "vcard_photo": "/general/vcard_photo.jpg",
+     "tile": [
+      "em1",
+      "ph1"
+     ]
+    }
+   }
+  },
+  "published_at": "2026-12-02 19:36:45.000Z"
+ }
+]

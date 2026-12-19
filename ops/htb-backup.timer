@@ -1,0 +1,10 @@
+[Unit]
+Description=htunteza.com beta: nightly backup at 03:17 Bangkok time
+
+[Timer]
+OnCalendar=*-*-* 03:17:00 Asia/Bangkok
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

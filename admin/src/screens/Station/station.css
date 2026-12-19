@@ -1,0 +1,55 @@
+/* Station dashboard (Round B). Tokens come from styles.css (the site's tokens.css). */
+.station { display: grid; gap: 16px; }
+.st-head { background: var(--navy); color: var(--white); padding: 22px 22px 18px; margin: -18px -22px 0; display: grid; gap: 10px; }
+.st-sub { font-size: 16px; }
+/* split-flap: one cell per character, Atkinson Mono, yellow on the board colour (decisions.md "Board numbers") */
+.st-flap { display: flex; flex-wrap: wrap; gap: 3px; font: 700 clamp(1.15rem, 5vw, 2.4rem)/1.25 var(--mono); }
+.st-flap .c { position: relative; display: inline-block; min-width: 1.05em; padding: .05em .04em; text-align: center;
+  background: var(--board); color: var(--yellow); border-radius: 3px;
+  animation: st-flip .5s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.st-flap .c::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgb(0 0 0 / .55); }
+.st-flap .c.sp { background: transparent; min-width: .45em; }
+.st-flap .c.sp::after { display: none; }
+@keyframes st-flip { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) { .st-flap .c { animation: none; } }
+
+.st-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.st-card { background: var(--white); border: 1px solid #e3e3e3; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.st-card h2 { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.st-count { font: 700 18px/1 var(--mono); background: var(--board); color: var(--yellow); padding: 4px 7px; }
+.st-item { overflow-wrap: anywhere; }
+.st-warn-group h3 { font-size: 14px; margin: 4px 0; }
+.st-warns { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.st-warns a { overflow-wrap: anywhere; }
+.st-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.st-facts dt { color: var(--muted); font-size: 13px; }
+.st-facts dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .st-head { margin: -14px calc(-1 * max(12px, var(--safe-r))) 0 calc(-1 * max(12px, var(--safe-l)));
+    padding: 18px max(12px, var(--safe-r)) 14px max(12px, var(--safe-l)); }
+  .st-grid { grid-template-columns: 1fr; }
+  .st-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* UX redesign: one line that says how the admin works; create-only quick actions */
+.st-how { max-width: 72ch; margin-top: -4px; }
+.st-actions .btn { min-height: 48px; }
+
+/* duck pass: white line duck beside the split-flap, on the navy header */
+.st-flap-row { display: flex; align-items: center; gap: 12px; }
+.st-duck { width: clamp(36px, 8vw, 56px); height: auto; }
+.st-flap-row .st-flap { flex: 1 1 auto; min-width: 0; }
+.st-warns { padding-left: 0; list-style: none; }
+.st-warns li { display: flex; align-items: flex-start; gap: 6px; }
+.st-warn-text { flex: 1; min-width: 0; }
+/* Health (streamline 2026-12-08, audit C T8): one row per loop; the state word, then the name and the text */
+.st-health { grid-column: 1 / -1; }
+.st-health-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.st-h { display: grid; grid-template-columns: 5.5em 9em 1fr; gap: 8px; align-items: baseline; }
+.st-h-state { font-size: 0.8em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; text-align: center; border-radius: 3px; padding: 1px 4px; }
+.st-h-ok .st-h-state { background: var(--grey); color: var(--navy); }
+.st-h-warn .st-h-state { background: var(--red); color: var(--white); }
+.st-h-unknown .st-h-state { background: var(--white); color: var(--ink); outline: 1px solid var(--muted); }
+@media (max-width: 600px) { .st-h { grid-template-columns: 5.5em 1fr; } .st-h-text { grid-column: 2; } }

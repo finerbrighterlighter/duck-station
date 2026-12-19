@@ -1,0 +1,180 @@
+/* Round C forms: Pages, CV, People, Settings. Desktop: dense two-column fields.
+   Phone (≤ 760 px): one column, 44 px targets. Since the UX redesign (Q3) the editors
+   save by themselves: no Save button, nothing floats over the fields. */
+
+.rf .rf-main { min-width: 0; }
+.rf-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.rf-head h1 { margin: 0; font-size: 22px; overflow-wrap: anywhere; }
+.rf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
+.rf-wide, .rf-grid > .rf-group { grid-column: 1 / -1; }
+.rf-group { font-size: 16px; margin: 18px 0 0; padding-top: 10px; border-top: 1px solid #e3e3e3; }
+.rf-sec { margin-top: 22px; padding-top: 12px; border-top: 1px solid #e3e3e3; }
+.rf-sec h2 { font-size: 17px; }
+.rf-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+.rf-side-h { font-size: 15px; margin: 16px 0 6px; }
+.rf-actions .row { gap: 8px; }
+.rf-yaml { margin-top: 10px; display: grid; }
+.rf-extra dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 4px 0; font-size: 13px; }
+.rf-extra dt { font-weight: 700; }
+.rf-extra dd { margin: 0; overflow-wrap: anywhere; color: var(--muted); }
+.rf-extra ul { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+.rf-warn { margin: 12px 0 0; padding: 8px 12px 8px 28px; background: #fff3b0; border-left: 4px solid var(--navy); }
+.rf-links { margin: 6px 0; padding-left: 18px; }
+.rf-links li { margin: 4px 0; }
+.rf-tabs { margin: 0 0 12px; flex-wrap: wrap; }
+.rf-tabs .btn { border-width: 2px; }
+.rf-tabs .btn + .btn { border-left: 0; }
+.rf-tabs .btn[aria-current="page"] { background: var(--navy); color: var(--white); }
+.rf-orderbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff3b0; padding: 8px 12px; margin: 8px 0; }
+fieldset.field { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+fieldset.field > legend { padding: 0; }
+
+/* reorder buttons: icon + word on desktop, icon only on a phone (aria-label keeps the words) */
+.mv { display: inline-flex; gap: 4px; }
+.mv .btn { padding: 4px 10px; }
+
+/* ordered tag lists */
+.otags-list { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; }
+.otags-item { display: flex; align-items: center; gap: 6px; background: #e6ecf7; padding: 2px 4px 2px 8px; }
+.otags-item[data-dragging] { opacity: .5; }
+.otags-n { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 1.4em; }
+.otags-t { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.otags-item .btn { background: transparent; border-color: transparent; }
+.otags-add { flex-wrap: nowrap; }
+.otags-add .input { flex: 1 1 auto; min-width: 0; }
+.otags-sugg { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.otags-sugg .btn { font-weight: 400; font-size: 13px; padding: 4px 8px; }
+
+/* typed JSON values */
+.tv-group { border-left: 3px solid #e3e3e3; padding-left: 10px !important; }
+.tv-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 12px; }
+.tv-fields > fieldset { grid-column: 1 / -1; }
+.tv-item { border: 1px solid #e3e3e3; background: var(--white); padding: 4px 10px; margin-top: 6px; }
+.tv-item > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.tv-item-actions { margin: 4px 0; }
+.tv-colour input[type="color"] { width: 44px; height: 44px; padding: 2px; border: 2px solid #cfd6e4; background: var(--white); flex: none; }
+.tv-colour .row { flex-wrap: nowrap; }
+
+/* CV */
+.cvl-sec { margin-top: 18px; }
+.cvl-head { justify-content: space-between; margin-bottom: 6px; }
+.cvl-head h2 { margin: 0; font-size: 18px; }
+.cvl-row { display: flex; align-items: center; gap: 6px; padding-right: 6px; }
+.cvl-row > a { flex: 1 1 auto; min-width: 0; }
+.cvl-row[data-dragging] { opacity: .5; }
+.cvb-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.cvb-item { border-left: 3px solid var(--navy); padding: 4px 0 4px 10px; background: var(--white); }
+.cvb-item[data-dragging] { opacity: .5; }
+.cvb-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto; gap: 6px; margin-top: 6px; align-items: center; }
+.cvb-link .error { grid-column: 1 / -1; }
+.cvb-actions { margin-top: 6px; }
+/* mini preview: the CV page's row (web/src/pages/cv.astro) */
+.cvp { border: 1px solid #e3e3e3; background: var(--white); padding: 4px 12px; font-size: 14px; }
+.cvp-row { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 10px 0; }
+.cvp-next { background: var(--yellow); padding: 10px 12px; margin: 0 -12px; }
+.cvp-when { font-family: var(--mono); color: var(--navy); }
+.cvp h3 { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.25; margin: 0; }
+.cvp p { color: #333; }
+.cvp .cvp-muted { color: var(--muted); }
+.cvp ul { margin: 6px 0 0 18px; padding: 0; color: #333; }
+.cvp-links { display: block; font-size: 12px; color: var(--muted); }
+.cvp-live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red); margin-right: 6px; vertical-align: middle; }
+.cvp-skill { background: var(--grey); padding: 10px 12px; margin: 6px 0; }
+.cvp-skill b { display: block; }
+.cvp-note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+/* People */
+.ppl-list a { flex-wrap: wrap; }
+.ppl-name { min-width: 0; overflow-wrap: anywhere; }
+.ppl-name .pill { margin-left: 6px; }
+.ppl-meta { flex-wrap: nowrap; }
+.aff-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.aff-item { border-left: 3px solid var(--navy); padding: 4px 0 4px 10px; background: var(--white); }
+.aff-item[data-dragging] { opacity: .5; }
+.aff-fields { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 0 12px; }
+.aff-fields .field { margin-top: 4px; }
+.merge-hits { margin-top: 6px; max-height: 50vh; overflow: auto; }
+.merge-map select.input { min-width: 14rem; }
+.merge-works ul { margin: 4px 0; padding-left: 18px; max-height: 30vh; overflow: auto; }
+
+/* Pages */
+.pl-sec { margin-top: 16px; }
+.pl-sec h2 { font-size: 17px; }
+.gal-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.gal-item { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; background: var(--white); border: 1px solid #e3e3e3; padding: 8px; }
+.gal-item[data-dragging] { opacity: .5; }
+.gal-item img { width: 120px; height: 120px; object-fit: cover; background: var(--grey); }
+.gal-missing { display: grid; place-items: center; width: 120px; height: 120px; background: #fbe3e8; color: var(--red); font-size: 12px; text-align: center; padding: 6px; }
+.gal-fields { display: grid; gap: 4px; align-content: start; }
+
+/* Settings */
+.ielts { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.ielts-row { display: block; }
+.ielts-row .field { margin-top: 4px; }
+.ielts-actions, .ielts-row .error { grid-column: 1 / -1; }
+.ielts-actions { margin-top: 6px; }
+
+@media (max-width: 760px) {
+  .rf-grid, .rf-cols, .aff-fields { grid-template-columns: 1fr; }
+  .mv-word { display: none; }
+  .cvb-link { grid-template-columns: 1fr 1fr; }
+  .cvb-link > .input { grid-column: 1 / -1; }
+  .ielts-set { grid-template-columns: 1fr 1fr; }
+  .ielts-set > .field:first-of-type { grid-column: 1 / -1; }
+  .gal-list { grid-template-columns: 1fr; }
+  .gal-item { grid-template-columns: 88px minmax(0, 1fr); }
+  .gal-item img, .gal-missing { width: 88px; height: 88px; }
+  .cvl-row { flex-wrap: wrap; padding: 0 6px 6px 0; }
+  .cvl-row > a { flex-basis: 100%; }
+  .cvl-row .mv { margin-left: 12px; }
+  .rf-extra dl { grid-template-columns: 1fr; }
+  .tv-fields { grid-template-columns: 1fr; }
+  .otags-item .mv .btn, .otags-item > .btn { min-width: 44px; }
+}
+
+/* Round A rule: every tap target at least 44 px on a phone, also text links in hints */
+@media (max-width: 760px) {
+  .rf .hint a, .rf p.muted a, .rf summary, .rf-links a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.rf summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.cvb-link > .btn { justify-self: start; }
+/* ordered tags in narrow columns: icon-only move buttons, the text keeps the width */
+.otags .mv-word { display: none; }
+.otags .otags-t { flex: 1 1 6em; }
+.otags .mv .btn, .otags-item > .btn { padding: 4px 8px; min-width: 44px; }
+.otags .otags-add { flex-wrap: nowrap; }
+.rf-cols .otags-add .btn { flex: none; }
+
+/* ---- shared editor parts (forms/editor.tsx, UX redesign 2026-12-03) ---- */
+/* the save state and its one-line hint, at the top of the side panel */
+.save-line { margin: 0 0 10px; padding: 8px 10px; background: var(--grey, #f2f2f2); border-left: 4px solid var(--navy); }
+.save-line .save-state { margin: 0; font-weight: 700; }
+.save-line .hint { margin: 2px 0 0; }
+/* "required" after a label */
+span.req { margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--navy); text-transform: lowercase; }
+span.req::before { content: "• "; color: var(--red); }
+/* folding sections with a visible name */
+.fsec { margin-top: 14px; border-top: 1px solid #e3e3e3; }
+.fsec > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
+.fsec > summary::-webkit-details-marker { display: none; }
+.fsec > summary::before { content: "▸"; color: var(--navy); font-size: 14px; width: 1em; }
+.fsec[open] > summary::before { content: "▾"; }
+.fsec > summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.fsec-h { font-size: 16px; margin: 0; }
+.fsec-body { padding: 0 0 8px; }
+fieldset.fsec-plain { border: 0; padding: 0; margin: 10px 0 0; min-width: 0; }
+fieldset.fsec-plain > legend.fsec-h { padding: 0; margin-bottom: 4px; }
+/* Edit | Preview */
+.editor-tabs { margin: 10px 0 12px; }
+/* Publish at */
+.publish-at { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e3e3e3; }
+/* side by side only when both fit (Phase 0 bug 7): the day (input and the date in words) and the time stack in a narrow panel */
+.publish-at .pa-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 10px; }
+.publish-at .date-row { flex-wrap: wrap; gap: 4px 10px; }
+.publish-at .date-row .input { flex: 1 1 11rem; min-width: 11rem; }
+.publish-at input[type="time"] { min-width: 9rem; }
+.publish-at .pa-on { margin: 0 0 6px; }
+.publish-at input[type="time"] { min-height: 44px; }
+@media (max-width: 760px) {
+  .publish-at .pa-row { grid-template-columns: 1fr; }
+}

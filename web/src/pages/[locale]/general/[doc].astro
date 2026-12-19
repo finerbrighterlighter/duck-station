@@ -1,0 +1,26 @@
+---
+/**
+ * /<prefix>/general/<doc>/: a language's protected documents (noindex), one per `pages` record of
+ * that language with layout protected-document under its prefix (e.g. /mm/general/bds-transcript/).
+ * Template: templates/general/[doc].astro (localisation S5): the same deterrent gate, NOT access control.
+ */
+import Doc from "../../../templates/general/[doc].astro";
+import { loadAll, type Page } from "../../../lib/pb";
+import type { Language } from "../../../i18n/languages";
+import { prefixedOn } from "../../../i18n/routes";
+
+export async function getStaticPaths() {
+  const site = await loadAll();
+  return prefixedOn(site).flatMap((l) => site.pages
+    .filter((p) => p.lang === l.id && p.data?.layout === "protected-document")
+    .map((page) => {
+      const m = page.url.match(new RegExp(`^/${l.prefix}/general/([^/]+)/$`));
+      if (!m) throw new Error(`protected document outside /${l.prefix}/general/: ${page.url}`);
+      return { params: { locale: l.prefix, doc: m[1] }, props: { language: l, page } };
+    }));
+}
+
+const site = await loadAll();
+const { language, page } = Astro.props as { language: Language; page: Page };
+---
+<Doc lang={language} site={site} page={page} />

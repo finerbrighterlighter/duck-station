@@ -1,0 +1,216 @@
+[
+ {
+  "kind": "birthday",
+  "duck": "birthday",
+  "label": "Birthday duck. Another lap around the sun.",
+  "group": "birthday"
+ },
+ {
+  "kind": "aurora",
+  "duck": "aurora",
+  "label": "Maybe we see the northern lights now.",
+  "group": "aurora",
+  "link": "https://en.wikipedia.org/wiki/Aurora"
+ },
+ {
+  "from": "04-13",
+  "until": "04-13",
+  "duck": "songkran",
+  "label": "Songkran, the Thai new year",
+  "group": "th",
+  "link": "https://en.wikipedia.org/wiki/Songkran_(Thailand)"
+ },
+ {
+  "from": "04-13",
+  "until": "04-16",
+  "duck": "thingyan",
+  "label": "Thingyan, the Myanmar water festival",
+  "group": "mm",
+  "link": "https://en.wikipedia.org/wiki/Thingyan"
+ },
+ {
+  "from": "04-17",
+  "until": "04-17",
+  "duck": "mont-lone-yay-baw",
+  "label": "Myanmar New Year: mont lone yay baw",
+  "group": "mm",
+  "link": "https://en.wikipedia.org/wiki/Thingyan"
+ },
+ {
+  "from": "10-14",
+  "until": "10-16",
+  "duck": "thadingyut",
+  "label": "Thadingyut, the festival of lights",
+  "group": "mm",
+  "link": "https://en.wikipedia.org/wiki/Thadingyut_Festival"
+ },
+ {
+  "from": "11-12",
+  "until": "11-14",
+  "duck": "tazaungdaing",
+  "label": "Tazaungdaing, the fire balloon festival",
+  "group": "mm",
+  "link": "https://en.wikipedia.org/wiki/Tazaungdaing_Festival"
+ },
+ {
+  "from": "02-19",
+  "until": "02-20",
+  "duck": "htamane",
+  "label": "Tabodwe full moon: Htamane, the sticky rice festival",
+  "group": "mm",
+  "link": "https://en.wikipedia.org/wiki/Htamane",
+  "note": "Tabodwe (Htamane)"
+ },
+ {
+  "from": "05-17",
+  "until": "05-17",
+  "duck": "syttende-mai",
+  "label": "17 May, Norway's Constitution Day",
+  "group": "no",
+  "link": "https://en.wikipedia.org/wiki/Constitution_Day_(Norway)"
+ },
+ {
+  "from": "05-01",
+  "until": "05-16",
+  "duck": "russ",
+  "label": "Russ season in Norway",
+  "group": "no",
+  "link": "https://en.wikipedia.org/wiki/Russefeiring"
+ },
+ {
+  "kind": "holiday",
+  "id": "paaske",
+  "duck": "paaske",
+  "label": "Påske: Easter at the cabin",
+  "group": "no",
+  "link": "https://en.wikipedia.org/wiki/Easter"
+ },
+ {
+  "from": "06-23",
+  "until": "06-23",
+  "duck": "sankthans",
+  "label": "Sankthans, Norwegian midsummer",
+  "group": "no",
+  "link": "https://en.wikipedia.org/wiki/Midsummer#Norway"
+ },
+ {
+  "from": "12-24",
+  "until": "12-24",
+  "duck": "santa",
+  "label": "Christmas Eve",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Christmas_Eve"
+ },
+ {
+  "from": "12-20",
+  "until": "12-26",
+  "duck": "nisse",
+  "label": "God jul",
+  "group": "no",
+  "link": "https://en.wikipedia.org/wiki/Christmas_in_Norway"
+ },
+ {
+  "kind": "holiday",
+  "id": "morsdag",
+  "duck": "mothers-day",
+  "label": "Morsdag",
+  "group": "no",
+  "link": "https://en.wikipedia.org/wiki/Mother's_Day"
+ },
+ {
+  "kind": "holiday",
+  "id": "farsdag",
+  "duck": "fathers-day",
+  "label": "Farsdag",
+  "group": "no",
+  "link": "https://en.wikipedia.org/wiki/Father's_Day"
+ },
+ {
+  "from": "12-31",
+  "until": "12-31",
+  "duck": "new-year",
+  "label": "Happy new year",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/New_Year's_Eve"
+ },
+ {
+  "from": "01-01",
+  "until": "01-01",
+  "duck": "sleep",
+  "label": "Sleeping off the new year",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/New_Year's_Day"
+ },
+ {
+  "kind": "holiday",
+  "id": "lunar-new-year",
+  "duck": "lunar-new-year",
+  "label": "Lunar New Year",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Lunar_New_Year"
+ },
+ {
+  "from": "02-14",
+  "until": "02-14",
+  "duck": "valentine",
+  "label": "Valentine's Day",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Valentine's_Day"
+ },
+ {
+  "from": "03-08",
+  "until": "03-08",
+  "duck": "womens-day",
+  "label": "International Women's Day",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/International_Women's_Day"
+ },
+ {
+  "from": "04-01",
+  "until": "04-01",
+  "duck": "wink",
+  "label": "April Fools' Day",
+  "group": "global",
+  "link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+ },
+ {
+  "kind": "holiday",
+  "id": "easter",
+  "duck": "easter",
+  "label": "Easter",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Easter"
+ },
+ {
+  "from": "04-22",
+  "until": "04-22",
+  "duck": "earth-day",
+  "label": "Earth Day",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Earth_Day"
+ },
+ {
+  "kind": "holiday",
+  "id": "mothers-day",
+  "duck": "mothers-day",
+  "label": "Mother's Day",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Mother's_Day"
+ },
+ {
+  "kind": "holiday",
+  "id": "fathers-day",
+  "duck": "fathers-day",
+  "label": "Father's Day",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Father's_Day"
+ },
+ {
+  "from": "10-31",
+  "until": "10-31",
+  "duck": "halloween",
+  "label": "Halloween",
+  "group": "global",
+  "link": "https://en.wikipedia.org/wiki/Halloween"
+ }
+]

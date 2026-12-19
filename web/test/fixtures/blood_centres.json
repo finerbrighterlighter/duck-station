@@ -1,0 +1,127 @@
+[
+ {
+  "collectionId": "pbc_1832193154",
+  "collectionName": "blood_centres",
+  "id": "l31ai38dtbmh9xi",
+  "published": {
+   "data": {
+    "address": "270 Rama VI Rd, Thung Phaya Thai, Ratchathewi, Bangkok, Thailand 10400",
+    "geo": "https://goo.gl/maps/BuxTjdq52jfdWp2f9",
+    "mm": {
+     "address": "၂၇၀ ရာမာ ၆ လမ်း၊ သုံးဖယာထိုင်း၊ ရာချ်ထေဝီ၊ ဘန်ကောက်မြို့၊ ထိုင်းနိုင်ငံ ၁၀၄၀၀",
+     "geo": "https://goo.gl/maps/BuxTjdq52jfdWp2f9",
+     "link": "https://www.rama.mahidol.ac.th/patho/th/Laboratory/blood_bank",
+     "name": "ရာမာသီဘိုဒီဆေးရုံကြီး",
+     "note": "ထိုင်းဘာသာ",
+     "phone": "၀ ၂၂၀၁ ၁၂၁၉၊ ၀ ၂၂၀၁ ၁၂၂၉"
+    },
+    "note": "in Thai",
+    "phone": "0 2201 1219, 0 2201 1229"
+   },
+   "name": "Ramathibodi Hospital",
+   "url": "https://www.rama.mahidol.ac.th/patho/th/Laboratory/blood_bank",
+   "order": 0
+  },
+  "published_at": "2026-12-02 19:36:41.000Z"
+ },
+ {
+  "collectionId": "pbc_1832193154",
+  "collectionName": "blood_centres",
+  "id": "83kup2t6y1drqb4",
+  "published": {
+   "data": {
+    "address": "1871 Henri Dunant Road, Pathum Wan, Bangkok, Thailand 10330",
+    "geo": "https://g.page/nbctrc?share",
+    "mm": {
+     "address": "၁၈၇၁ အွန်နရီ ဒူးနန့် လမ်း၊ ပထုံဝမ်၊ ဘန်ကောက်မြို့၊ ထိုင်းနိုင်ငံ ၁၀၃၃၀",
+     "geo": "https://g.page/nbctrc?share",
+     "link": "https://blooddonationthai.com/",
+     "name": "အမျိုးသား သွေးဌာန၊ ထိုင်းနိုင်ငံ ကြက်ခြေနီအသင်း",
+     "note": "ထိုင်းဘာသာ",
+     "phone": "၀ ၂၂၆၃ ၉၆၀၀-၉၉၊ ၀ ၂၂၅၆ ၄၃၀၀"
+    },
+    "note": "in Thai",
+    "phone": "0 2263 9600-99, 0 2256 4300"
+   },
+   "name": "National Blood Center, Thai Red Cross Society",
+   "url": "https://blooddonationthai.com/",
+   "order": 1
+  },
+  "published_at": "2026-12-02 19:36:41.000Z"
+ },
+ {
+  "collectionId": "pbc_1832193154",
+  "collectionName": "blood_centres",
+  "id": "m2rnvu7ed7c1fro",
+  "published": {
+   "data": {
+    "address": "97, Corner of Bogyoke Aung San Road and Shwedagon Pagoda Road, Latha, Yangon, Myanmar 11131",
+    "geo": "https://goo.gl/maps/i6zzRPL9iyRkGQsd8",
+    "mm": {
+     "address": "အမှတ် ၉၇၊ ဗိုလ်ချုပ်အောင်ဆန်းလမ်းနှင့် ရွှေတိဂုံဘုရားလမ်းထောင့်၊ လသာမြို့နယ်၊ ရန်ကုန်မြို့၊ မြန်မာနိုင်ငံ ၁၁၁၃၁",
+     "geo": "https://goo.gl/maps/i6zzRPL9iyRkGQsd8",
+     "link": "https://www.donatebloodmyanmar.org/",
+     "name": "အမျိုးသား သွေးဌာန (မြန်မာ)",
+     "note": "မြန်မာဘာသာ",
+     "phone": "၀၁ ၃၇၂ ၇၅၃"
+    },
+    "note": "in Burmese",
+    "phone": "01 372 753"
+   },
+   "name": "National Blood Center, Myanmar",
+   "url": "https://www.donatebloodmyanmar.org/",
+   "order": 2
+  },
+  "published_at": "2026-12-02 19:36:41.000Z"
+ },
+ {
+  "collectionId": "pbc_1832193154",
+  "collectionName": "blood_centres",
+  "id": "sr8rxot53pge8uc",
+  "published": {
+   "data": {
+    "address": "Bangkok; Chiang Mai; Koh Samui",
+    "geo": null,
+    "mm": {
+     "address": "ဘန်ကောက်၊ ချင်းမိုင်၊ ကိုစမွေ",
+     "geo": null,
+     "link": "https://web.facebook.com/groups/1059111434217206",
+     "name": "ထိုင်းနိုင်ငံ RH- သွေးလှူဒါန်းမှု ကွန်ရက်",
+     "note": "အင်္ဂလိပ်ဘာသာ",
+     "phone": ""
+    },
+    "note": "in English",
+    "phone": ""
+   },
+   "name": "Thailand RH- Blood Donation",
+   "url": "https://web.facebook.com/groups/1059111434217206",
+   "order": 3
+  },
+  "published_at": "2026-12-02 19:36:41.000Z"
+ },
+ {
+  "collectionId": "pbc_1832193154",
+  "collectionName": "blood_centres",
+  "id": "a5fngx6zocmo8g7",
+  "published": {
+   "data": {
+    "address": null,
+    "geo": "https://goo.gl/maps/i6zzRPL9iyRkGQsd8",
+    "mm": {
+     "address": null,
+     "geo": "https://goo.gl/maps/i6zzRPL9iyRkGQsd8",
+     "link": "https://en.wikipedia.org/wiki/List_of_blood_donation_agencies",
+     "name": "သွေးလှူဒါန်းရေး အဖွဲ့အစည်းများ စာရင်း",
+     "note": "ဝီကီပီးဒီးယား",
+     "phone": null
+    },
+    "note": "Wikipedia",
+    "phone": null
+   },
+   "name": "List of blood donation agencies",
+   "url": "https://en.wikipedia.org/wiki/List_of_blood_donation_agencies",
+   "order": 4
+  },
+  "published_at": "2026-12-02 19:36:42.000Z"
+ }
+]

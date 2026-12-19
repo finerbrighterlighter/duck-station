@@ -1,0 +1,559 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-05T06:47:00Z",
+ "accounts": [
+  "finerbrighterlighter",
+  "CEB-Data-Science-Clinical-Informatics",
+  "rrwabina"
+ ],
+ "repos": {
+  "CEB-Data-Science-Clinical-Informatics/.github": {
+   "name": ".github",
+   "owner": "CEB-Data-Science-Clinical-Informatics",
+   "description": "",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2026-10-30T03:47:50Z",
+   "created_at": "2024-01-16T02:08:32Z",
+   "url": "https://github.com/CEB-Data-Science-Clinical-Informatics/.github",
+   "fork": false,
+   "archived": false
+  },
+  "CEB-Data-Science-Clinical-Informatics/AF-Stroke-Dementia-Cohorts": {
+   "name": "AF-Stroke-Dementia-Cohorts",
+   "owner": "CEB-Data-Science-Clinical-Informatics",
+   "description": "",
+   "language": "Jupyter Notebook",
+   "stars": 0,
+   "pushed_at": "2024-11-13T08:32:37Z",
+   "created_at": "2024-03-05T02:27:52Z",
+   "url": "https://github.com/CEB-Data-Science-Clinical-Informatics/AF-Stroke-Dementia-Cohorts",
+   "fork": false,
+   "archived": false
+  },
+  "CEB-Data-Science-Clinical-Informatics/Dementia-Cohort": {
+   "name": "Dementia-Cohort",
+   "owner": "CEB-Data-Science-Clinical-Informatics",
+   "description": "Codes regarding Dementia Data Warehouse",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-10-30T03:23:15Z",
+   "created_at": "2026-04-16T08:26:45Z",
+   "url": "https://github.com/CEB-Data-Science-Clinical-Informatics/Dementia-Cohort",
+   "fork": false,
+   "archived": false
+  },
+  "CEB-Data-Science-Clinical-Informatics/Hypertension-Cohort": {
+   "name": "Hypertension-Cohort",
+   "owner": "CEB-Data-Science-Clinical-Informatics",
+   "description": "Codes regarding Hypertension Data Warehouse",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-10-29T08:05:15Z",
+   "created_at": "2023-11-13T07:08:51Z",
+   "url": "https://github.com/CEB-Data-Science-Clinical-Informatics/Hypertension-Cohort",
+   "fork": false,
+   "archived": false
+  },
+  "CEB-Data-Science-Clinical-Informatics/Lab_Harmonization": {
+   "name": "Lab_Harmonization",
+   "owner": "CEB-Data-Science-Clinical-Informatics",
+   "description": "",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-11-18T06:26:02Z",
+   "created_at": "2026-09-04T14:56:53Z",
+   "url": "https://github.com/CEB-Data-Science-Clinical-Informatics/Lab_Harmonization",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/AQ10_questionnaire": {
+   "name": "AQ10_questionnaire",
+   "owner": "finerbrighterlighter",
+   "description": "AQ10_dataset_for_adolescent",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2025-12-17T05:17:15Z",
+   "created_at": "2020-03-05T08:10:22Z",
+   "url": "https://github.com/finerbrighterlighter/AQ10_questionnaire",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/AniPy": {
+   "name": "AniPy",
+   "owner": "finerbrighterlighter",
+   "description": "Backup and export user's Anilist, Convert Anilist to MAL Export.",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2023-02-15T00:33:38Z",
+   "created_at": "2023-02-16T06:37:03Z",
+   "url": "https://github.com/finerbrighterlighter/AniPy",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/DynamicDeepHit": {
+   "name": "DynamicDeepHit",
+   "owner": "finerbrighterlighter",
+   "description": "Dynamic Deep Hit - Pytorch implementation [Auton Survival]",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-02-24T09:00:25Z",
+   "created_at": "2026-02-24T08:49:47Z",
+   "url": "https://github.com/finerbrighterlighter/DynamicDeepHit",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/MixRF": {
+   "name": "MixRF",
+   "owner": "finerbrighterlighter",
+   "description": "A random-forest-based approach for imputing clustered incomplete data",
+   "language": "R",
+   "stars": 0,
+   "pushed_at": "2021-05-14T03:12:53Z",
+   "created_at": "2021-02-24T04:59:06Z",
+   "url": "https://github.com/finerbrighterlighter/MixRF",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/Size.AI-Deployment": {
+   "name": "Size.AI-Deployment",
+   "owner": "finerbrighterlighter",
+   "description": "Containerized version of crowd counting model to be deployed on google cloud run",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2021-02-04T14:49:05Z",
+   "created_at": "2021-02-09T11:04:24Z",
+   "url": "https://github.com/finerbrighterlighter/Size.AI-Deployment",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/adaBoost": {
+   "name": "adaBoost",
+   "owner": "finerbrighterlighter",
+   "description": "RADS 605 - Adaptive Boosting",
+   "language": "Jupyter Notebook",
+   "stars": 0,
+   "pushed_at": "2020-06-01T20:40:03Z",
+   "created_at": "2020-06-01T20:38:34Z",
+   "url": "https://github.com/finerbrighterlighter/adaBoost",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/al-folio": {
+   "name": "al-folio",
+   "owner": "finerbrighterlighter",
+   "description": "A beautiful, simple, clean, and responsive Jekyll theme for academics",
+   "language": "JavaScript",
+   "stars": 0,
+   "pushed_at": "2022-06-24T03:54:41Z",
+   "created_at": "2022-06-24T03:16:33Z",
+   "url": "https://github.com/finerbrighterlighter/al-folio",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/apriori_python": {
+   "name": "apriori_python",
+   "owner": "finerbrighterlighter",
+   "description": "RADS 604 - Association Rule Learning",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2020-03-29T17:42:20Z",
+   "created_at": "2020-03-29T17:40:58Z",
+   "url": "https://github.com/finerbrighterlighter/apriori_python",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/beta.gihub.io": {
+   "name": "beta.gihub.io",
+   "owner": "finerbrighterlighter",
+   "description": "Minimalist is a Jekyll theme inspired by the Minimal theme ",
+   "language": "HTML",
+   "stars": 0,
+   "pushed_at": "2023-05-12T08:08:30Z",
+   "created_at": "2022-06-08T03:33:08Z",
+   "url": "https://github.com/finerbrighterlighter/beta.gihub.io",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/codexbar-xfce-genmon": {
+   "name": "codexbar-xfce-genmon",
+   "owner": "finerbrighterlighter",
+   "description": "codexbar-xfce-genmon is a small XFCE Generic Monitor integration for OpenAI Codex usage. Designed as a lightweight standalone alternative to the Waybar-only codexbar package.",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-10-05T11:31:18Z",
+   "created_at": "2026-05-14T12:03:11Z",
+   "url": "https://github.com/finerbrighterlighter/codexbar-xfce-genmon",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/duck-mascot": {
+   "name": "duck-mascot",
+   "owner": "finerbrighterlighter",
+   "description": "Yellow isometric duck mascot kit: SVG, PNG, ICO, 3D, and a build-your-own-duck web page.",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-12-05T03:47:21Z",
+   "created_at": "2026-12-04T13:11:56Z",
+   "url": "https://github.com/finerbrighterlighter/duck-mascot",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/finerbrighterlighter.github.io": {
+   "name": "finerbrighterlighter.github.io",
+   "owner": "finerbrighterlighter",
+   "description": "website building",
+   "language": "JavaScript",
+   "stars": 0,
+   "pushed_at": "2026-08-07T00:43:57Z",
+   "created_at": "2022-05-10T03:36:09Z",
+   "url": "https://github.com/finerbrighterlighter/finerbrighterlighter.github.io",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/forward.github.io": {
+   "name": "forward.github.io",
+   "owner": "finerbrighterlighter",
+   "description": "",
+   "language": "HTML",
+   "stars": 0,
+   "pushed_at": "2022-06-08T06:01:20Z",
+   "created_at": "2022-06-07T08:08:26Z",
+   "url": "https://github.com/finerbrighterlighter/forward.github.io",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/genetic_algorithm": {
+   "name": "genetic_algorithm",
+   "owner": "finerbrighterlighter",
+   "description": "RADS604 - Genetic Algorithm",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2020-03-29T17:46:56Z",
+   "created_at": "2020-03-29T17:45:12Z",
+   "url": "https://github.com/finerbrighterlighter/genetic_algorithm",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/glance-dashboard": {
+   "name": "glance-dashboard",
+   "owner": "finerbrighterlighter",
+   "description": "",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-10-20T04:28:48Z",
+   "created_at": "2026-01-21T05:20:52Z",
+   "url": "https://github.com/finerbrighterlighter/glance-dashboard",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/goatcounter-dashboard": {
+   "name": "goatcounter-dashboard",
+   "owner": "finerbrighterlighter",
+   "description": "🐐 A modern, beautiful dashboard for GoatCounter analytics - dark mode, interactive charts, demo mode, world map, responsive design. No server required.",
+   "language": "HTML",
+   "stars": 0,
+   "pushed_at": "2026-12-04T01:41:20Z",
+   "created_at": "2026-10-20T14:54:09Z",
+   "url": "https://github.com/finerbrighterlighter/goatcounter-dashboard",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/hello-world": {
+   "name": "hello-world",
+   "owner": "finerbrighterlighter",
+   "description": "",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2019-09-15T21:17:35Z",
+   "created_at": "2019-09-15T21:11:03Z",
+   "url": "https://github.com/finerbrighterlighter/hello-world",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/hteza": {
+   "name": "hteza",
+   "owner": "finerbrighterlighter",
+   "description": "GH pages repo",
+   "language": "HTML",
+   "stars": 0,
+   "pushed_at": "2021-05-16T12:47:02Z",
+   "created_at": "2021-05-16T12:43:32Z",
+   "url": "https://github.com/finerbrighterlighter/hteza",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/hugo_between": {
+   "name": "hugo_between",
+   "owner": "finerbrighterlighter",
+   "description": "Personal website of Htun Teza — health-data researcher, dentist by training, and occasional over-engineer of personal websites.  Built with Hugo. Perpetually in beta.",
+   "language": "JavaScript",
+   "stars": 0,
+   "pushed_at": "2026-12-05T04:36:12Z",
+   "created_at": "2026-09-18T13:00:51Z",
+   "url": "https://github.com/finerbrighterlighter/hugo_between",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/hyde": {
+   "name": "hyde",
+   "owner": "finerbrighterlighter",
+   "description": "A brazen two-column theme for Jekyll.",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2022-03-04T01:30:37Z",
+   "created_at": "2022-05-10T07:45:57Z",
+   "url": "https://github.com/finerbrighterlighter/hyde",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/jekyll-photos": {
+   "name": "jekyll-photos",
+   "owner": "finerbrighterlighter",
+   "description": "Dead simple solution to add a photo gallery to a Jekyll site.",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2019-05-08T15:58:48Z",
+   "created_at": "2022-10-28T03:18:29Z",
+   "url": "https://github.com/finerbrighterlighter/jekyll-photos",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/keymagic": {
+   "name": "keymagic",
+   "owner": "finerbrighterlighter",
+   "description": "Official KeyMagic Git Repo",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2019-09-27T10:26:35Z",
+   "created_at": "2019-09-30T11:25:24Z",
+   "url": "https://github.com/finerbrighterlighter/keymagic",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/label_propagation": {
+   "name": "label_propagation",
+   "owner": "finerbrighterlighter",
+   "description": "RADS604 - Semi Supervised Learning",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2020-03-29T17:38:29Z",
+   "created_at": "2020-03-29T17:36:49Z",
+   "url": "https://github.com/finerbrighterlighter/label_propagation",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/lanyon": {
+   "name": "lanyon",
+   "owner": "finerbrighterlighter",
+   "description": "A content-first, sliding sidebar theme for Jekyll.",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2022-04-14T21:01:58Z",
+   "created_at": "2022-05-10T06:21:20Z",
+   "url": "https://github.com/finerbrighterlighter/lanyon",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/logistic_regression": {
+   "name": "logistic_regression",
+   "owner": "finerbrighterlighter",
+   "description": "RACE626 - Logistic Regression and Clinical Prediction Score",
+   "language": "Stata",
+   "stars": 0,
+   "pushed_at": "2020-03-29T18:03:25Z",
+   "created_at": "2020-03-29T17:55:33Z",
+   "url": "https://github.com/finerbrighterlighter/logistic_regression",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/longitudinal_data_analysis": {
+   "name": "longitudinal_data_analysis",
+   "owner": "finerbrighterlighter",
+   "description": "RACE626 - Longitudinal Data Analysis",
+   "language": "Stata",
+   "stars": 0,
+   "pushed_at": "2020-03-29T18:01:58Z",
+   "created_at": "2020-03-29T18:00:46Z",
+   "url": "https://github.com/finerbrighterlighter/longitudinal_data_analysis",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/myanmar_covid19": {
+   "name": "myanmar_covid19",
+   "owner": "finerbrighterlighter",
+   "description": "This currently is a work in progress. The code is still a mess. The visualizations get added when I feel like adding. More importantly, some corrections have been done to the datasets which leads to inconsistencies between current and past plots. ",
+   "language": "Jupyter Notebook",
+   "stars": 1,
+   "pushed_at": "2022-06-22T02:03:55Z",
+   "created_at": "2020-03-28T11:14:38Z",
+   "url": "https://github.com/finerbrighterlighter/myanmar_covid19",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/personal_web_hugo": {
+   "name": "personal_web_hugo",
+   "owner": "finerbrighterlighter",
+   "description": "Hugo-powered personal site with a terminal aesthetic and live sidebar panels. Archived now.",
+   "language": "JavaScript",
+   "stars": 1,
+   "pushed_at": "2026-09-18T13:22:34Z",
+   "created_at": "2026-03-11T17:36:57Z",
+   "url": "https://github.com/finerbrighterlighter/personal_web_hugo",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/portrait-art": {
+   "name": "portrait-art",
+   "owner": "finerbrighterlighter",
+   "description": "Code-made vector portraits (engraving, halftone, stipple) from my photos, with a reusable portrait kit.",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2026-12-05T04:46:05Z",
+   "created_at": "2026-12-05T04:14:56Z",
+   "url": "https://github.com/finerbrighterlighter/portrait-art",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/randomforest": {
+   "name": "randomforest",
+   "owner": "finerbrighterlighter",
+   "description": "RADS 605 - Random Forest",
+   "language": "Jupyter Notebook",
+   "stars": 0,
+   "pushed_at": "2020-06-12T15:38:25Z",
+   "created_at": "2020-06-12T15:36:14Z",
+   "url": "https://github.com/finerbrighterlighter/randomforest",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/sentimental_analysis": {
+   "name": "sentimental_analysis",
+   "owner": "finerbrighterlighter",
+   "description": "Assignment for RADS 611: Advanced Modeling Techniques - Natural Language Processing. The data is scrapped from Honestdocs (http://www.honestdocs.co/).",
+   "language": "Jupyter Notebook",
+   "stars": 0,
+   "pushed_at": "2020-05-16T16:39:09Z",
+   "created_at": "2020-05-16T11:53:12Z",
+   "url": "https://github.com/finerbrighterlighter/sentimental_analysis",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/shiny-robot": {
+   "name": "shiny-robot",
+   "owner": "finerbrighterlighter",
+   "description": "",
+   "language": "",
+   "stars": 0,
+   "pushed_at": "2022-06-24T03:13:34Z",
+   "created_at": "2022-06-24T03:13:33Z",
+   "url": "https://github.com/finerbrighterlighter/shiny-robot",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/survival_analysis": {
+   "name": "survival_analysis",
+   "owner": "finerbrighterlighter",
+   "description": "RACE626 - Survival Analysis",
+   "language": "Stata",
+   "stars": 0,
+   "pushed_at": "2020-03-29T18:02:47Z",
+   "created_at": "2020-03-29T17:58:45Z",
+   "url": "https://github.com/finerbrighterlighter/survival_analysis",
+   "fork": false,
+   "archived": false
+  },
+  "finerbrighterlighter/swot": {
+   "name": "swot",
+   "owner": "finerbrighterlighter",
+   "description": "Identify email addresses or domains names that belong to colleges or universities. Help automate the process of approving or rejecting academic discounts.",
+   "language": "Kotlin",
+   "stars": 0,
+   "pushed_at": "2021-09-02T02:44:56Z",
+   "created_at": "2021-09-02T02:41:32Z",
+   "url": "https://github.com/finerbrighterlighter/swot",
+   "fork": true,
+   "archived": false
+  },
+  "finerbrighterlighter/uci_heart_test": {
+   "name": "uci_heart_test",
+   "owner": "finerbrighterlighter",
+   "description": "",
+   "language": "Python",
+   "stars": 0,
+   "pushed_at": "2020-01-27T05:47:16Z",
+   "created_at": "2020-01-27T04:39:52Z",
+   "url": "https://github.com/finerbrighterlighter/uci_heart_test",
+   "fork": false,
+   "archived": false
+  },
+  "rrwabina/uncertainty-imputation": {
+   "name": "uncertainty-imputation",
+   "owner": "rrwabina",
+   "description": "Uncertainty-aware iterative imputation for tabular data, guided by acquisition functions.",
+   "language": "Python",
+   "stars": 2,
+   "pushed_at": "2026-04-22T14:09:40Z",
+   "created_at": "2026-04-17T07:06:06Z",
+   "url": "https://github.com/rrwabina/uncertainty-imputation",
+   "fork": false,
+   "archived": false
+  }
+ },
+ "latest": {
+  "pushed": "finerbrighterlighter/portrait-art",
+  "created": "finerbrighterlighter/portrait-art"
+ },
+ "activity": {
+  "weeks": [
+   {
+    "week": "2026-09-14",
+    "pushes": 0
+   },
+   {
+    "week": "2026-09-21",
+    "pushes": 0
+   },
+   {
+    "week": "2026-09-28",
+    "pushes": 0
+   },
+   {
+    "week": "2026-10-05",
+    "pushes": 0
+   },
+   {
+    "week": "2026-10-12",
+    "pushes": 0
+   },
+   {
+    "week": "2026-10-19",
+    "pushes": 0
+   },
+   {
+    "week": "2026-10-26",
+    "pushes": 0
+   },
+   {
+    "week": "2026-11-02",
+    "pushes": 0
+   },
+   {
+    "week": "2026-11-09",
+    "pushes": 3
+   },
+   {
+    "week": "2026-11-16",
+    "pushes": 3
+   },
+   {
+    "week": "2026-11-23",
+    "pushes": 0
+   },
+   {
+    "week": "2026-11-30",
+    "pushes": 2
+   }
+  ]
+ }
+}
