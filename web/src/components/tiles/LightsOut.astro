@@ -1,0 +1,22 @@
+---
+/**
+ * Lights out (small, wide): the next F1 session, its day and time (option `time`: the visitor's zone, default, or Based in) and the time to it; more than 14 days away: "No racing for N days.". now.json `f1`.
+ * Plan docs/plans/done/2026-12-05-tiles-b.md; markup lib/feed-tiles.ts (the admin board draws the same);
+ * live values public/js/tiles-feeds.js. The build writes the values of the mirrored now.json.
+ */
+import { readNow } from "../../lib/now";
+import { basedIn, packMoves } from "../../lib/based-in";
+import { lightsOutHtml } from "../../lib/feed-tiles";
+import { labelOf, optionOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import FeedsScript from "./FeedsScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"LightsOut">;
+const { tile, site, lang } = Astro.props;
+const at = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const place = basedIn(site?.settings, at);
+const base = { zone: place.zone, city: place.city, moves: packMoves(site?.settings, at) || undefined };
+const local = optionOf("LightsOut", tile.settings, "time") !== "base";
+const html = lightsOutHtml(readNow(), { label: labelOf(tile, lang), lang, at, size: tile.size, base, local });
+---
+<InlineCss type="LightsOut" base="_feed" /><FeedsScript f1={local} /><Fragment set:html={html} />

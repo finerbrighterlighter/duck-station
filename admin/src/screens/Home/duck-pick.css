@@ -1,0 +1,15 @@
+/* Duck picker (DuckPicker.tsx; tile duck option 2026-12-04, moved out of home.css by the more ducks pass:
+   the post editor and Settings, Ducks use it too) */
+.duck-pick-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.duck-pick-now { width: 40px; height: 40px; }
+.duck-pick-name { text-transform: capitalize; }
+.duck-pick-panel { margin-top: 8px; padding: 10px; border: 1px solid var(--navy); background: var(--white, #fff); max-height: 420px; overflow: auto; }
+.duck-pick-search { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.duck-pick-search .input { flex: 1 1 auto; }
+.duck-pick-group h4 { margin: 10px 0 4px; font-size: .85rem; }
+.duck-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
+.duck-pick-b { display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border: 1px solid transparent; background: none;
+  color: inherit; font: inherit; font-size: .75rem; text-transform: capitalize; cursor: pointer; }
+.duck-pick-b img { width: 48px; height: 48px; }
+.duck-pick-b:hover, .duck-pick-b:focus-visible { border-color: var(--navy); }
+.duck-pick-b[aria-pressed="true"] { border-color: var(--navy); background: var(--yellow); }

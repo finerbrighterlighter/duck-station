@@ -1,0 +1,12 @@
+/* Authorship (lib/hugo-tiles.ts authorshipHtml): one bar per place, the number after it */
+.t-Authorship .au { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+.t-Authorship .au-r { display: grid; grid-template-columns: minmax(5.5em, auto) 1fr 4.5ch; align-items: center; gap: 10px; font-size: var(--step--1); }
+.t-Authorship .au-b { height: 12px; background: var(--t-rule); }
+.t-Authorship .au-b i { display: block; height: 100%; background: var(--t-ring); }
+.t-Authorship .au-n { font-family: var(--mono); color: var(--t-hi); text-align: right; white-space: nowrap; }
+.t-Authorship .au-n small { font-size: .8em; opacity: .8; }
+.t-Authorship .s-large .au-r { grid-template-columns: minmax(7em, auto) 1fr 8ch; font-size: var(--step-0); }
+.t-Authorship .s-large .au-b { height: 20px; }
+.t-Authorship .au-sub, .t-Authorship .au-none { flex: none; }
+.t-Authorship a.stretch:hover, .t-Authorship a.stretch:focus-visible { text-decoration: underline; }
+@container (max-height: 150px) { .t-Authorship .au-sub { display: none; } }

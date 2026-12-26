@@ -1,0 +1,46 @@
+---
+/**
+ * Citation board (side column) and the "Cited by" list (main column) of a work page.
+ * Both come from openalex.json at build (2026-12-18, lib/works.ts citingOf): the count and the
+ * newest citing works (max 5; the feeds collector picks them). The browser calls no API.
+ * `part` picks which piece to render. No citing works: no list, and the board has no anchor link.
+ */
+import { citingOf } from "../../lib/works";
+
+interface Props { part: "board" | "list"; doi: string; citations: number | null }
+const { part, doi, citations } = Astro.props;
+const fmt = (n: number) => n.toLocaleString("en-US");
+const cited = doi ? citingOf(doi) : null;
+const month = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+---
+{part === "board" ? (
+  <div class="board on-dark">
+    <p><span class="live" aria-hidden="true"></span>Cited by, from OpenAlex</p>
+    {citations !== null && (
+      <p class="v">{citations === 1 ? "1 citation" : `${fmt(citations)} citations`}</p>
+    )}
+    {cited && <p><a href="#cited-by">See who cited it</a></p>}
+  </div>
+) : (
+  cited && (
+    <section class="cited-by" id="cited-by" aria-labelledby="cited-by-h">
+      <h2 id="cited-by-h">{cited.count === 1 ? "Cited once" : `Cited ${fmt(cited.count)} times`}</h2>
+      <ol>
+        {cited.works.map((w) => (
+          <li>
+            <time class="when" datetime={w.date || undefined}>{w.date ? month(w.date) : ""}</time>
+            <span>
+              <a class="title" href={w.url} rel="noreferrer noopener">{w.title}</a>
+              {w.venue && <span class="venue">{w.venue}</span>}
+              {w.authors && <span class="who">{w.authors}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {cited.more && cited.count > cited.works.length && (
+        <p class="cited-more"><a href={cited.more} rel="noreferrer noopener">All citing works on OpenAlex</a></p>
+      )}
+    </section>
+  )
+)}

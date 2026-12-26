@@ -1,0 +1,68 @@
+---
+/**
+ * Post table of contents (desktop only). Lists the h2 sections; post-toc.js marks
+ * the section in view with a red underline (aria-current="true").
+ * A post with fewer than two h2 sections but two or more headings in all (h2 and h3)
+ * lists those headings instead. Hidden when the post has fewer than two headings.
+ * Duck pass (owner, 2026-12-04): under the list, in the same sticky box, a scroll duck about
+ * 120 px wide builds as the page scrolls (ScrollDuck "root": the blueprint at the top, the
+ * whole duck at the end). Only when it fits: at most TOC_DUCK_MAX entries, a viewport at least
+ * 760 px tall (CSS), and not on a post with "Hide the duck" (`duck` false). post-progress.js
+ * sets --p where scroll(root) is missing.
+ * Phone duck pass (owner, 2026-12-04): the same element is the post end duck where the margin
+ * is hidden (up to 1080 px wide): PostPage moves the aside after the body and hides the list,
+ * and the duck builds as it comes into view (view()). So it renders whenever the post shows a
+ * duck (`duck`), also with fewer than 2 or more than TOC_DUCK_MAX entries; class `desk` marks
+ * the posts whose desktop margin shows it. One inline SVG per page: the ids stay unique.
+ * More ducks pass (owner, 2026-12-04): `pick` is the post's chosen kit duck (lib/tile-duck.ts
+ * postDuck). It shows as a plain lazy image in the same place; the scroll duck (and its inline
+ * SVG) is left out, because the build-up is the master duck's.
+ */
+import type { Heading } from "../../lib/markdown";
+import { t } from "../../i18n/catalog";
+import ScrollDuck from "../page/ScrollDuck.astro";
+interface Props { headings: Heading[]; label?: string; duck?: boolean; pick?: string | null }
+const { headings, label = t("en", "post.toc"), duck = true, pick = null } = Astro.props;
+import { kitDuckSrc } from "../../lib/tile-duck";
+import { TOC_DUCK_MAX, tocEntries } from "../../lib/ducks";
+const h2 = tocEntries(headings);
+const list = h2.length >= 2;
+---
+{(list || duck) && (
+  <div class="toc-box">
+    {list && (
+      <nav class="toc" aria-label={label}>
+        <b>{label}</b>
+        {h2.map((h) => <a href={`#${h.id}`}>{h.text}</a>)}
+      </nav>
+    )}
+    {duck && <div class:list={["toc-duck", { desk: list && h2.length <= TOC_DUCK_MAX }]}>{pick
+      ? <img class="toc-pick" src={kitDuckSrc(pick)} alt="" width="512" height="512" loading="lazy" />
+      : <ScrollDuck timeline="root" lines="var(--navy)" />}</div>}
+  </div>
+)}
+
+<style>
+  .toc-box { position: sticky; top: 24px; }
+  .toc { font-size: 15px; color: var(--muted); display: grid; }
+  .toc-duck { width: 120px; margin-top: 32px; }
+  .toc-pick { display: block; width: 100%; height: auto; }
+  @media (min-width: 1081px) {
+    .toc-duck:not(.desk) { display: none; }
+  }
+  @media (min-width: 1081px) and (max-height: 759px) { .toc-duck { display: none; } }
+  /* the post end duck (phones and tablets): after the last paragraph, centred, builds in view */
+  @media (max-width: 1080px) {
+    .toc-box { position: static; }
+    .toc { display: none; }
+    .toc-duck { width: 112px; margin: 32px auto 8px; }
+    @supports (animation-timeline: view()) {
+      .toc-duck :global(.dk) { animation-name: dk-build; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    }
+  }
+  .toc b { display: block; color: var(--navy); margin-bottom: 8px; }
+  .toc a { display: block; padding: 6px 0; color: var(--navy); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc a.on { font-weight: 700; text-decoration: underline; text-decoration-color: var(--red);
+    text-decoration-thickness: 3px; text-underline-offset: 6px; }
+</style>

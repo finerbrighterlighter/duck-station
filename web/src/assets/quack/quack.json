@@ -1,0 +1,29 @@
+{
+ "viewBox": [
+  46,
+  -7,
+  450,
+  526
+ ],
+ "hinge": [
+  355.3,
+  222.6
+ ],
+ "openDeg": 18,
+ "ids": {
+  "beakUpper": "beak-upper",
+  "beakLower": "beak-lower",
+  "mouth": "beak-mouth",
+  "sound": "sound"
+ },
+ "timing": {
+  "openMs": 80,
+  "holdMs": 120,
+  "closeMs": 80,
+  "soundStartMs": 0,
+  "soundPeakMs": 35,
+  "soundEndMs": 160
+ },
+ "sound": "quack/quack.mp3",
+ "css": "#beak-lower{transition:transform 0.08s linear} #beak-mouth,#sound{transition:opacity 0.08s linear} .quacking #beak-lower{transform:rotate(18deg)} .quacking #beak-mouth,.quacking #sound{opacity:1}"
+}

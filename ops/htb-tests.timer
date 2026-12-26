@@ -1,0 +1,10 @@
+[Unit]
+Description=duck_station: the full test tier at 01:23 Bangkok time (a missed night runs when fib is on again)
+
+[Timer]
+OnCalendar=*-*-* 01:23:00 Asia/Bangkok
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

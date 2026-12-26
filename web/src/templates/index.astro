@@ -1,0 +1,73 @@
+---
+/**
+ * Home template (Task 9; localisation S5: any language). Routes: pages/index.astro (/) and
+ * pages/[locale]/index.astro (a language with a `pages` record at its prefix, e.g. /mm/).
+ *
+ * Build time: tiles.homeBoard gives one board per layout (tile templates step 1, 2026-12-04):
+ * the tiles to show now (HTB_NOW overrides the clock for previews and tests), a hidden
+ * stand-in after each dated tile, and Duck fillers so the board has no hole. The page has
+ * one grid per layout, each in its own order (screen readers follow the board on screen);
+ * tiles.css shows the desktop grid above 760 px and the phone grid at 760 px and below.
+ * The wrapper carries data-tiles, the now.json address and the top bar colour per layout.
+ * Each tile takes its label in the page's language (lib/tile-i18n.ts; English when it has none).
+ * Browser: /js/tiles-runtime.js (live values, expiry, hidden duck; one now.json read).
+ *
+ * Title: the default language "Htun Teza" with the search description (settings search_description,
+ * 2026-12-09), else the Name tile's line, as the description; another language its home page record's
+ * title and description (/mm/: the Burmese name).
+ */
+import Base from "../layouts/Base.astro";
+import Tile from "../components/tiles/Tile.astro";
+import type { Site } from "../lib/pb";
+import { LAYOUTS, boardColour, firstOfType, homeBoard } from "../lib/tiles";
+import { liveDotOf } from "../lib/tile-options";
+import { emptyListTile } from "../lib/tiles-a";
+import { nowUrl } from "../lib/now";
+import { t } from "../i18n/catalog";
+import type { Language } from "../i18n/languages";
+import { pageVersions, twinUrl } from "../i18n/versions";
+import JsonLd from "../components/seo/JsonLd.astro";
+import { homeLd } from "../lib/jsonld";
+import { GATE_JS, gateOn } from "../lib/exhibition-gate";
+import { searchDescription } from "../lib/search-description";
+
+interface Props { lang: Language; site: Site }
+const { lang, site } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const boards = homeBoard(site.tiles, site.works, now, (t) => emptyListTile(t, site.settings));
+const page = lang.default ? undefined : site.pages.find((p) => p.url === twinUrl("/", lang));
+// another language: its home page record's title (/mm/: the Burmese name; 2026-12-08, no more profile.homepage_mm)
+const title = lang.default ? t(lang, "site.name") : page?.title || t(lang, "site.name");
+// the meta description: the search description, else the line of the first Name tile, desktop first
+// (another language: its page record's)
+const line: string = lang.default
+  ? searchDescription(site.settings) || (firstOfType(site.tiles, "Name")?.settings?.line ?? "")
+  : page?.data?.description ?? "";
+const hasName = LAYOUTS.some((w) => boards[w].tiles.some((x) => x.type === "Name"));
+// owner (2026-12-04): when the Name tile opens a layout (top left), the bar's duck and name repeat
+// it, so the bar hides them in that layout
+const nameFirst = LAYOUTS.filter((w) => boards[w].tiles[0]?.type === "Name");
+// live dot rings (owner 2026-12-06): when a tile that may show the live dot is navy, every live dot of
+// that layout gets a ring (white on navy, navy elsewhere; tiles.css .rings), so all dots look alike
+const rings = (w: (typeof LAYOUTS)[number]) =>
+  [...boards[w].tiles, ...boards[w].waiting.values()].some((x) => liveDotOf(x) && boardColour(x) === "navy");
+---
+<Base title={title} description={line} lang={lang.hreflang} barTone="home" brandOff={nameFirst} versions={pageVersions(site, "/")}>
+  {lang.default && gateOn(site.settings) && <script is:inline slot="first" set:html={GATE_JS} />}
+  <JsonLd slot="head" data={homeLd(site, lang)} />
+  {!hasName && <h1 class="sr-only">{title}</h1>}
+  <div class="boards" data-tiles data-now={nowUrl()} data-head-d={boards.desktop.head} data-head-p={boards.phone.head}>
+    {LAYOUTS.map((w) => (
+      <div class={`tiles tiles-${w === "phone" ? "p" : "d"}${rings(w) ? " rings" : ""}`} data-layout={w}>
+        {boards[w].tiles.map((x) => (
+          <>
+            <Tile tile={x} which={w} site={site} lang={lang} edges={boards[w].edges(x.id)} />
+            {boards[w].waiting.has(x.id) && <Tile tile={boards[w].waiting.get(x.id)!} which={w} site={site} lang={lang} successorOf={x.id} edges={boards[w].edges(x.id)} />}
+          </>
+        ))}
+        {boards[w].fill.map((x) => <Tile tile={x} which={w} site={site} lang={lang} edges={boards[w].edges(x.id)} />)}
+      </div>
+    ))}
+  </div>
+  <script is:inline slot="end" type="module" src="/js/tiles-runtime.js"></script>
+</Base>

@@ -1,0 +1,19 @@
+---
+/**
+ * Photo reach (small): total views and downloads of the owner's Unsplash photos; the tile links to the profile. now.json `photo_reach`.
+ * Plan docs/plans/done/2026-12-05-tiles-b.md; markup lib/feed-tiles.ts (the admin board draws the same);
+ * live values public/js/tiles-feeds.js. The build writes the values of the mirrored now.json.
+ */
+import { readNow } from "../../lib/now";
+import { photoReachHtml } from "../../lib/feed-tiles";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import FeedsScript from "./FeedsScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"PhotoReach">;
+const { tile, site, lang } = Astro.props;
+const at = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+
+const html = photoReachHtml(readNow(), { label: labelOf(tile, lang), lang, at, size: tile.size });
+---
+<InlineCss type="PhotoReach" base="_feed" /><FeedsScript /><Fragment set:html={html} />

@@ -1,0 +1,19 @@
+---
+/**
+ * New in my field (wide): the newest paper of the research feeds, its feed and date. now.json `research`.
+ * Plan docs/plans/done/2026-12-05-tiles-b.md; markup lib/feed-tiles.ts (the admin board draws the same);
+ * live values public/js/tiles-feeds.js. The build writes the values of the mirrored now.json.
+ */
+import { readNow } from "../../lib/now";
+import { newPaperHtml } from "../../lib/feed-tiles";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import FeedsScript from "./FeedsScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"NewPaper">;
+const { tile, site, lang } = Astro.props;
+const at = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+
+const html = newPaperHtml(readNow(), { label: labelOf(tile, lang), lang, at, size: tile.size });
+---
+<InlineCss type="NewPaper" base="_feed" /><FeedsScript /><Fragment set:html={html} />

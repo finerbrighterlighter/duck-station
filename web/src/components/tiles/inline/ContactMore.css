@@ -1,0 +1,15 @@
+/* Contact tile with 5 or 6 items (lib/contact-tile.ts; on a page only where a tile has them; small tiles show 4,
+   the other sizes up to 6, owner 2026-12-14): the line budgets, as in Contact.css */
+.t-Contact .ct-n5 { --ct-ln: 7.8; --ct-g: 40px; }
+.t-Contact .ct-n6 { --ct-ln: 9.1; --ct-g: 50px; }
+@container (min-height: 260.1px) {
+  .t-Contact .ct-n5 { --ct-ln: 10.4; --ct-g: 72px; }
+  .t-Contact .ct-n6 { --ct-ln: 11.7; --ct-g: 90px; }
+}
+/* short wide tiles with 5 or 6: each cell a label beside its value (one line, not two: 5 rows of label over value
+   do not fit 190 px). Budget: one line a row, one more for a wrap, 8 px gaps */
+@container (max-height: 260px) and (min-width: 330px) {
+  .t-Contact.t-Contact :is(.ct-n5, .ct-n6) { row-gap: 6px; --ct-ln: calc(var(--ct-r2) * 1.3 + 1.3); --ct-g: calc(var(--ct-r2) * 6px - 6px); }
+  .t-Contact.t-Contact :is(.ct-n5, .ct-n6) .ct-r { flex-direction: row; align-items: baseline; gap: 8px; }
+  .t-Contact.t-Contact :is(.ct-n5, .ct-n6) .ct-l { flex: none; }
+}

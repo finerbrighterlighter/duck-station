@@ -1,0 +1,21 @@
+---
+/**
+ * Posts whose url is outside /posts/ and outside every language prefix (an old or custom
+ * url). Usually none. /mm/posts/ belongs to the Burmese pages (Task 10); a prefix of a
+ * language that is off is not built at all (localisation R5, R8).
+ */
+import PostPage from "../components/post/PostPage.astro";
+import { loadAll, type Post } from "../lib/pb";
+import { underPrefix } from "../i18n/languages";
+
+export async function getStaticPaths() {
+  const site = await loadAll();
+  return site.posts
+    .filter((p) => p.url !== "/" && !p.url.startsWith("/posts/") && !underPrefix(site.settings, p.url))
+    .map((p) => ({ params: { postUrl: p.url.replace(/^\/|\/$/g, "") }, props: { post: p } }));
+}
+
+const site = await loadAll();
+const { post } = Astro.props as { post: Post };
+---
+<PostPage post={post} site={site} />

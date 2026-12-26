@@ -1,0 +1,133 @@
+---
+/**
+ * Tile dispatcher (Task 9). Renders one tile: the grid cell (size spans,
+ * colour, schedule data for tiles-runtime.js) and the component of its type.
+ *
+ * Props:
+ *   tile         a record of layout `which` (tiles.homeBoard: resolve, fillGaps, standIns); colour from tiles.boardColour
+ *   which        the layout whose grid holds this tile ("desktop" or "phone")
+ *   site         loadAll() result, for tiles that list works or posts
+ *   lang         the page's language (registry entry of the live registry; default: the default
+ *                language). Another language uses the tile's label for it (i18n.<id>.label, lib/tile-i18n.ts)
+ *   successorOf  id of the dated tile this one replaces in the browser (rendered hidden)
+ *   edges        safe-area edge classes (tiles.edgeClasses of this layout)
+ *
+ * Tile templates step 1 (2026-12-04): the page has one grid per layout, and each tile record
+ * belongs to one layout, so a tile draws one copy, for its layout. The size class is
+ * `sd-<size>` in the desktop grid and `sp-<size>` in the phone grid; the content sits in a
+ * `.lay.s-<size>` wrapper (display: contents). The tile's span (tiles.spanOf: its free span,
+ * else its size) goes out as --w / --h (grid columns, grid rows).
+ *
+ * Search snippets: every tile but Name has `data-nosnippet` (core-tiles.noSnippet, 2026-12-09).
+ *
+ * Colour: c-<colour> (settings.colour, else the category colour). Each layout's record has its
+ * own colour; tiles.css turns the class into the tile's colour variables.
+ *
+ * A FeaturedPaper whose work is not on the site draws nothing (the home pages
+ * already leave it out with tiles.dropMissingPapers).
+ */
+import type { Site, Tile, TileOf } from "../../lib/pb";
+import type { TileType } from "../../lib/tile-types";
+import { BadTileSize, REGISTRY, boardColour, featuredWork, slotOf, spanOf, untilOf, type LayoutName, type TileProps } from "../../lib/tiles";
+import Name from "./Name.astro";
+import Works from "./Works.astro";
+import FeaturedPaper from "./FeaturedPaper.astro";
+import Posts from "./Posts.astro";
+import NextStop from "./NextStop.astro";
+import Clock from "./Clock.astro";
+import Listening from "./Listening.astro";
+import WorkingOn from "./WorkingOn.astro";
+import Duck from "./Duck.astro";
+import Covers from "./Covers.astro";
+import Photo from "./Photo.astro";
+import Text from "./Text.astro";
+import Cities from "./Cities.astro";
+import Countdown from "./Countdown.astro";
+import Daylight from "./Daylight.astro";
+import CitedBy from "./CitedBy.astro";
+import WorkHours from "./WorkHours.astro";
+import TopArtist from "./TopArtist.astro";
+import Authorship from "./Authorship.astro";
+import CiteYears from "./CiteYears.astro";
+import Ielts from "./Ielts.astro";
+import GitHub from "./GitHub.astro";
+import Collab from "./Collab.astro";
+import Aurora from "./Aurora.astro";
+import Blood from "./Blood.astro";
+import NextH from "./NextH.astro";
+import Watch from "./Watch.astro";
+import Ord from "./Ord.astro";
+import Places from "./Places.astro";
+import QuackTile from "./QuackTile.astro";
+// tiles B (2026-12-05, plan docs/plans/done/2026-12-05-tiles-b.md)
+import Climates from "./Climates.astro";
+import LightsOut from "./LightsOut.astro";
+import MlbTeam from "./MlbTeam.astro";
+import Kroner from "./Kroner.astro";
+import AirToday from "./AirToday.astro";
+import PhotoReach from "./PhotoReach.astro";
+import NewPaper from "./NewPaper.astro";
+import Bots from "./Bots.astro";
+import Contact from "./Contact.astro";
+import TileDuck from "./TileDuck.astro";
+import { isPhotoType } from "../../lib/photo-type";
+import { textParts } from "../../lib/text-tile";
+import { tileText } from "../../lib/tile-i18n";
+import { defaultLanguage, langIdOf, type Language } from "../../i18n/languages";
+import { existsIn } from "../../i18n/versions";
+import { pageLabel } from "../../lib/tile-options";
+import { noSnippet } from "../../lib/core-tiles";
+import "./tiles.css";
+
+interface Props {
+  tile: Tile;
+  which: LayoutName;
+  site: Site;
+  lang?: Language;
+  successorOf?: string;
+  edges?: string[];
+}
+const { tile, which, site, successorOf, edges = [] } = Astro.props;
+const lang = Astro.props.lang ?? defaultLanguage(site.settings);
+// one component per registry type: a type with no entry here is a type-check error
+type Renderer<K extends TileType> = (props: TileProps<K>) => unknown;
+const COMPONENTS: { [K in TileType]: Renderer<K> } = {
+  Name, Works, FeaturedPaper, Posts, NextStop, Clock, Listening, WorkingOn, Duck, Watching: Covers, Reading: Covers, Photos: Covers,
+  MyPhoto: Photo, Unsplash: Photo, Text, Cities, Countdown, Daylight, CitedBy, WorkHours, TopArtist,
+  Authorship, CiteYears, Ielts, GitHub, Collab,
+  Aurora, Blood, NextH, Watch, Ord, Places, Quack: QuackTile,
+  Climates, LightsOut, MlbTeam, Kroner, AirToday, PhotoReach, NewPaper, Bots,
+  Contact,
+};
+const componentOf = <K extends TileType>(t: TileOf<K>): Renderer<K> => COMPONENTS[t.type];
+const Comp = componentOf(tile);
+const size = slotOf(tile, which).size;
+if (!REGISTRY[tile.type].sizes.includes(size)) throw new BadTileSize({ ...tile, size });
+
+const missing = tile.type === "FeaturedPaper" && !featuredWork(tile, site.works);
+const filler = tile.settings?.filler !== undefined;
+// a Text tile with nothing to read (a padder) is decorative. (Before the Photo split, 2026-12-05,
+// a Photo with no caption and no alt text was too; a My photo tile now links to About, and an
+// Unsplash tile always has its caption link.)
+const padder = tile.type === "Text" && textParts(tile.settings, lang, tileText(tile, langIdOf(lang) ?? ""), existsIn(site, lang)).empty;
+// Colour: settings.colour, else the category colour (registry.json); tiles.boardColour. Automatic
+// tiles (gap fillers, "When it ends" blocks, stand-ins) carry a colour that differs from their
+// neighbours (tiles.fillerColour); a blank filler without one is a quiet light block.
+const colour = boardColour(tile);
+const sp = spanOf(tile, which);
+const label = (en: string) => pageLabel(tile, lang) || en;
+---
+{!missing && <div
+  class:list={["tile", `${which === "phone" ? "sp" : "sd"}-${size}`, `t-${tile.type}`, { "t-Photo": isPhotoType(tile.type) }, `c-${colour}`, ...edges, { filler }]}
+  style={`--w:${sp.w};--h:${sp.h}`}
+  data-tile-id={tile.id}
+  data-nosnippet={noSnippet(tile.type) ? "" : undefined}
+  data-show-until={untilOf(tile) ?? undefined}
+  data-successor-of={successorOf}
+  hidden={successorOf ? true : undefined}
+  aria-hidden={filler || padder ? "true" : undefined}
+>
+  <div class={`lay s-${size}`}>
+    <Comp tile={{ ...tile, size }} which={which} site={site} label={label} lang={lang} /><TileDuck tile={tile} colour={colour} site={site} />
+  </div>
+</div>}

@@ -1,0 +1,24 @@
+/* Dark mode (docs/plans/done/2026-12-05-dark-mode.md). The OS setting only (prefers-color-scheme), no
+   toggle; screen only, so print stays light. The site's own file: the admin and its board
+   look-alike never read it (admin/vite.config.ts reads tokens, base and tile CSS only).
+   Values: ~/Sandbox/metro/tokens.css (Metro 2, 2026-12-26). Page and text tokens change role:
+   --white is the page, --grey the quiet blocks (one step lighter), --navy and --ink the text.
+   Navy blocks get lighter (--navy-f) and yellow blocks darker (--yellow). Both are "islands": inside
+   them the text tokens keep their block meaning, from the -b tokens. A yellow island takes
+   --navy-b (its text), a navy island --navy-f (its ground) and --red-f. A new navy or yellow block joins the
+   island list: here when the home page or every page has it, else in its own page's or component's
+   CSS (works.css, About, Posts, post Prose, CV ...), so the home page carries no other page's islands
+   (page weight budget). */
+@media screen and (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --white: #0D121C; --grey: #1A2231; --navy: #BFD0F2; --ink: #E4E9F2; --muted: #A9B4C6;
+    --red: #FF8593; --rule: #36435C; --yellow: #E9C400; --navy-f: #1D3F85; --white-b: #F2F5FA; --muted-b: var(--navy-b); --red-f: #FFA3AD; --red-b: #9C0A27; }
+  .on-dark, [data-head="navy"], [data-head="yellow"], .c-navy, .c-photo, .c-yellow, .t-Photo, .skip, .btn.y, .btn.n {
+    color-scheme: light; --white: var(--white-b); --grey: var(--grey-b); --navy: var(--navy-b); --ink: var(--ink-b); --muted: var(--muted-b); --red: var(--red-b); --rule: var(--rule-b); }
+  .on-dark, [data-head="navy"], .c-navy, .c-photo, .btn.n { --navy: var(--navy-f); --red: var(--red-f); }
+  /* tiles on the page colour: light dividers; the faint tile duck lighter, as on navy (lib/tile-duck.ts TINT) */
+  .tiles .tile:is(.c-white, .c-light) { --t-rule: rgba(255, 255, 255, .2); --tduck-b: 1.5; --tduck-o: .16; }
+  /* kit ducks for dark surfaces (Chromium and Safari swap the file; elsewhere the light-mode duck stays):
+     the master duck becomes `night`, the Name tile's navy blueprint lines become yellow lines */
+  img[src="/duck_mascot.svg"] { content: url(/ducks/night.svg); }
+  .t-Name:is(.c-white, .c-light) img[src$="/blueprint/duck.svg"] { content: url(/ducks/blueprint-yellow/duck.svg); }
+}

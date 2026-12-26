@@ -1,0 +1,43 @@
+---
+/**
+ * Next stop tile (small, wide): a place and a time on split-flaps, and a status.
+ * settings: place (max 12), when (max 12), status. Usually dated: show_until
+ * plus a successor ("Arrived"). The place is the focal point (polish 2026-12-03):
+ * "l" cells on a small tile, "xl" on a wide one, shrunk to the tile's width.
+ * Step 3 (2026-12-04, lib/tile-options.ts nextStopWhen): `date` (YYYY-MM-DD) with `format`
+ * mon_yyyy (JAN 2027, default) | dd_mon_yyyy (18 JAN 2027) | countdown (IN 45 DAYS; the browser
+ * keeps the count current, data-countdown) replaces the free `when` text; a record without a
+ * date shows `when` as before. `label` overrides "Next stop". No red dot since 2026-12-04 (decisions "Red dot": a coming
+ * trip is not "happening now"); an older `live_dot` key is ignored.
+ * Shared renderer (streamline Phase 6): the markup is lib/core-tiles.ts nextStopHtml, which the admin
+ * board also draws.
+ */
+import { labelOf } from "../../lib/tile-options";
+import { nextStopHtml, nextStopModel } from "../../lib/core-tiles";
+// the split-flap CSS: this import keeps its place in the CSS bundle (the markup is flapHtml)
+import "../board/SplitFlap.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"NextStop">;
+const { tile, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+---
+<Fragment set:html={nextStopHtml(nextStopModel(tile.settings, now), { label: labelOf(tile, lang), size: tile.size })} />
+
+<style is:global>
+  /* Fit (2026-12-03, iPad report): the place and the date share the tile's height (100cqh)
+     after the label, the status and three 6 px gaps. The date takes at most 35 % (and never
+     more than its own size); the place gets the rest. The cells also fit the width (SplitFlap).
+     A tile shorter than 130 px drops the status line first. */
+  .t-NextStop .lay { --nx-st: var(--kline); --nx-d: min(1.35 * 1.6rem, var(--nx-av) * .35);
+    --nx-av: calc(100cqh - var(--kline) - var(--nx-st) - 20px); }
+  .t-NextStop .s-small { --nx-d: min(1.35 * 1.15rem, var(--nx-av) * .35); }
+  .t-NextStop .lay:not(:has(.status)) { --nx-st: 0px; }
+  .t-NextStop .lay:not(:has(.flap + .flap)) { --nx-d: 0px; }
+  .t-NextStop .k + .flap { --flap-h: calc(var(--nx-av) - var(--nx-d)); }
+  .t-NextStop .flap + .flap { --flap-h: var(--nx-d); }
+  .t-NextStop .k, .t-NextStop .status { flex: none; }
+  @container (max-height: 130px) {
+    .t-NextStop .status { display: none; }
+    .t-NextStop .lay { --nx-st: 0px; }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+/**
+ * Aurora verdict tile (plan docs/plans/done/2026-12-05-tiles-a.md D2; size small): "No." / "Yes." from
+ * now.json's aurora section while Based in is in Norway, else "No." and the base latitude.
+ * /js/aurora.js redoes the verdict in the browser from the Oslo date in data-au (only then).
+ */
+import { readNow } from "../../lib/now";
+import { auroraHtml, auroraModel } from "../../lib/tiles-a";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import PageScript from "./PageScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Aurora">;
+const { tile, site, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const m = auroraModel((readNow() as any).aurora, site.settings, now, lang);
+---
+<InlineCss type="Aurora" /><Fragment set:html={auroraHtml(m, { label: labelOf(tile, lang) })} />{m.au && <PageScript src="/js/aurora.js" />}

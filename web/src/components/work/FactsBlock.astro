@@ -1,0 +1,30 @@
+---
+/**
+ * Yellow facts block (mockup work.html): kind and date, venue, then exactly the
+ * two fact slots named in `facts.show`. The kind box carries the institution mark,
+ * if any. The page leaves this block out when no slot is shown.
+ */
+import type { Work } from "../../lib/pb";
+import { TYPE_LABEL, monthYear, shownFacts, type InstitutionMark as Mark } from "../../lib/works";
+import InstitutionMark from "./InstitutionMark.astro";
+
+interface Props { work: Work; mark?: Mark | null }
+const { work, mark = null } = Astro.props;
+const facts = shownFacts(work);
+const when = monthYear(work);
+---
+<div class="facts">
+  <div class="kind-box">
+    <div>
+      <span class="kind">{TYPE_LABEL[work.type]}{when && `, ${when}`}</span>
+      {work.venue && <span class="venue">{work.venue}</span>}
+    </div>
+    {mark && <InstitutionMark mark={mark} />}
+  </div>
+  {facts.map((f) => (
+    <div class="fact" data-key={f.key}>
+      <div class:list={["big", { long: f.value.length > 10 }]}>{f.value}</div>
+      <span>{f.label}</span>
+    </div>
+  ))}
+</div>

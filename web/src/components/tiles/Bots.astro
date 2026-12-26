@@ -1,0 +1,19 @@
+---
+/**
+ * Bots turned away (small): requests Cloudflare blocked in the last 7 days, the total only. now.json `bots`.
+ * Plan docs/plans/done/2026-12-05-tiles-b.md; markup lib/feed-tiles.ts (the admin board draws the same);
+ * live values public/js/tiles-feeds.js. The build writes the values of the mirrored now.json.
+ */
+import { readNow } from "../../lib/now";
+import { botsHtml } from "../../lib/feed-tiles";
+import { labelOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import FeedsScript from "./FeedsScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Bots">;
+const { tile, site, lang } = Astro.props;
+const at = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+
+const html = botsHtml(readNow(), { label: labelOf(tile, lang), lang, at, size: tile.size });
+---
+<InlineCss type="Bots" base="_feed" /><FeedsScript /><Fragment set:html={html} />

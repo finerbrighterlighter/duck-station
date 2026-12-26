@@ -1,0 +1,9 @@
+---
+/** Posts list (/posts/). Default language; the template is templates/posts/index.astro (localisation S5). */
+import Page from "../../templates/posts/index.astro";
+import { loadAll } from "../../lib/pb";
+import { defaultLanguage } from "../../i18n/languages";
+
+const site = await loadAll();
+---
+<Page lang={defaultLanguage(site.settings)} site={site} />

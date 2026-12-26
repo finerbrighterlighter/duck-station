@@ -1,0 +1,19 @@
+---
+/**
+ * Every post whose url is under /posts/, at its exact url (case kept, e.g. /posts/DScHc/).
+ * Private posts build too (noindex); lists leave them out.
+ */
+import PostPage from "../../components/post/PostPage.astro";
+import { loadAll, type Post } from "../../lib/pb";
+
+export async function getStaticPaths() {
+  const site = await loadAll();
+  return site.posts
+    .filter((p) => p.url.startsWith("/posts/") && p.url.length > "/posts/".length)
+    .map((p) => ({ params: { slug: p.url.slice("/posts/".length).replace(/\/$/, "") }, props: { post: p } }));
+}
+
+const site = await loadAll();
+const { post } = Astro.props as { post: Post };
+---
+<PostPage post={post} site={site} />

@@ -1,0 +1,1523 @@
+{
+ "holiday": {
+  "at": "2026-12-07T05:00:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-06",
+     "weekday": "sun",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "off",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 510,
+      "ahead": "tomorrow"
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-07",
+     "weekday": "mon",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "holiday",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "King Bhumibol's Birthday observed",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-08",
+     "weekday": "tue",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-09",
+      "weekday": "Wednesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "workday": {
+  "at": "2026-12-08T05:30:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-07",
+     "weekday": "mon",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "holiday",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "King Bhumibol's Birthday observed",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-08",
+     "weekday": "tue",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-09",
+      "weekday": "Wednesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-09",
+     "weekday": "wed",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-11",
+      "weekday": "Friday",
+      "start": 510,
+      "ahead": "tomorrow"
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "before-holiday": {
+  "at": "2026-12-09T13:00:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-08",
+     "weekday": "tue",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-09",
+      "weekday": "Wednesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-09",
+     "weekday": "wed",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-11",
+      "weekday": "Friday",
+      "start": 510,
+      "ahead": "tomorrow"
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-10",
+     "weekday": "thu",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "holiday",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "Constitution Day",
+     "next": {
+      "date": "2026-12-11",
+      "weekday": "Friday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "saturday": {
+  "at": "2026-12-12T05:00:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-11",
+     "weekday": "fri",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-14",
+      "weekday": "Monday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-12",
+     "weekday": "sat",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "off",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-14",
+      "weekday": "Monday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-13",
+     "weekday": "sun",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "off",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-14",
+      "weekday": "Monday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "away": {
+  "at": "2026-12-08T05:30:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-07",
+     "weekday": "mon",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "holiday",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "King Bhumibol's Birthday observed",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-08",
+     "weekday": "tue",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "away",
+     "work": [
+      [
+       510,
+       600
+      ],
+      [
+       900,
+       1050
+      ]
+     ],
+     "brk": [],
+     "away": [
+      [
+       600,
+       900,
+       "Conference in Oslo"
+      ]
+     ],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-09",
+      "weekday": "Wednesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-09",
+     "weekday": "wed",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-11",
+      "weekday": "Friday",
+      "start": 510,
+      "ahead": "tomorrow"
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "away-holiday": {
+  "at": "2026-12-07T05:00:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-06",
+     "weekday": "sun",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "away",
+     "work": [],
+     "brk": [],
+     "away": [
+      [
+       0,
+       1440,
+       "Family trip"
+      ]
+     ],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-07",
+     "weekday": "mon",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "away",
+     "work": [],
+     "brk": [],
+     "away": [
+      [
+       0,
+       1440,
+       "Family trip"
+      ]
+     ],
+     "holiday": "King Bhumibol's Birthday observed",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-08",
+     "weekday": "tue",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-09",
+      "weekday": "Wednesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "away-long": {
+  "at": "2026-12-15T05:00:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-14",
+     "weekday": "mon",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "away",
+     "work": [],
+     "brk": [],
+     "away": [
+      [
+       0,
+       1440,
+       "Leave"
+      ]
+     ],
+     "holiday": "",
+     "next": {
+      "date": "2027-01-04",
+      "weekday": "Monday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-15",
+     "weekday": "tue",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "away",
+     "work": [],
+     "brk": [],
+     "away": [
+      [
+       0,
+       1440,
+       "Leave"
+      ]
+     ],
+     "holiday": "",
+     "next": {
+      "date": "2027-01-04",
+      "weekday": "Monday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-16",
+     "weekday": "wed",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "away",
+     "work": [],
+     "brk": [],
+     "away": [
+      [
+       0,
+       1440,
+       "Leave"
+      ]
+     ],
+     "holiday": "",
+     "next": {
+      "date": "2027-01-04",
+      "weekday": "Monday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "texts-12h": {
+  "at": "2026-12-08T05:30:00Z",
+  "plan": {
+   "texts": {
+    "work": "Office hours",
+    "before": "Coffee first"
+   },
+   "hours": "12",
+   "days": [
+    {
+     "date": "2026-12-07",
+     "weekday": "mon",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "holiday",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "King Bhumibol's Birthday observed",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-08",
+     "weekday": "tue",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-09",
+      "weekday": "Wednesday",
+      "start": 510,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-09",
+     "weekday": "wed",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       510,
+       720
+      ],
+      [
+       780,
+       1050
+      ]
+     ],
+     "brk": [
+      [
+       720,
+       780
+      ]
+     ],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-11",
+      "weekday": "Friday",
+      "start": 510,
+      "ahead": "tomorrow"
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ },
+ "friday": {
+  "at": "2026-12-04T05:00:00Z",
+  "plan": {
+   "texts": {},
+   "hours": "24",
+   "days": [
+    {
+     "date": "2026-12-03",
+     "weekday": "thu",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       540,
+       1020
+      ]
+     ],
+     "brk": [],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-04",
+      "weekday": "Friday",
+      "start": 540,
+      "ahead": ""
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-04",
+     "weekday": "fri",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "work",
+     "work": [
+      [
+       540,
+       1020
+      ]
+     ],
+     "brk": [],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 540,
+      "ahead": "Monday"
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    },
+    {
+     "date": "2026-12-05",
+     "weekday": "sat",
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "country": "TH",
+     "kind": "off",
+     "work": [],
+     "brk": [],
+     "away": [],
+     "holiday": "",
+     "next": {
+      "date": "2026-12-08",
+      "weekday": "Tuesday",
+      "start": 540,
+      "ahead": "Monday"
+     },
+     "light": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      152,
+      359,
+      548,
+      628,
+      734,
+      756,
+      703,
+      529,
+      372,
+      179,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "rise": "06:28",
+     "set": "17:49"
+    }
+   ]
+  }
+ }
+}

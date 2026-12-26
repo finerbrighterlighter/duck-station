@@ -1,0 +1,632 @@
+[
+ {
+  "id": "3f40472a4e3fe52",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Name",
+   "size": "large",
+   "position": 10,
+   "settings": {
+    "name": "Htun Teza",
+    "line": "I check when hospital records can answer an epidemiology question, and when they cannot.",
+    "hint": "Something on this page is looking at you."
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 10,
+     "size": "large"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ထွန်းတေဇ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "pf40472a4e3fe52",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Name",
+   "size": "large",
+   "position": 10,
+   "settings": {
+    "name": "Htun Teza",
+    "line": "I check when hospital records can answer an epidemiology question, and when they cannot.",
+    "hint": "Something on this page is looking at you."
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "3f40472a4e3fe52",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 10,
+     "size": "large"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ထွန်းတေဇ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "03221760faa6983",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Works",
+   "size": "tall",
+   "position": 20,
+   "settings": {
+    "count": 4
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 20,
+     "size": "tall"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "စာတမ်းများ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p3221760faa6983",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Works",
+   "size": "tall",
+   "position": 20,
+   "settings": {
+    "count": 4
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "03221760faa6983",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 20,
+     "size": "tall"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "စာတမ်းများ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "c644dfd81b90a43",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Posts",
+   "size": "wide",
+   "position": 30,
+   "settings": {
+    "count": 1
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 30,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ပို့စ်များ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p644dfd81b90a43",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Posts",
+   "size": "wide",
+   "position": 30,
+   "settings": {
+    "count": 1
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "c644dfd81b90a43",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 30,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ပို့စ်များ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "f78ebbfd7424aec",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Clock",
+   "size": "small",
+   "position": 40,
+   "settings": {
+    "timezone": "Asia/Bangkok",
+    "city": "BANGKOK"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 40,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "အချိန်"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p78ebbfd7424aec",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Clock",
+   "size": "small",
+   "position": 40,
+   "settings": {
+    "timezone": "Asia/Bangkok",
+    "city": "BANGKOK"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "f78ebbfd7424aec",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 40,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "အချိန်"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "7173e5a85ad7376",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "NextStop",
+   "size": "wide",
+   "position": 50,
+   "settings": {
+    "place": "TRONDHEIM",
+    "when": "JAN 2027",
+    "status": "Boarding soon"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "2027-01-15 00:00:00.000Z",
+   "successor": "53e5675397406b8",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 50,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "နောက်ဘူတာ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p173e5a85ad7376",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "NextStop",
+   "size": "wide",
+   "position": 50,
+   "settings": {
+    "place": "TRONDHEIM",
+    "when": "JAN 2027",
+    "status": "Boarding soon"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "2027-01-15 00:00:00.000Z",
+   "successor": "53e5675397406b8",
+   "pair": "7173e5a85ad7376",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 50,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "နောက်ဘူတာ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "53e5675397406b8",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "WorkingOn",
+   "size": "wide",
+   "position": 50,
+   "settings": {
+    "text": "TRONDHEIM",
+    "status": "Arrived"
+   },
+   "label_mm": "",
+   "show_from": "2027-01-15 00:00:00.000Z",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 50,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ရောက်ပြီ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p3e5675397406b8",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "WorkingOn",
+   "size": "wide",
+   "position": 50,
+   "settings": {
+    "text": "TRONDHEIM",
+    "status": "Arrived"
+   },
+   "label_mm": "",
+   "show_from": "2027-01-15 00:00:00.000Z",
+   "show_until": "",
+   "successor": "",
+   "pair": "53e5675397406b8",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 50,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ရောက်ပြီ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "cbf3372282e454d",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "WorkingOn",
+   "size": "small",
+   "position": 60,
+   "settings": {
+    "text": "DEMENTIA",
+    "detail": "Dementia cohort, three hospitals",
+    "status": "Steady"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 60,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "လုပ်နေတာ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "pbf3372282e454d",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "WorkingOn",
+   "size": "small",
+   "position": 60,
+   "settings": {
+    "text": "DEMENTIA",
+    "detail": "Dementia cohort, three hospitals",
+    "status": "Steady"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "cbf3372282e454d",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 60,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "လုပ်နေတာ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "c9a5ba5bb7b15ac",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Listening",
+   "size": "wide",
+   "position": 70,
+   "settings": {
+    "source": "listenbrainz",
+    "user": "fibrili",
+    "fallback": "https://music.htunteza.com"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 70,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "နားထောင်နေတာ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p9a5ba5bb7b15ac",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Listening",
+   "size": "wide",
+   "position": 70,
+   "settings": {
+    "source": "listenbrainz",
+    "user": "fibrili",
+    "fallback": "https://music.htunteza.com"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "c9a5ba5bb7b15ac",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 70,
+     "size": "wide"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "နားထောင်နေတာ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "6722673e379403f",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "FeaturedPaper",
+   "size": "small",
+   "position": 80,
+   "settings": {
+    "work": "ffh3whikenanhoi"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 80,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "နောက်ဆုံးစာတမ်း"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p722673e379403f",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "FeaturedPaper",
+   "size": "small",
+   "position": 80,
+   "settings": {
+    "work": "ffh3whikenanhoi"
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "6722673e379403f",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 80,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "နောက်ဆုံးစာတမ်း"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "84924832aed2d85",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Duck",
+   "size": "small",
+   "position": 100,
+   "settings": {
+    "line": "The duck runs this station."
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "layout_name": "desktop",
+   "layout": {
+    "desktop": {
+     "position": 100,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ဘဲ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "p4924832aed2d85",
+  "collectionId": "pbc_tiles",
+  "collectionName": "tiles",
+  "published": {
+   "type": "Duck",
+   "size": "small",
+   "position": 100,
+   "settings": {
+    "line": "The duck runs this station."
+   },
+   "label_mm": "",
+   "show_from": "",
+   "show_until": "",
+   "successor": "",
+   "pair": "84924832aed2d85",
+   "layout_name": "phone",
+   "layout": {
+    "phone": {
+     "position": 100,
+     "size": "small"
+    }
+   },
+   "i18n": {
+    "mm": {
+     "label": "ဘဲ"
+    }
+   }
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ }
+]

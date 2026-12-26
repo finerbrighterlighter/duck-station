@@ -1,0 +1,369 @@
+/* Home board screen (Task 2). Colours from web/src/styles/tokens.css; red is a signal only (holes, selection). */
+.home-head { justify-content: space-between; margin-bottom: 8px; }
+.home-head h1 { margin: 0; }
+
+/* Deterministic board (owner request 2026-12-03): the stage iframe draws the site's tiles at
+   the reference width, scaled; the board above it is a transparent grid of the same cells. */
+.board-wrap { margin-top: 8px; min-width: 0; }
+.board-frame { position: relative; max-width: 100%; border: 1px solid #e3e3e3; box-sizing: content-box; background: var(--white); }
+.stage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.stage-frame { display: block; border: 0; transform-origin: 0 0; background: var(--white); }
+.board { position: absolute; inset: 0; display: grid; gap: 0; padding: 0; }
+/* UX redesign Q5: grid lines ABOVE the tiles, on by default (a "Grid lines" button turns
+   them off). A 2 px navy line with a 1 px white edge shows on every tile colour. Board rows
+   get the full line; half rows a thinner dashed-looking line. No pointer events. */
+.board-grid {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .75) 1px, rgba(0, 32, 91, .7) 1px 3px, transparent 3px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .75) 1px, rgba(0, 32, 91, .7) 1px 3px, transparent 3px),
+    linear-gradient(to bottom, rgba(0, 32, 91, .35) 1px, transparent 1px);
+  background-size: calc(100% / var(--cols)) 100%, 100% var(--brow), 100% var(--cell);
+  box-shadow: inset -2px -2px 0 rgba(0, 32, 91, .7);
+}
+.board-colnums {
+  list-style: none; margin: 0; padding: 0; display: grid; max-width: none;
+  font: 700 12px/1 var(--mono, monospace); color: var(--navy);
+}
+.board-colnums li { text-align: center; padding: 4px 0; border-left: 2px solid rgba(0, 32, 91, .7); }
+.board-colnums li:last-child { border-right: 2px solid rgba(0, 32, 91, .7); }
+.board-tools { gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 6px; }
+.board-tools .btn[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.board-scale { font-size: 13px; }
+/* fitted: never wider than the column; real size: scroll sideways */
+.board-scroll { max-width: 100%; }
+.board-scroll.real { overflow-x: auto; }
+.board-scroll.real .board-frame { max-width: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+.tile-block {
+  position: relative; display: block; padding: 0; margin: 0; border: 2px solid transparent; background: transparent;
+  color: var(--navy); text-align: left; font: inherit; cursor: pointer; min-width: 0; min-height: 0; overflow: hidden;
+}
+.tile-block:hover { box-shadow: inset 0 0 0 2px rgba(0, 32, 91, .45); }
+.tile-block:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+/* the chip: name, size, span, status (small, so the tile itself stays readable) */
+.tile-chip {
+  position: absolute; left: 4px; top: 4px; z-index: 2; max-width: calc(100% - 8px); display: flex; flex-wrap: wrap; align-items: center;
+  gap: 2px 6px; padding: 2px 6px; background: rgba(255, 255, 255, .92); color: var(--navy); font-size: 11px; line-height: 1.3;
+  box-shadow: 0 0 0 1px rgba(0, 32, 91, .25);
+}
+.tile-chip strong { font-size: 11px; }
+.tile-chip strong, .tile-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tile-meta { font-size: 11px; }
+.tile-chip .pill { font-size: 10px; padding: 0 5px; }
+.tile-notes { position: absolute; left: 4px; bottom: 4px; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px; }
+.tile-block .tile-note { font-size: 11px; font-weight: 700; background: #FFF4E0; color: var(--navy); padding: 1px 6px; }
+/* a tile with a warning: amber (red stays for errors and selection) */
+.tile-block.warn { box-shadow: inset 0 0 0 4px #E08A00; }
+.home-note p { margin: 0 0 4px; }
+.home-note { border-left: 4px solid #E08A00; background: #FFF4E0; padding: 8px 12px; color: var(--navy); }
+.home-colour[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.tile-block.on { border-color: var(--red); outline: 2px solid var(--red); outline-offset: -4px; }
+.tile-block.over { border-style: dashed; border-color: var(--red); }
+.tile-block.live { border-color: var(--red); background: rgba(186, 12, 47, .06); }
+/* the live span while resizing: "7 × 1.5" */
+.resize-live {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; padding: 4px 12px;
+  background: var(--navy); color: var(--yellow); font: 700 clamp(13px, 1.6vw, 22px)/1.2 var(--mono, monospace); white-space: nowrap; max-width: calc(100% - 8px);
+}
+/* resize handles: the right edge, the bottom edge and the corner; on hover, focus and the selected tile */
+.rs { position: absolute; z-index: 4; opacity: 0; touch-action: none; }
+.rs-e { top: 0; right: 0; width: 12px; height: 100%; cursor: ew-resize; }
+.rs-s { left: 0; bottom: 0; width: 100%; height: 12px; cursor: ns-resize; }
+.rs-se { right: 0; bottom: 0; width: 22px; height: 22px; cursor: nwse-resize; }
+.rs-e::after, .rs-s::after { content: ""; position: absolute; background: var(--red); }
+.rs-e::after { right: 3px; top: 50%; width: 4px; height: 36px; max-height: 60%; transform: translateY(-50%); }
+.rs-s::after { bottom: 3px; left: 50%; height: 4px; width: 36px; max-width: 60%; transform: translateX(-50%); }
+.rs-se::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 12px; height: 12px;
+  border-right: 4px solid var(--red); border-bottom: 4px solid var(--red); }
+.tile-block:hover .rs, .tile-block:focus-visible .rs, .tile-block.on .rs, .tile-block.live .rs { opacity: 1; }
+/* touch screens: no hover, so the handles always show, with 44 px hit areas */
+@media (hover: none), (pointer: coarse) {
+  .rs { opacity: 1; }
+  .rs-e { width: 44px; max-width: 45%; }
+  .rs-s { height: 44px; max-height: 45%; }
+  .rs-se { width: 44px; height: 44px; }
+}
+
+.hole {
+  display: grid; place-items: center; align-content: center; gap: 2px; border: 2px dashed var(--red); color: var(--red);
+  font: 700 13px/1.2 var(--sans); background: rgba(255, 245, 247, .85); min-width: 0; overflow: hidden;
+  margin: 0; padding: 0; cursor: pointer; position: relative; z-index: 1;
+}
+/* tile templates step 4: a hole is a button ("Fill this 3 × 1 hole"); hover, focus and a fitting
+   gallery card over it show it can take a tile */
+.hole-first::after { content: "+ Fill"; font-weight: 600; font-size: 12px; color: var(--navy); }
+.hole:hover, .hole:focus-visible, .hole.over { background: #FFF4C2; border-style: solid; }
+.hole:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.hole.over { border-color: var(--navy); border-width: 4px; }
+.hole.no-fit { cursor: not-allowed; background: repeating-linear-gradient(135deg, rgba(255, 245, 247, .85) 0 8px, #f1f1f1 8px 16px); }
+.hole:disabled { cursor: default; }
+.home-width-ref { margin-left: 8px; }
+
+.home-off, .home-library { margin-top: 20px; }
+.home-off h2, .home-library h2 { font-size: 15px; margin: 0 0 6px; }
+.home-off-item {
+  display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px 10px;
+  background: none; border: 0; text-align: left; font: inherit; color: var(--navy); cursor: pointer;
+}
+.home-off-item[aria-pressed="true"] { background: var(--yellow); }
+.home-off-item .pill-slot { margin-left: auto; }
+
+.home-inspector h2 { margin: 0; font-size: 20px; }
+.home-insp-head { justify-content: flex-start; }
+.home-close { margin-left: auto; min-height: 44px; padding: 4px 12px; }
+/* tap targets: at least 44 px on this screen */
+[data-screen="home"] .btn, [data-screen="home"] .seg button, [data-screen="home"] select.input { min-height: 44px; }
+.home-off-item { min-height: 44px; }
+/* Q6: content first, then "Look and layout" folded */
+.home-look { margin-top: 18px; border-top: 1px solid #e3e3e3; padding-top: 6px; }
+.home-look > summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.home-look > summary .muted { font-weight: 400; font-size: 13px; }
+.home-insp-hint { margin: 4px 0 10px; }
+/* phone: a small live preview of the tile stays at the top of the tile screen */
+.home-preview-bar { position: sticky; top: 0; z-index: 6; background: var(--white); padding: 6px 0; border-bottom: 1px solid #e3e3e3;
+  display: flex; gap: 10px; align-items: center; }
+/* phone: the page header (top bar 56 px + tabs 48 px) is sticky too: stick right under it, above the form */
+@media (max-width: 760px) { .home-preview-bar { top: 104px; z-index: 11; } }
+.tile-preview { position: relative; flex: none; border: 1px solid #e3e3e3; overflow: hidden; }
+.home-size[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.home-actions { justify-content: space-between; margin-top: 20px; }
+/* round 3: copy one layout's arrangement to the other */
+.home-copy { gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.home-sizes { margin-top: 4px; }
+/* Round A: on the phone the tile inspector is its own screen (#/home/tile/<id>) with a back link */
+.home-tile-screen .inspector { border: 0; padding-left: 0; padding-right: 0; padding-top: 0; }
+.home-tile-screen > p { margin-bottom: 4px; }
+.home-tile-screen .home-close { display: none; } /* the back link closes it */
+/* UX redesign: the add-tile picker is a grid of cards, one per type the owner can add */
+.lib-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.lib-card { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: var(--white); border: 1px solid #e3e3e3; min-width: 0; }
+.lib-card.lib-off { background: #f7f7f7; color: #555; }
+.lib-card h3 { margin: 0; font-size: 15px; color: var(--navy); }
+.lib-what { margin: 0; font-size: 13px; }
+.lib-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.lib-sizes .btn { min-width: 44px; }
+.lib-why { font-size: 13px; margin: 0; }
+.lib-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: 1px; border: 1px solid rgba(0, 32, 91, .4); }
+.lib-dot.c-yellow { background: var(--yellow); } .lib-dot.c-navy { background: var(--navy); }
+.lib-dot.c-light { background: var(--grey, #eef0f4); } .lib-dot.c-white { background: var(--white); }
+/* v3: shape (free span) and the Photo / Text forms */
+.home-shape { gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+.home-shape label { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; }
+.home-shape select.input { width: auto; }
+.tf-current { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.tf-thumb { width: 96px; height: 72px; object-fit: cover; display: block; background: var(--grey); }
+.tf-upload { position: relative; overflow: hidden; }
+.tf-file { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.tf-upload:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
+.tf-pick { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.tf-pick-item { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 4px; background: var(--white);
+  border: 2px solid #e3e3e3; font: inherit; font-size: 12px; color: var(--navy); cursor: pointer; text-align: left; }
+.tf-pick-item img { width: 100%; height: 72px; object-fit: cover; display: block; background: var(--grey); }
+.tf-pick-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tf-pick-item[aria-pressed="true"] { border-color: var(--navy); outline: 2px solid var(--yellow); }
+.tf-check { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; }
+.tf-radios { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+.tf-radios legend { padding: 0; }
+.tf-radios .tf-check { margin-right: 18px; }
+.tf-focus { width: 8rem; }
+
+/* Insert (owner request 2026-12-03): a thick bar on the edge where the tile goes, with its
+   place; a swap outlines the whole tile. The strip under the board puts the tile last. */
+.tile-block { -webkit-touch-callout: none; user-select: none; }
+.tile-block.dragged { opacity: .55; }
+.tile-block.over { border: 4px dashed var(--navy); }
+.insert-bar { position: absolute; z-index: 6; background: var(--red); pointer-events: none; }
+.insert-l { left: 0; top: 0; bottom: 0; width: 8px; }
+.insert-r { right: 0; top: 0; bottom: 0; width: 8px; }
+.insert-t { top: 0; left: 0; right: 0; height: 8px; }
+.insert-b { bottom: 0; left: 0; right: 0; height: 8px; }
+.insert-label, .swap-label {
+  position: absolute; z-index: 7; padding: 4px 10px; white-space: nowrap; pointer-events: none;
+  font: 700 14px/1.2 var(--mono, monospace); background: var(--red); color: var(--white);
+}
+.insert-l .insert-label { left: 8px; top: 50%; transform: translateY(-50%); }
+.insert-r .insert-label { right: 8px; top: 50%; transform: translateY(-50%); }
+.insert-t .insert-label { top: 8px; left: 50%; transform: translateX(-50%); }
+.insert-b .insert-label { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.swap-label { left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--navy); color: var(--yellow); }
+.insert-end {
+  margin-top: 6px; min-height: 56px; display: grid; place-items: center; max-width: 100%;
+  border: 3px dashed var(--navy); color: var(--navy); font-weight: 700; background: var(--white);
+}
+.insert-end.on { border-color: var(--red); border-style: solid; color: var(--red); }
+.board-drag-hint { margin-top: 6px; }
+
+/* the site's top bar above the board, in the colour of the row 1, column 1 tile
+   (decisions.md "Top bar follows the first block"); no line between it and the board */
+.board-headbar { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 4px 8px; font-size: 12px; font-weight: 700; box-sizing: border-box; }
+.board-headbar[data-tone="yellow"] { background: var(--yellow); color: var(--navy); }
+.board-headbar[data-tone="navy"] { background: var(--navy); color: var(--white); }
+.board-headbar[data-tone="light"] { background: var(--grey); color: var(--navy); }
+.board-headbar[data-tone="white"] { background: var(--white); color: var(--navy); }
+.board-headbar .bh-nav { font-weight: 600; }
+
+/* Room to grow (owner report 2026-12-04): one empty board row under the last tile, so a
+   last-row tile can be dragged taller. Quiet: it is space, not a hole. */
+.board-room { display: grid; align-items: start; justify-items: center; min-width: 0; overflow: hidden; pointer-events: none;
+  background: repeating-linear-gradient(135deg, #fafafa 0 10px, #f1f3f7 10px 20px); border-top: 2px dashed #cfd6e4; }
+.board-room span { position: relative; z-index: 6; margin-top: 6px; font-size: 13px; color: var(--muted); padding: 2px 8px; background: rgba(255, 255, 255, .9); text-align: center; }
+/* step 4: the room is also a button that opens the picker for its shape */
+.room-fill { pointer-events: auto; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent;
+  font: inherit; cursor: pointer; display: grid; align-items: start; justify-items: center; }
+.room-fill:hover span, .room-fill:focus-visible span { color: var(--navy); background: #FFF4C2; }
+.room-fill:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.room-fill.over { background: #FFF4C2; outline: 4px solid var(--navy); outline-offset: -4px; }
+.room-fill:disabled { cursor: default; }
+.board.resizing .board-room { border-top-color: var(--red); }
+/* polish 2026-12-04: "Add tiles from …" rows line up with "Not on the board now" (10 px in) */
+.home-from .list li.row { justify-content: space-between; flex-wrap: nowrap; padding: 4px 4px 4px 10px; }
+.home-from .list + .btn { margin-top: 8px; }
+/* polish 2026-12-04: "Add tiles from …" rows line up with "Not on the board now" (10 px in) */
+.home-from .list li.row { justify-content: space-between; flex-wrap: nowrap; padding: 4px 4px 4px 10px; }
+.home-from .list + .btn { margin-top: 8px; }
+
+/* Tile templates step 4 (2026-12-04): the picker. "Fill this hole" (Picker.tsx HolePicker: a modal
+   on desktop, a full-screen sheet on the phone) and the "Add a tile" gallery (Library.tsx: the panel
+   beside the board on desktop, a full-screen sheet on the phone). Cards are buttons with a live
+   preview; 44 px targets; quiet colours, navy text, the selection ring in red as elsewhere. */
+.home-add { white-space: nowrap; }
+.pk-head { justify-content: space-between; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.pk-head h2 { margin: 0; font-size: 20px; }
+.pk-close { min-height: 44px; min-width: 44px; }
+.pk-sub { margin: 0; }
+.pk-sheet { width: min(1040px, 100%); max-height: calc(100vh - 48px); overflow: auto; align-content: start; }
+.pk-body { display: grid; gap: 14px; }
+.pk-group h3 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
+.pk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.pk-hole .pk-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.pk-panel .pk-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.pk-item { display: flex; flex-direction: column; min-width: 0; }
+.pk-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 44px; padding: 8px;
+  background: var(--white); border: 1px solid #e3e3e3; font: inherit; color: var(--navy); text-align: left; cursor: pointer;
+}
+.pk-card:hover { border-color: var(--navy); }
+.pk-card:focus-visible { outline: 3px solid var(--red); outline-offset: 1px; }
+.pk-card[draggable="true"] { cursor: grab; }
+.pk-card[aria-disabled="true"] { cursor: not-allowed; background: #f7f7f7; color: #555; }
+.pk-off .pk-prev { opacity: .5; }
+.pk-prev { flex: none; max-width: 100%; background: #f4f5f8; overflow: hidden; }
+.pk-prev .tile-preview { border: 0; margin: 0; }
+.pk-name { font-weight: 700; font-size: 14px; display: flex; align-items: center; }
+.pk-what, .pk-why { font-size: 13px; }
+.pk-why { color: var(--muted); }
+.pk-shelf { padding: 8px; background: #FFFBE6; border-left: 4px solid var(--yellow); }
+.pk-shelf .pk-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.pk-preset-tools, .pk-preset-edit { gap: 6px; align-items: center; flex-wrap: wrap; padding: 4px 0 0; }
+.pk-preset-tools .muted { margin-right: auto; }
+.pk-search { display: grid; gap: 4px; font-weight: 700; margin: 8px 0 12px; }
+.pk-search .input { min-height: 44px; }
+.pk-panel { display: grid; gap: 4px; align-content: start; }
+.pk-panel .hint { margin: 0; }
+@media (max-width: 760px) {
+  /* the phone: a full-screen sheet, 2 columns of cards */
+  .pk-back { padding: 0; place-items: stretch; }
+  .pk-sheet { width: 100%; max-height: none; min-height: 100%; border: 0; padding: max(12px, var(--safe-l)) max(12px, var(--safe-r)) calc(24px + var(--safe-b)) max(12px, var(--safe-l)); }
+  .pk-head { position: sticky; top: calc(-1 * max(12px, var(--safe-l))); z-index: 2; background: var(--white); padding: 4px 0; }
+  .pk-grid, .pk-hole .pk-grid, .pk-shelf .pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pk-card { padding: 6px; }
+  .pk-what { display: none; }
+  .pk-hole .pk-what { display: none; }
+}
+
+/* Working hours (2026-12-04): the week table of the "schedule" option (SchemaForm ScheduleField) */
+.home-sched-t { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.home-sched-t th, .home-sched-t td { padding: 2px 4px 2px 0; text-align: left; vertical-align: middle; }
+.home-sched-t thead th { font-weight: 600; font-size: .8rem; opacity: .8; }
+.home-sched-t .home-time { width: 4.6em; min-width: 0; padding: 4px 6px; font-family: var(--mono, monospace); }
+.home-sched-t .home-sched-brk { white-space: nowrap; }
+.home-sched-t .home-sched-brk span { padding: 0 2px; }
+.home-sched-t tr.is-off .home-time { opacity: .45; }
+.home-sched-t .home-sched-err p.error { margin: 0 0 4px; }
+/* a narrow side panel (Phase 0 bug 7): each day is a grid row; the break moves to its own line under Start and End */
+.home-sched { container-type: inline-size; }
+@container (max-width: 25rem) {
+  .home-sched-t, .home-sched-t thead, .home-sched-t tbody { display: block; }
+  .home-sched-t tr { display: grid; grid-template-columns: 2.6rem 2.2rem minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2px 4px; margin-bottom: 4px; }
+  .home-sched-t thead th:last-child { display: none; }
+  .home-sched-t th, .home-sched-t td { padding: 0; }
+  .home-sched-t .home-time { width: 100%; }
+  /* the break row: its name under Day and Off, its two times under Start and End */
+  .home-sched-t td.home-sched-brk { grid-column: 1 / -1; display: grid; grid-template-columns: calc(4.8rem + 4px) minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; }
+  .home-sched-t td.home-sched-brk::before { content: "Break"; font-size: .8rem; opacity: .8; text-align: right; padding-right: 4px; }
+  .home-sched-t tr.home-sched-err { display: block; }
+}
+.home-sched-copy { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+
+/* Reading sources (2026-12-04): the "checks" option kind (SchemaForm ChecksField), one checkbox per line */
+.home-checks { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.home-checks legend { padding: 0; font-weight: 700; margin-bottom: 4px; }
+
+/* time zone fields (2026-12-04): the IANA name and the time there now, as a check */
+.home-tz { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.home-tz .input { flex: 1 1 14rem; min-width: 0; }
+.home-tz-now { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* "Coming up" (2026-12-04, decisions "Coming up"): the "then" badge on a tile chip, the list under the board, the preview note */
+.tile-then { font-size: 10px; font-weight: 700; background: var(--white); color: var(--navy); border: 1px solid var(--navy);
+  border-radius: 3px; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.home-coming-list { list-style: none; margin: 0; padding: 0; }
+.home-coming-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid #e3e3e3; }
+.home-coming-when { font-family: var(--mono, monospace); font-size: 13px; min-width: 7.5em; }
+.home-coming-what { flex: 1 1 14rem; min-width: 0; }
+.home-coming-btns { display: flex; gap: 6px; margin-left: auto; align-items: flex-start; flex-wrap: wrap; }
+/* Coming up rows (2026-12-04): the note of a successor of another size, and "Remove…" (a disclosure) */
+.home-coming-note { margin: 4px 0 0; font-size: 13px; }
+.home-coming-note .btn { margin-left: 4px; }
+.home-coming-more { position: relative; }
+.home-coming-more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; }
+.home-coming-more > summary::-webkit-details-marker { display: none; }
+.home-coming-menu { position: absolute; right: 0; z-index: 5; list-style: none; margin: 4px 0 0; padding: 6px; min-width: 15rem;
+  background: var(--white, #fff); border: 1px solid var(--navy); box-shadow: 0 4px 12px rgba(0, 0, 0, .15); display: grid; gap: 6px; }
+.home-coming-menu .btn { width: 100%; text-align: left; white-space: normal; }
+.home-off-row { display: flex; align-items: center; gap: 6px; }
+.home-off-row .home-off-item { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  /* phone: the date and the words on top, Open / Preview / Remove… in one row under them */
+  .home-coming-row { align-items: flex-start; }
+  .home-coming-btns { margin-left: 0; width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .home-coming-more > summary { width: 100%; justify-content: center; }
+  .home-off-row { flex-wrap: wrap; }
+  .home-off-row .home-coming-more { flex: 1 1 100%; }
+  .home-off-row .home-coming-more > summary { width: auto; }
+  /* the open "Remove…" menu sits in the flow of its own row and pushes the next row down (no
+     popover over it). In a Coming up row "Remove…" is the third of three equal grid columns (gap
+     6px): the menu takes the width of all three, under them. */
+  .home-coming-menu { position: static; min-width: 0; box-shadow: none; margin-top: 6px; }
+  .home-coming-btns .home-coming-menu { width: calc(300% + 12px); margin-left: calc(-200% - 12px); }
+}
+.home-preview-at { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px;
+  background: var(--yellow); color: var(--navy); font-weight: 700; }
+/* Look group (2026-12-06): colour and the look options near the top of the inspector */
+.home-lookgroup { margin: 14px 0 6px; padding: 10px 0 2px; border-top: 1px solid #e3e3e3; border-bottom: 1px solid #e3e3e3; }
+.home-lookgroup > h3 { font-size: 15px; color: var(--navy); margin: 0 0 6px; }
+/* Auto colour (decisions "Auto colour"): the panel above the board, the changed tiles in a preview, the pin lock */
+.home-auto { margin: 8px 0; }
+.home-auto-head { gap: 8px; align-items: center; flex-wrap: wrap; }
+.home-auto .hint { margin: 4px 0 0; }
+.home-auto-out { margin-top: 8px; padding: 8px 12px; border-left: 4px solid var(--navy); background: #F2F2F2; color: var(--navy); }
+.home-auto-line { margin: 0; font-weight: 700; }
+.home-auto-list { margin: 4px 0 0; padding-left: 20px; columns: 2 16em; font-size: 14px; }
+.tile-block.auto-mark { border: 3px dashed var(--red); }
+.pin-lock {
+  position: relative; z-index: 6; align-self: start; justify-self: end; margin: 4px; display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0; border: 2px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer;
+}
+.pin-lock:hover, .pin-lock:focus-visible { background: var(--yellow); outline: 3px solid var(--red); outline-offset: 0; }
+@media (pointer: coarse) { .pin-lock { width: 44px; height: 44px; } }
+/* desktop: the tile settings scroll on their own under the top bar; the board stays put
+   (owner 2026-12-06). The mini preview of the tile stays at the top of the panel. */
+@media (min-width: 761px) {
+  .home-inspector { position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 56px); overflow: auto; overscroll-behavior: contain; }
+  .home-insp-pin { position: sticky; top: -16px; z-index: 7; background: var(--white); margin: -16px -18px 8px; padding: 12px 18px 0;
+    border-bottom: 1px solid #e3e3e3; }
+  .home-insp-mini { position: static; border-bottom: 0; justify-content: center; padding: 6px 0 8px; }
+}

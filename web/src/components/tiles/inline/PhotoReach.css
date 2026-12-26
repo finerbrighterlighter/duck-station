@@ -1,0 +1,4 @@
+/* Photo reach (lib/feed-tiles.ts photoReachHtml): views big, downloads under; the shared base is _feed.css */
+.t-PhotoReach .pr-v { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.t-PhotoReach .pr-n { line-height: 1.05; font-size: clamp(1.6rem, 16cqi, var(--step-4, 3rem)); }
+.t-PhotoReach a.stretch:hover, .t-PhotoReach a.stretch:focus-visible { text-decoration: underline; }

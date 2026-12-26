@@ -1,0 +1,13 @@
+/* Posts tile (Posts.astro). Inline only where a Posts tile is drawn (moved from tiles.css 2026-12-14: the home board has none). */
+.tile.t-Posts { justify-content: flex-start; }
+.t-Posts .e-title { font-size: 16px; line-height: 1.25; -webkit-line-clamp: 2; line-clamp: 2; max-height: calc(2 * 1.25em); }
+/* Posts entry cover (Posts.astro): a 52 x 40 px image left of the text, only in an
+   entry at least 260 px wide; 40 px = a one-line entry, so the entry never grows */
+.t-Posts ul.entries li.has-cover { container-type: inline-size; }
+.tile ul.entries a.e-thumb { display: none; }
+.e-thumb img { display: block; width: 52px; height: 40px; object-fit: cover; background: rgba(127, 127, 127, .25); }
+.e-text { min-width: 0; }
+@container (min-width: 260px) {
+  .t-Posts li.has-cover .e-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+  .tile ul.entries a.e-thumb { display: block; }
+}

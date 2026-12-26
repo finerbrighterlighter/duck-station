@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duck screensavers</title>
+<meta name="description" content="23 screensaver modes made from the duck mascot kit: duck modes, classic Windows homages and classic Mac OS X homages.">
+
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1117; overflow: hidden; }
+  .clean { cursor: none; }
+  #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; transition: opacity .6s; }
+  #hud { position: fixed; z-index: 2; left: 16px; bottom: 12px; font: 500 12px "JetBrains Mono", monospace; color: #8b8b8b;
+         letter-spacing: 2px; text-transform: uppercase; opacity: .7; }
+  .clean #hud { display: none; }
+  .mode-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"></svg>
+<div id="hud"></div>
+<script src="animation/assets.js"></script>
+<script src="animation/lib.js"></script>
+<script src="animation/core.js"></script>
+<script src="animation/modes/assembly.js"></script>
+<script src="animation/modes/parade.js"></script>
+<script src="animation/modes/blueprint.js"></script>
+<script src="animation/modes/pond.js"></script>
+<script src="animation/modes/bounce.js"></script>
+<script src="animation/modes/voxel.js"></script>
+<script src="animation/modes/day.js"></script>
+<script src="animation/modes/flyover.js"></script>
+<script src="animation/modes/clock.js"></script>
+<script src="animation/modes/tour.js"></script>
+<script src="animation/modes/classic-maze.js"></script>
+<script src="animation/modes/classic-duckspace.js"></script>
+<script src="animation/modes/classic-mystify.js"></script>
+<script src="animation/modes/classic-marquee.js"></script>
+<script src="animation/modes/classic-text3d.js"></script>
+<script src="animation/modes/classic-xp.js"></script>
+<script src="animation/modes/classic-bubbles.js"></script>
+<script src="animation/modes/classic-ribbons.js"></script>
+<script src="animation/modes/classic-flap.js"></script>
+<script src="animation/modes/mac-flurry.js"></script>
+<script src="animation/modes/mac-name.js"></script>
+<script src="animation/modes/mac-word.js"></script>
+<script>Saver.start();</script>
+</body>
+</html>
