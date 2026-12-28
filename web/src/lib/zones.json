@@ -1,0 +1,25 @@
+{
+  "$about": "Single source for default place, known workplace coordinates, seed move, Norway aurora zones, and aurora min latitude (Audit A-F11, backend pass 2026-12-27). Read by TS (based-in, tile-options, name-rules, tiles-a) and Python (now_common, now; shipped to oslo by deploy.sh).",
+  "default_place": {
+    "zone": "Asia/Bangkok",
+    "city": "Bangkok",
+    "lat": 13.775,
+    "lon": 100.524
+  },
+  "seed_move": {
+    "from": "2027-01-19",
+    "zone": "Europe/Oslo",
+    "city": "Trondheim",
+    "lat": 63.421,
+    "lon": 10.391
+  },
+  "known_coords": {
+    "Bangkok": [13.775, 100.524],
+    "Trondheim": [63.421, 10.391]
+  },
+  "norway_zones": [
+    "Europe/Oslo",
+    "Arctic/Longyearbyen"
+  ],
+  "aurora_min_lat": 55.0
+}

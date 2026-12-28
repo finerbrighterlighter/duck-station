@@ -1,0 +1,10 @@
+/* Contact tile map chooser (public/js/contact-map.js; loaded on the first press of an address, not on the page): a native popover under the address (anchor positioning; else the browser centres it); navy frame, yellow highlight, lowercase mono notes */
+.ct-pop{padding:6px 0;border:2px solid var(--navy);background:var(--white);color:var(--navy);min-width:min(240px,90vw);font:600 1rem/1.3 var(--sans);box-shadow:0 8px 24px #0004}
+@supports (position-area:block-end){.ct-pop{inset:auto;margin:6px 0 0;position-area:block-end span-inline-end;position-try-fallbacks:flip-block,flip-inline}}
+.ct-pop>*{display:flex;justify-content:space-between;gap:16px;width:100%;margin:0;padding:10px 14px;border:0;background:none;font:inherit;color:inherit;text-decoration:none;text-align:start}
+.ct-pop>p,.ct-pop small,.ct-done{font:.75rem/1.2 var(--mono);opacity:.8}
+.ct-pop>p{padding-bottom:6px}
+.ct-pop>button{border-top:1px solid var(--rule)}
+.ct-done:empty{display:none}
+.ct-dev,.ct-pop>:hover{background:var(--yellow);color:#00205B}
+.ct-pop>:focus-visible{outline:3px solid;outline-offset:-5px;box-shadow:none}

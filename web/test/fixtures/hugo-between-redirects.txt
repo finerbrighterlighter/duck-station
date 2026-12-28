@@ -1,0 +1,27 @@
+# Copy of hugo_between static/_redirects (commit b830ca0, 2026-11-09) for test/pages.test.ts:
+# the new site keeps every redirect of the old one. Refresh it when the old file changes.
+# Cloudflare Workers static-assets redirects. Hugo copies this file into
+# public/; Cloudflare applies it and does not serve it.
+
+# Section feeds that briefly existed; the one real feed is /index.xml.
+/posts/index.xml /index.xml 301
+/works/index.xml /index.xml 301
+
+# Old transcript PDFs now sit behind the protected-document pages.
+/general/msc_transcript_htunteza.pdf /general/msc-transcript/ 301
+/general/bds_transcript_htunteza.pdf /general/bds-transcript/ 301
+
+# Older site layouts that Google still crawls (Search Console 404s, 2026-11-09):
+# PDFs lived under /assets/docs/, the CV sat directly in /general/, and one post
+# had no /posts/ prefix.
+/assets/docs/* /docs/:splat 301
+/general/cv_htunteza.pdf /general/cv/cv_htunteza.pdf 301
+/260515-opencode-librarian-system/* /posts/260515-Opencode-Librarian-System/:splat 301
+/260515-Opencode-Librarian-System/* /posts/260515-Opencode-Librarian-System/:splat 301
+
+# Netlify, the previous host, matched paths case-insensitively and 301ed these
+# mixed-case post URLs to lowercase, so the lowercase forms are the ones out in
+# the wild. Cloudflare matches case-sensitively; send them to the real pages.
+/posts/260515-opencode-librarian-system/* /posts/260515-Opencode-Librarian-System/:splat 301
+/posts/i_was_a_dentist/* /posts/I_was_a_dentist/:splat 301
+/posts/dschc/* /posts/DScHc/:splat 301

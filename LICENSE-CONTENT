@@ -1,0 +1,46 @@
+Content licence for duck_station
+
+The code in this repository uses the MIT License (see LICENSE). This file
+covers the content: the text, photos and artwork that the owner made.
+
+1. Content under CC BY 4.0
+
+Copyright (c) 2026 Htun Teza. The items below use the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+| What | Where |
+|---|---|
+| Site text and photos that the owner publishes | site content, web/test/fixtures/, py/tests/fixtures/ |
+| Duck mascot artwork | web/public/ducks/, admin/public/ducks/, the drawings in web/public/animation/assets.js, web/public/duck_mascot.svg, admin/public/duck_mascot.svg, the duck SVGs in web/src/assets/ |
+
+2. Credit lines
+
+For site text and photos, use this credit:
+
+    By Htun Teza, https://htunteza.com, CC BY 4.0
+
+For the duck mascot artwork, use this credit:
+
+    Duck mascot by Htun Teza (https://github.com/finerbrighterlighter/duck-mascot), CC BY 4.0
+
+Tell readers if you changed the work.
+
+3. Not covered
+
+- Third-party fonts and libraries keep their own licences. See
+  THIRD_PARTY_NOTICES.md.
+- Institution logos in the test fixtures are trademarks of their owners.
+  This licence does not give rights to them.
+
+4. Not in this repository and not licensed
+
+The items below are not in this repository. This file gives no licence for them.
+
+| Item | Status |
+|---|---|
+| Portrait art | All rights reserved by Htun Teza |
+| Thit Sar Shwe Si font | Copyright Phoenix Digital Art, all rights reserved |
+| Duck quack sound | Pixabay Content License, no standalone redistribution |
+
+The JavaScript code in web/public/animation/ (core.js, lib.js, modes/) is code under the MIT licence in LICENSE. Only the duck drawings it carries are CC BY 4.0.

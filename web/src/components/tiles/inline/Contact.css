@@ -1,0 +1,60 @@
+/* Contact tile (lib/contact-tile.ts contactHtml; the layouts are contactLayout in numbers). Metro type: a lowercase
+   mono field label, then the value, on one left edge; the site's underline on each value; no marks, no boxes.
+   Even type (owner 2026-12-14): every value has one size and weight, from the tile height (the line budget below);
+   a value too long for the width wraps after "@", "/", "-" or a space (a phone number stays on one line). The size
+   is capped so the longest piece that cannot break (--ct-s characters, from the build) fits --ct-sw, and the
+   longest value (--ct-vl) takes at most about two lines (the budget slack holds a third).
+   The tile is a size container: the queries read its content box. Short = up to 260 px high; two columns from
+   330 px wide; symbol buttons under 200 px wide. */
+.t-Contact .k { margin-bottom: auto; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-Contact .ct { list-style: none; margin: 0; padding: 0; flex: none; min-width: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 12px; row-gap: 10px; align-items: baseline; --ct-lw: 60px; --ct-sw: calc(100cqi - var(--ct-lw)); --ct-av: calc(100cqh - var(--kline) - 10px);
+  --ct-f0: clamp(var(--ct-lo, 13px), calc((var(--ct-av) - var(--ct-g)) / var(--ct-ln) * var(--ct-k, 1)), var(--ct-hi, 18px)); }
+/* the line budget of each count: --ct-ln lines of the value size (line height 1.3; one more line for a value that
+   wraps), --ct-g px of gaps (rows beside their labels). 5 and 6 items: ContactMore.css */
+.t-Contact .ct-n2 { --ct-ln: 3.9; --ct-g: 10px; }
+.t-Contact .ct-n3 { --ct-ln: 5.2; --ct-g: 20px; }
+.t-Contact .ct-n4 { --ct-ln: 6.5; --ct-g: 30px; }
+.t-Contact .ct-r { display: contents; --ct-f: var(--ct-f0); }
+.t-Contact .ct-l { font: 400 clamp(11px, 2.6cqi, 13px) / 1.15 var(--mono); color: var(--t-fg); opacity: .72; white-space: nowrap; }
+.t-Contact .ct-v { display: block; min-width: 0; margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: 1.3; color: var(--t-hi);
+  text-align: start; text-decoration: none; cursor: pointer; position: relative; z-index: 2; }
+.t-Contact .ct-t { display: block; font-weight: 500; line-height: 1.3; overflow-wrap: break-word;
+  font-size: max(11px, min(var(--ct-f), calc(var(--ct-sw) / (.56 * var(--ct-s, 1))), calc(var(--ct-sw) * 2.4 / (.56 * var(--ct-vl, 1)))));
+  text-decoration: underline; text-decoration-color: var(--t-sign); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.t-Contact .ct-phone .ct-t { white-space: nowrap; }
+.t-Contact .ct-v:is(:hover, :focus-visible) .ct-t { text-decoration-thickness: 3px; }
+/* the chooser hint: a small chevron after the address (border in the value colour) */
+.t-Contact .ct-address .ct-t::after { content: ""; display: inline-block; width: .34em; height: .34em; margin: 0 0 .22em .45em;
+  border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .8; }
+/* the address: short form unless the tile has room (one-line, tall narrow, full on 3 lines) */
+.t-Contact :is(.ct-a-l, .ct-a-m, .ct-a-f) { display: none; }
+@container (max-height: 260px) and (min-width: 330px) {
+  /* two columns: each cell a label over its value; the first value, a long one (ct-long) and the address full
+     width, the rest two to a row (dense: no hole). Budget by rows (--ct-r2 from the build; a label line of about
+     16 px each, one more line for a wrap); the size cap reads the half width */
+  .t-Contact.t-Contact .ct-m { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; column-gap: 18px; row-gap: 8px;
+    --ct-lw: 0px; --ct-sw: calc((100cqi - 18px) / 2); --ct-ln: calc(var(--ct-r2) * 1.3 + 1.3); --ct-g: calc(var(--ct-r2) * 24px - 8px); }
+  .t-Contact .ct-m .ct-r { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .t-Contact .ct-m :is(.ct-r:first-child, .ct-address, .ct-long) { grid-column: 1 / -1; }
+  .t-Contact .ct-m .ct-address:not(:first-child) { order: 9; }
+}
+@container (max-height: 260px) and (min-width: 480px) {
+  .t-Contact .ct-m .ct-a-s { display: none; }
+  .t-Contact .ct-m .ct-a-l { display: inline; }
+}
+/* tall tiles: labels beside the values; the type grows so the block fills about two thirds (0.8 of the height
+   that fits all lines: the address on 3, one value wrapped) */
+@container (min-height: 260.1px) {
+  .t-Contact .ct:not(.ct-n1) { row-gap: clamp(10px, 2.4cqh, 18px); --ct-lo: 14px; --ct-k: .8; --ct-hi: 24px; }
+  .t-Contact .ct-n2 { --ct-ln: 6.5; --ct-g: 18px; }
+  .t-Contact .ct-n3 { --ct-ln: 7.8; --ct-g: 36px; }
+  .t-Contact .ct-n4 { --ct-ln: 9.1; --ct-g: 54px; }
+  .t-Contact .ct-a-s { display: none; }
+  .t-Contact .ct-a-m { display: inline; }
+}
+@container (min-height: 260.1px) and (min-width: 330px) {
+  .t-Contact .ct-a-m { display: none; }
+  .t-Contact .ct-a-f { display: inline; }
+}
+/* Rows have no rules between them: whitespace and the labels group them (calmer than hairlines; owner research 2026-12-07) */

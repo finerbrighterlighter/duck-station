@@ -1,0 +1,3 @@
+/* Air today (lib/feed-tiles.ts airHtml): AQI, band, pollutant and the Based in city; the shared base is _feed.css */
+.t-AirToday .aq-n { line-height: 1.05; font-size: clamp(1.4rem, 13cqi, var(--step-3)); }
+.t-AirToday .aq-b { font-weight: 700; line-height: 1.2; }

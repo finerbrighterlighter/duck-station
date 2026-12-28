@@ -1,0 +1,17 @@
+{
+  "$about": "Kit ducks this repo uses (A-F14). ops/sync_ducks.py copies them (plus every kit duck the tile duck option offers); lib/tiles-a.ts QUACK_VARIANTS and admin/src/duck.tsx read their lists here. site and admin group the names by where they show.",
+  "site": {
+    "Name tile (by tile colour)": ["blueprint/duck", "blueprint-yellow/duck"],
+    "Credits hero (the exploded drawing)": ["blueprint"],
+    "404, quiet tiles, Duck tile, end holder": ["quack", "sleep", "chonk", "blink", "navy"],
+    "Blood page head": ["blood-donor"],
+    "Works and Posts list heads": ["grad-cap", "writer"],
+    "About: jobs (Bangkok: data-engineer)": ["dentist", "epidemiologist", "phd-student", "researcher", "data-engineer"],
+    "About: countries": ["norway", "thai", "burmese"]
+  },
+  "admin": {
+    "the board look-alike shows the same ducks": ["blueprint/duck", "blueprint-yellow/duck", "sleep", "chonk", "blink", "navy"],
+    "admin screens (admin/src/duck.tsx)": ["blueprint-white", "blueprint-yellow", "party-hat", "sad", "writer", "grad-cap", "data-janitor", "photographer"]
+  },
+  "quack": ["quack", "quack-blueprint", "quack-blueprint-white"]
+}

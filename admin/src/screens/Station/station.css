@@ -1,0 +1,54 @@
+/* Station dashboard (Metro 2026-12-27 distances). Tokens come from styles.css. */
+.station { display: grid; gap: 24px; }
+.st-head { background: var(--navy); color: var(--white); padding: 24px 32px; margin: -24px -32px 0; display: grid; gap: 12px; }
+.st-sub { font-size: 16px; }
+/* split-flap: one cell per character, Atkinson Mono, yellow on the board colour (decisions.md "Board numbers") */
+.st-flap { display: flex; flex-wrap: wrap; gap: 3px; font: 700 clamp(1.15rem, 5vw, 2.4rem)/1.25 var(--mono); }
+.st-flap .c { position: relative; display: inline-block; min-width: 1.05em; padding: .05em .04em; text-align: center;
+  background: var(--board); color: var(--yellow); border-radius: 3px;
+  animation: st-flip .5s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.st-flap .c::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgb(0 0 0 / .55); }
+.st-flap .c.sp { background: transparent; min-width: .45em; }
+.st-flap .c.sp::after { display: none; }
+@keyframes st-flip { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) { .st-flap .c { animation: none; } }
+
+.st-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.st-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.st-card { background: var(--grey); padding: 24px; display: grid; gap: 12px; min-width: 0; }
+.st-pending-lead { border-left: 4px solid var(--navy); }
+.st-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.st-card h2 { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.st-count { font: 700 18px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.st-item { overflow-wrap: anywhere; }
+.st-warn-group h3 { font-size: 14px; margin: 4px 0; }
+.st-warns { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.st-warns a { overflow-wrap: anywhere; }
+.st-warns li { display: flex; align-items: flex-start; gap: 8px; }
+.st-warn-text { flex: 1; min-width: 0; }
+.st-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-variant-numeric: tabular-nums; }
+.st-facts dt { color: var(--muted); font-size: 14px; }
+.st-facts dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .station { gap: 16px; }
+  .st-head { margin: -16px calc(-1 * max(16px, var(--safe-r))) 0 calc(-1 * max(16px, var(--safe-l)));
+    padding: 16px max(16px, var(--safe-r)) 16px max(16px, var(--safe-l)); }
+  .st-card { padding: 16px; }
+  .st-grid { grid-template-columns: 1fr; }
+  .st-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+.st-how { max-width: 72ch; margin-top: -8px; }
+.st-actions .btn { min-height: 48px; }
+.st-flap-row { display: flex; align-items: center; gap: 12px; }
+.st-duck { width: clamp(36px, 8vw, 56px); height: auto; }
+.st-flap-row .st-flap { flex: 1 1 auto; min-width: 0; }
+
+/* Health: one row per loop; state word, name, text */
+.st-health { grid-column: 1 / -1; }
+.st-health-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.st-h { display: grid; grid-template-columns: 5.5em 9em 1fr; gap: 8px; align-items: baseline; }
+.st-h-state { font-size: 14px; color: var(--muted); }
+.st-h-warn .st-h-state { font-weight: 700; color: var(--red); }
+@media (max-width: 600px) { .st-h { grid-template-columns: 5.5em 1fr; } .st-h-text { grid-column: 2; } }

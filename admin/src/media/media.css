@@ -1,0 +1,67 @@
+/* Round D: media library, image dialog, PDF control */
+.img-dialog { width: min(640px, calc(100% - 32px)); }
+.img-dialog-body { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: start; }
+.img-preview { width: 160px; height: 160px; object-fit: contain; background: var(--grey); border: 1px solid var(--navy); }
+.img-preview-none { display: grid; place-items: center; font-size: 14px; }
+.img-progress { display: flex; gap: 12px; align-items: center; }
+.img-progress progress { flex: 1; height: 14px; accent-color: var(--navy); }
+
+@media (max-width: 560px) { .img-dialog-body { grid-template-columns: 1fr; } .img-preview { width: 100%; height: 200px; } }
+
+.media-head { justify-content: space-between; margin-bottom: 4px; }
+.media-head h1 { margin: 0; }
+.media-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: start; justify-content: space-between; margin: 8px 0 8px; }
+.media-tools .lf { flex: 1 1 320px; margin: 0; }
+.media-tools .input { min-width: 0; }
+.media-count { margin: 0 0 12px; }
+.media-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.media-grid.as-list { grid-template-columns: 1fr; }
+.mi { background: var(--grey); display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.as-list .mi { grid-template-columns: 96px 1fr; grid-template-rows: none; }
+.mi-thumb { aspect-ratio: 4 / 3; background: var(--quiet-2); display: grid; place-items: center; overflow: hidden; }
+.as-list .mi-thumb { aspect-ratio: 1;  }
+.mi-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.mi-kind { font-family: var(--mono, monospace); font-weight: 700; font-size: 20px; }
+.mi-body { padding: 12px; display: grid; gap: 4px; min-width: 0; align-content: start; }
+.mi-name { font-weight: 700; overflow-wrap: anywhere; margin: 0; }
+.mi-path { font-size: 14px; overflow-wrap: anywhere; margin: 0; }
+.mi-meta { font-size: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0; }
+.mi-used { font-size: 14px; margin: 0; padding-left: 16px; }
+.mi-used li { overflow-wrap: anywhere; }
+.mi-unused { font-size: 14px; margin: 0; color: var(--ink, var(--navy)); }
+.mi-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 4px 4px; }
+/* Delete: last, after a line */
+.mi-del { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 8px; }
+.media-more { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0; }
+.media-more p { margin: 0; flex-basis: 100%; }
+
+/* Phone: the compact list (Q10). One line per file; the "⋯" button opens Used by and the actions. */
+.media-rows { list-style: none; margin: 0; padding: 0; border: solid var(--rule); border-width: 1px 0; }
+.mr + .mr { border-top: 1px solid var(--rule); }
+.mr-line { display: grid; grid-template-columns: 48px 1fr 44px; gap: 12px; align-items: center; padding: 8px 8px; min-height: 60px; }
+.mr-thumb { width: 48px; height: 48px; background: var(--grey); display: grid; place-items: center; overflow: hidden; }
+.mr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.mr-thumb .mi-kind { font-size: 14px; }
+.mr-main { min-width: 0; }
+.mr-name { margin: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mr-meta { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.mr-more { width: 44px; height: 44px; padding: 0; font-size: 22px; line-height: 1; }
+.mr-menu { padding: 4px 12px 12px 64px; display: grid; gap: 4px; }
+.mr-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 8px 0 4px 4px; }
+.mr-acts .btn { min-height: 44px; justify-content: center; }
+.mi-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.media-new { display: grid; gap: 4px; }
+.media-new .label { margin-top: 12px; }
+
+.pdfc { background: var(--grey); padding: 12px 12px; display: grid; gap: 8px; }
+.pdfc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pdfc-name { font-weight: 700; overflow-wrap: anywhere; }
+.pdfc .warn { font-size: 14px; color: var(--ink); background: var(--grey); padding: 4px 8px; margin: 0; }
+.upload-btn { position: relative; overflow: hidden; }
+.upload-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+@media (max-width: 560px) {
+  .media-grid { grid-template-columns: 1fr; }
+  .mi { grid-template-columns: 88px 1fr; grid-template-rows: none; }
+  .mi-thumb { aspect-ratio: 1;  align-self: start; }
+  .mi-kind { font-size: 15px; }
+}

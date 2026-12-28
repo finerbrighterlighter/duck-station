@@ -1,0 +1,25 @@
+---
+/**
+ * A post of a language other than the default, at its exact URL under the language's prefix
+ * (/mm/posts/<slug>/): every `posts` record of an enabled language there. The same post page
+ * as the default language's (components/post/PostPage.astro; localisation S5). Private posts
+ * build with noindex (they are not listed).
+ */
+import PostPage from "../../../components/post/PostPage.astro";
+import { loadAll, type Post } from "../../../lib/pb";
+import { prefixedOn } from "../../../i18n/routes";
+
+export async function getStaticPaths() {
+  const site = await loadAll();
+  return prefixedOn(site).flatMap((l) => {
+    const prefix = `/${l.prefix}/posts/`;
+    return site.posts
+      .filter((p) => p.lang === l.id && p.url.startsWith(prefix) && p.url.length > prefix.length)
+      .map((post) => ({ params: { locale: l.prefix, slug: post.url.slice(prefix.length, -1) }, props: { post } }));
+  });
+}
+
+const site = await loadAll();
+const { post } = Astro.props as { post: Post };
+---
+<PostPage post={post} site={site} />

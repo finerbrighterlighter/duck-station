@@ -1,0 +1,12 @@
+[Unit]
+Description=htunteza.com beta: mirror now.htunteza.com/now.json into var/now.json (admin hooks, build)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Slice=agents.slice
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=60
+ExecStart=%h/Sandbox/duck_station/ops/now_mirror.sh

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "identical live record settles",
+    "coll": "posts",
+    "rec": { "collectionName": "posts", "title": "Hello", "summary": "", "unpublish": false, "publish_at": "", "published": { "title": "Hello", "summary": null } },
+    "same": true
+  },
+  {
+    "name": "publish_at prevents settling even when fields match",
+    "coll": "posts",
+    "rec": { "collectionName": "posts", "title": "Hello", "unpublish": false, "publish_at": "2027-01-01 00:00:00.000Z", "published": { "title": "Hello" } },
+    "same": false
+  },
+  {
+    "name": "unpublish prevents settling",
+    "coll": "posts",
+    "rec": { "collectionName": "posts", "title": "Hello", "unpublish": true, "publish_at": "", "published": { "title": "Hello" } },
+    "same": false
+  },
+  {
+    "name": "tiles.settings explicit false differs from omitted (default true)",
+    "coll": "tiles",
+    "rec": { "collectionName": "tiles", "type": "Clock", "settings": { "show_date": false }, "unpublish": false, "publish_at": "", "published": { "type": "Clock", "settings": {} } },
+    "same": false
+  },
+  {
+    "name": "cv_entries.fields explicit false equals omitted (FALSE_IS_EMPTY)",
+    "coll": "cv_entries",
+    "rec": { "collectionName": "cv_entries", "section": "experience", "fields": { "title": "RA", "next": false }, "unpublish": false, "publish_at": "", "published": { "section": "experience", "fields": { "title": "RA" } } },
+    "same": true
+  },
+  {
+    "name": "nested empty strings and empty arrays are trimmed equally",
+    "coll": "works",
+    "rec": { "collectionName": "works", "title": "Paper", "facts": { "n": "100", "note": "" }, "conditions": [], "unpublish": false, "publish_at": "", "published": { "title": "Paper", "facts": { "n": "100" }, "conditions": null } },
+    "same": true
+  },
+  {
+    "name": "newly populated field missing from old published snapshot is a change",
+    "coll": "posts",
+    "rec": { "collectionName": "posts", "title": "Hello", "duck": "coffee", "unpublish": false, "publish_at": "", "published": { "title": "Hello" } },
+    "same": false
+  },
+  {
+    "name": "object key order does not count as a change",
+    "coll": "tiles",
+    "rec": { "collectionName": "tiles", "type": "Text", "settings": { "b": 2, "a": 1 }, "unpublish": false, "publish_at": "", "published": { "type": "Text", "settings": { "a": 1, "b": 2 } } },
+    "same": true
+  }
+]

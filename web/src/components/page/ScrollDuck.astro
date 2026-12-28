@@ -1,0 +1,53 @@
+---
+/**
+ * Scroll duck (duck pass, docs/plans/done/2026-12-04-duck-pass.md): the kit's duck-scroll.svg
+ * (ops/sync_ducks.sh copies it to src/assets; never edit it by hand), inlined once per page
+ * (its ids dk-* must be unique), decorative (aria-hidden), sized by the parent's CSS.
+ *
+ * --p (registered with @property: a number, inherited, 0) runs from 0 (the whole duck) to 1
+ * (the blueprint: each .dk-part moved by its --dx/--dy, faces faded out, lines faded in).
+ * The lines are stroke="currentColor": the `lines` prop sets the colour.
+ *
+ *   timeline "view"   Credits: the duck takes itself apart as it moves up through the
+ *                     viewport (animation-timeline: view()).
+ *   timeline "root"   sticky sidebars (post TOC, About timeline): the duck builds as the page
+ *                     scrolls (scroll(root)): the blueprint at the top, the whole duck at the end.
+ *                     post-progress.js sets --p where scroll(root) is missing (posts only;
+ *                     elsewhere the whole duck stays).
+ * Without scroll-driven animations, with reduced motion and in print: the whole duck, static.
+ *
+ * Safari fix (2026-12-05, decisions.md): Safari reports scroll timelines as supported, but the
+ * owner saw the duck stay still on Safari (iPhone), while Chrome moves it. /js/scroll-duck.js
+ * runs only in WebKit (Safari and every iOS browser; the test is GestureEvent, which only WebKit
+ * has). It turns the CSS animation off on the duck and sets --p from the scroll position, with
+ * the timeline and range the duck's CSS gives (animation-timeline, animation-range: the pages'
+ * overrides stay the one source; Safari 17-18 have no scroll timelines: the class gives the type, ScrollDuck's defaults the range). One rAF per scroll. With no timeline (reduced motion, print)
+ * it gives the duck back to CSS: the whole duck, static.
+ */
+import svg from "../../assets/duck-scroll.svg?raw";
+interface Props { timeline: "view" | "root"; lines: string; class?: string }
+const { timeline, lines, class: cls } = Astro.props;
+import Quack from "../Quack.astro";
+---
+<div class:list={["dk", `dk-${timeline}`, cls]} style={`color:${lines}`} aria-hidden="true" data-quack set:html={svg} />
+<Quack />
+<script is:inline type="module" src="/js/scroll-duck.js"></script>
+
+<style is:global>
+  @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+  .dk svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .dk .dk-part { transform: translate(calc(var(--dx) * var(--p) * 1px), calc(var(--dy) * var(--p) * 1px)); }
+  .dk .dk-face { opacity: calc(1 - var(--p)); }
+  .dk .dk-line { opacity: var(--p); }
+  @keyframes dk-apart { from { --p: 0; } to { --p: 1; } }
+  @keyframes dk-build { from { --p: 1; } to { --p: 0; } }
+  @supports (animation-timeline: view()) {
+    /* longhands only: the CSS minifier folds a shorthand plus animation-timeline into one
+       shorthand that Chrome drops */
+    .dk-view, .dk-root { animation-timing-function: linear; animation-fill-mode: both; }
+    .dk-view { animation-name: dk-apart; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    .dk-root { animation-name: dk-build; animation-timeline: scroll(root); }
+  }
+  @media (prefers-reduced-motion: reduce) { .dk { animation: none !important; --p: 0 !important; } }
+  @media print { .dk { animation: none !important; --p: 0 !important; } }
+</style>

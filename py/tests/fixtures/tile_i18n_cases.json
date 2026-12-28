@@ -1,0 +1,14 @@
+{
+  "about": "Shared cases for the tile text from before pb migration 1700000026_tile_i18n.js (label_mm, settings.title_my, settings.text_my) and after it (i18n.mm): web/src/lib/tile-i18n.ts legacyToI18n, admin/src/history.ts restoreFields, and the migration itself. web/test/tile-i18n.test.ts, admin/test/tile-i18n.test.ts and py/tests/test_tile_i18n.py run this file. An empty title_my or text_my does not move.",
+  "cases": [
+    {"id": "name00000000001", "type": "Name",
+     "before": {"label_mm": "ထွန်းတေဇာ", "settings": {"colour": "yellow"}},
+     "after": {"label_mm": "", "settings": {"colour": "yellow"}, "i18n": {"mm": {"label": "ထွန်းတေဇာ"}}}},
+    {"id": "text00000000001", "type": "Text",
+     "before": {"label_mm": "စာတမ်းများ", "settings": {"title": "Works", "title_my": "စာတမ်းများ", "text_my": "", "href": "/works/"}},
+     "after": {"label_mm": "", "settings": {"title": "Works", "href": "/works/"}, "i18n": {"mm": {"label": "စာတမ်းများ", "title": "စာတမ်းများ"}}}},
+    {"id": "text00000000003", "type": "Text",
+     "before": {"label_mm": "စာ", "settings": {"title": "Works", "title_my": "စာတမ်း", "text_my": "x"}},
+     "after": {"label_mm": "", "settings": {"title": "Works"}, "i18n": {"mm": {"label": "စာ", "title": "စာတမ်း", "text": "x"}}}}
+  ]
+}

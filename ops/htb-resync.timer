@@ -1,0 +1,10 @@
+[Unit]
+Description=duck_station: resync at 00:53 Bangkok time, before the nightly tests (a missed night runs when fib is on again)
+
+[Timer]
+OnCalendar=*-*-* 00:53:00 Asia/Bangkok
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

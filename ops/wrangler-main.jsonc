@@ -1,0 +1,22 @@
+// Worker `htunteza-main`: the main site htunteza.com (crossover plan C1, R7). Same static
+// assets as `htunteza-beta` (ops/wrangler.jsonc); only the name and the default folder differ.
+// Publish, promote and rollback deploy a release folder with
+//   wrangler deploy --config ops/wrangler-main.jsonc --assets releases/<release>
+// (py/htb/publish/deploy.py, target "main"; only when HTB_MAIN_ENABLED is set in web.env).
+// `--assets` is required: `directory` names a folder that never exists, so a bare deploy fails
+// instead of skipping the flag and the release's .assetsignore.
+// The custom domain htunteza.com is attached on switch day (ops/attach_domain.py, ops/switch.md)
+// and is not listed here: the deploy token has Workers Scripts Write only, no zone permission.
+// workers.dev and preview URLs stay off: the site has one address. No Access app.
+// The account comes from CLOUDFLARE_ACCOUNT_ID (~/.config/duck_station/cloudflare.env), not from this file.
+{
+  "name": "htunteza-main",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../releases/use-the-assets-flag",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

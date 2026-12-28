@@ -1,0 +1,23 @@
+{
+  "default_hours": 24,
+  "sections": {
+    "aurora": 1,
+    "listening": 3,
+    "place": 3,
+    "weather": 3,
+    "work": 3,
+    "climate": 3,
+    "air": 3,
+    "watching": 24,
+    "reading": 24,
+    "photos": 24,
+    "top_artists": 24,
+    "mlb": 24,
+    "fx": 48,
+    "f1": 48,
+    "research": 48,
+    "bots": 48,
+    "photo_reach": 72,
+    "holidays": 96
+  }
+}

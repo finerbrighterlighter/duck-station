@@ -1,0 +1,24 @@
+[
+ {
+  "id": "3963ba9be9ae982",
+  "collectionId": "pbc_redirects",
+  "collectionName": "redirects",
+  "published": {
+   "from": "/posts/dschc/",
+   "to": "/posts/DScHc/",
+   "code": 301
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ },
+ {
+  "id": "aade9f804f38553",
+  "collectionId": "pbc_redirects",
+  "collectionName": "redirects",
+  "published": {
+   "from": "/posts/thaihai_datathon/",
+   "to": "/posts/thahai_datathon/",
+   "code": 301
+  },
+  "published_at": "2026-12-03 00:00:00.000Z"
+ }
+]

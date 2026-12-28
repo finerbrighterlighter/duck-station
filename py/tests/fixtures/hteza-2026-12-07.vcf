@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:3.0
+FN;CHARSET=UTF-8:Htun Teza
+N;CHARSET=UTF-8:Teza;Htun;;;
+NICKNAME;CHARSET=UTF-8:Blue
+GENDER:M
+EMAIL;CHARSET=UTF-8;type=WORK,INTERNET:htun.tez@mahidol.ac.th
+PHOTO;ENCODING=b;TYPE=JPEG:/9j/
+TEL;TYPE=WORK,VOICE: (+66) 0-2201-0833
+TEL;TYPE=WORK,FAX:(+66) 0-2201-1284
+ADR;CHARSET=UTF-8;TYPE=WORK:4th Floor;Sukho Place Building;Sukhothai Road;Dusit;Bangkok;10300;Thailand
+TITLE;CHARSET=UTF-8:Department of Clinical Epidemiology and Biostatistics\, Faculty of Medicine Ramathibodi Hospital
+ROLE;CHARSET=UTF-8:Graduate Research Assistant
+ORG;CHARSET=UTF-8:Mahidol University
+URL;CHARSET=UTF-8:https://htunteza.com
+URL;type=WORK;CHARSET=UTF-8:http://ceb-rama.org
+X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/htunteza
+REV:2026-08-26T07:54:39.929Z
+END:VCARD

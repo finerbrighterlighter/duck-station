@@ -1,0 +1,11 @@
+[Unit]
+Description=duck_station: nightly resync of the duck kit, the saver and the house style (ops/resync.sh)
+
+[Service]
+Type=oneshot
+Slice=agents.slice
+Nice=19
+IOSchedulingClass=idle
+MemoryMax=6G
+MemorySwapMax=0
+ExecStart=/usr/bin/bash %h/Sandbox/duck_station/ops/resync.sh

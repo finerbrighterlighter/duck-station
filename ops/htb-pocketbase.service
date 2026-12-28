@@ -1,0 +1,15 @@
+[Unit]
+Description=htunteza.com beta: PocketBase (content store and admin)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Slice=agents.slice
+Nice=10
+ExecStart=%h/Sandbox/duck_station/pb/pocketbase serve --http=127.0.0.1:8090 --dir=%h/Sandbox/duck_station/pb/pb_data --migrationsDir=%h/Sandbox/duck_station/pb/pb_migrations --hooksDir=%h/Sandbox/duck_station/pb/pb_hooks --publicDir=%h/Sandbox/duck_station/pb/pb_public
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

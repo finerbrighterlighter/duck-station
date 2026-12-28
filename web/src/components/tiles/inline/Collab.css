@@ -1,0 +1,10 @@
+/* Collaborators (lib/hugo-tiles.ts collabHtml): three numbers; wide adds the top countries */
+.t-Collab .co { display: flex; gap: 6px 20px; flex-wrap: wrap; }
+.t-Collab .co-s { display: flex; flex-direction: column; min-width: 0; }
+.t-Collab .co-n { font-family: var(--mono); font-size: var(--step-3); line-height: 1; color: var(--t-hi); }
+.t-Collab .co-l { font-size: var(--step--1); }
+.t-Collab .s-small .co { flex-direction: column; gap: 2px; }
+.t-Collab .s-small .co-s { flex-direction: row; align-items: baseline; gap: 6px; }
+.t-Collab .s-small .co-n { font-size: var(--step-1); min-width: 2.2ch; }
+.t-Collab .co-top { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-Collab a.stretch:hover, .t-Collab a.stretch:focus-visible { text-decoration: underline; }

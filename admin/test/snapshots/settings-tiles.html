@@ -1,0 +1,526 @@
+<section class="screen rf kpage" data-screen="settings" data-form="settings">
+<div class="kb-bar" data-at="top" data-state="idle" data-save-bar="true">
+<p class="kb-state">All changes saved</p>
+</div>
+<div class="rf-head">
+<h1>Settings</h1>
+</div>
+<nav class="kt" aria-label="Settings sections">
+<a class="kt-tab" href="#/settings" data-tab="identity" aria-label="Identity (1 entry needs a look)">Identity<span class="kt-dot" title="1 entry needs a look">
+</span>
+</a>
+<a class="kt-tab" href="#/settings/schedule" data-tab="schedule">Schedule</a>
+<a class="kt-tab" href="#/settings/site" data-tab="site">Site</a>
+<a class="kt-tab" aria-current="page" href="#/settings/tiles" data-tab="tiles">Tiles</a>
+</nav>
+<section class="ks " aria-labelledby="set-ducks">
+<div class="ks-head">
+<h2 id="set-ducks">Name tile duck</h2>
+<p class="ks-why">The first rule that matches today picks the Name tile duck.</p>
+</div>
+<div class="ks-body">
+<div class="dr-root">
+<div class="help" data-help="duck-rules">
+<button type="button" class="help-toggle" aria-expanded="false" aria-controls="P0-~">
+<span class="help-q" aria-hidden="true">?</span>How this works</button>
+<div id="P0-~" class="hint help-body" hidden="">Groups run in order, top to bottom. “Top priority” rules go above every country group. A rule duck shows in colour; with a link, the duck opens that page in a new tab.</div>
+</div>
+<p class="dr-based" data-based-line="true">Based in: Bangkok (Asia/Bangkok), moving to Trondheim on 19 Jan 2027 — <a href="#/settings/schedule">change in Schedule</a>
+</p>
+<p class="dr-today" data-today="true">Today, 8 December in Asia/Bangkok, no rule matches: the Name tile shows its usual duck.</p>
+<p class="muted">Default rules, not saved yet.</p>
+<div class="field dr-filter">
+<label class="label" for="dr-q">Find a rule</label>
+<input id="dr-q" class="input" type="search" placeholder="Label, duck, group or day" aria-describedby="dr-q-n">
+<p class="hint" id="dr-q-n" aria-live="polite">27 rules.</p>
+</div>
+<ol class="dr-list">
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Birthday</span> <span class="dr-count">1 rule</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Northern lights</span> <span class="dr-count">1 rule</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Myanmar</span> <span class="dr-count">5 rules</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Norway</span> <span class="dr-count">7 rules</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Thailand</span> <span class="dr-count">1 rule</span>
+</button>
+</h3>
+</li>
+<li class="dr-head">
+<h3 class="dr-group">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Global</span> <span class="dr-count">12 rules</span>
+</button>
+</h3>
+</li>
+</ol>
+<div class="row">
+<button type="button" class="btn btn-quiet">Add date</button>
+<button type="button" class="btn btn-quiet">Add yearly rule</button>
+</div>
+<h3 class="dr-rare-h">Rare duck</h3>
+<div class="field">
+<label>
+<input type="checkbox" data-field="rare"> Show rare duck</label>
+<p class="hint">Only when no rule matches.</p>
+</div>
+<section class="dr-weather" aria-labelledby="set-weather" data-weather="true">
+<h3 class="dr-wgroup" id="set-weather">
+<button type="button" class="dr-fold" aria-expanded="false">
+<span class="dr-name">Weather</span> <span class="dr-count">16 rules</span>
+</button>
+</h3>
+<div class="field">
+<label>
+<input type="checkbox" data-field="weather-on"> Show weather ducks</label>
+<p class="hint">Only when no date rule and no rare duck matches.</p>
+</div>
+<p class="dr-today" data-weather-now="true" aria-live="polite">Now: no weather data yet.</p>
+<div class="row">
+<p class="muted">Default weather rules, not saved yet.</p>
+</div>
+<fieldset class="dr-try" data-weather-try="true">
+<legend>Try a condition</legend>
+<div class="field">
+<label class="label" for="wt-cond">Weather</label>
+<select id="wt-cond" class="input">
+<option>clear</option>
+<option value="partly">partly cloudy</option>
+<option>cloudy</option>
+<option>fog</option>
+<option>rain</option>
+<option>sleet</option>
+<option>snow</option>
+<option value="storm">thunder</option>
+</select>
+</div>
+<div class="field">
+<label class="label" for="wt-t">°C</label>
+<input id="wt-t" class="input" type="number">
+</div>
+<div class="field">
+<label class="label" for="wt-day">Time of day</label>
+<select id="wt-day" class="input">
+<option value="day">Day</option>
+<option value="night">Night</option>
+</select>
+</div>
+<div class="field">
+<label class="label" for="wt-wind">Wind (m/s)</label>
+<input id="wt-wind" class="input" type="number" step="0.1">
+</div>
+<div class="field">
+<label class="label" for="wt-aqi">AQI</label>
+<input id="wt-aqi" class="input" type="number">
+</div>
+<div class="field">
+<label>
+<input type="checkbox"> Northern lights likely</label>
+</div>
+<p class="dr-today dr-wide" data-weather-try-out="true" aria-live="polite">No rule matches: the usual duck.</p>
+</fieldset>
+</section>
+</div>
+</div>
+</section>
+<section class="ks " aria-labelledby="set-ielts">
+<div class="ks-head">
+<h2 id="set-ielts">IELTS sittings</h2>
+<p class="ks-why">One row per test, oldest first. Only the IELTS tile shows them.</p>
+</div>
+<div class="ks-body">
+<details class="set-fold">
+<summary>IELTS sittings (5)</summary>
+<div class="set-fold-body">
+<div class="kcard ">
+<div class="kl ">
+<ol class="kl-rows" aria-label="IELTS sittings">
+<li class="kl-row" data-row="s0">
+<div class="kl-line">
+<span class="kl-drag" aria-hidden="true" title="Drag to move">⋮⋮</span>
+<span class="kl-n">1</span>
+<button type="button" class="kl-main" aria-expanded="false" aria-label="Sitting 1 · 19 Jan 2019. Open to edit. Alt and arrow keys move it.">
+<span class="kl-title">Sitting 1 · 19 Jan 2019</span>
+<span class="kl-sum">Overall 7.5 · L 8.5 · R 9 · W 6.5 · S 6</span>
+</button>
+<span class="kl-caret" aria-hidden="true">▾</span>
+<span class="kl-menu-box">
+<button type="button" class="kl-more" aria-haspopup="true" aria-expanded="false" aria-controls="P0-~" aria-label="More for Sitting 1 · 19 Jan 2019">⋯</button>
+</span>
+</div>
+</li>
+<li class="kl-row" data-row="s1">
+<div class="kl-line">
+<span class="kl-drag" aria-hidden="true" title="Drag to move">⋮⋮</span>
+<span class="kl-n">2</span>
+<button type="button" class="kl-main" aria-expanded="false" aria-label="Sitting 2 · 15 Oct 2020. Open to edit. Alt and arrow keys move it.">
+<span class="kl-title">Sitting 2 · 15 Oct 2020</span>
+<span class="kl-sum">Overall 7 · L 8.5 · R 7.5 · W 6 · S 6</span>
+</button>
+<span class="kl-caret" aria-hidden="true">▾</span>
+<span class="kl-menu-box">
+<button type="button" class="kl-more" aria-haspopup="true" aria-expanded="false" aria-controls="P0-~" aria-label="More for Sitting 2 · 15 Oct 2020">⋯</button>
+</span>
+</div>
+</li>
+<li class="kl-row" data-row="s2">
+<div class="kl-line">
+<span class="kl-drag" aria-hidden="true" title="Drag to move">⋮⋮</span>
+<span class="kl-n">3</span>
+<button type="button" class="kl-main" aria-expanded="false" aria-label="Sitting 3 · 30 Jun 2023. Open to edit. Alt and arrow keys move it.">
+<span class="kl-title">Sitting 3 · 30 Jun 2023</span>
+<span class="kl-sum">Overall 8 · L 8.5 · R 8.5 · W 6.5 · S 8</span>
+</button>
+<span class="kl-caret" aria-hidden="true">▾</span>
+<span class="kl-menu-box">
+<button type="button" class="kl-more" aria-haspopup="true" aria-expanded="false" aria-controls="P0-~" aria-label="More for Sitting 3 · 30 Jun 2023">⋯</button>
+</span>
+</div>
+</li>
+<li class="kl-row" data-row="s3">
+<div class="kl-line">
+<span class="kl-drag" aria-hidden="true" title="Drag to move">⋮⋮</span>
+<span class="kl-n">4</span>
+<button type="button" class="kl-main" aria-expanded="false" aria-label="Sitting 4 · 3 Sept 2026. Open to edit. Alt and arrow keys move it.">
+<span class="kl-title">Sitting 4 · 3 Sept 2026</span>
+<span class="kl-sum">Overall 7.5 · L 8.5 · R 9 · W 6 · S 6.5</span>
+</button>
+<span class="kl-caret" aria-hidden="true">▾</span>
+<span class="kl-menu-box">
+<button type="button" class="kl-more" aria-haspopup="true" aria-expanded="false" aria-controls="P0-~" aria-label="More for Sitting 4 · 3 Sept 2026">⋯</button>
+</span>
+</div>
+</li>
+<li class="kl-row" data-row="s4">
+<div class="kl-line">
+<span class="kl-drag" aria-hidden="true" title="Drag to move">⋮⋮</span>
+<span class="kl-n">5</span>
+<button type="button" class="kl-main" aria-expanded="false" aria-label="Sitting 5 · 6 Sept 2026. Open to edit. Alt and arrow keys move it.">
+<span class="kl-title">Sitting 5 · 6 Sept 2026</span>
+<span class="kl-sum">Overall 8 · L 8.5 · R 9 · W 7.5 · S 6.5 · retake writing</span>
+</button>
+<span class="kl-caret" aria-hidden="true">▾</span>
+<span class="kl-menu-box">
+<button type="button" class="kl-more" aria-haspopup="true" aria-expanded="false" aria-controls="P0-~" aria-label="More for Sitting 5 · 6 Sept 2026">⋯</button>
+</span>
+</div>
+</li>
+</ol>
+<div class="ka-btns">
+<button type="button" class="btn">+ Sitting</button>
+</div>
+<p class="kl-said" role="status" aria-live="polite">
+</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="ks " aria-labelledby="set-gh">
+<div class="ks-head">
+<h2 id="set-gh">GitHub repositories</h2>
+<p class="ks-why">Repositories that the GitHub tile and its feed show.</p>
+</div>
+<div class="ks-body">
+<details class="set-fold">
+<summary>GitHub groups (3)</summary>
+<div class="set-fold-body">
+<div class="kcard kfold">
+<p class="hint">Open a group to change its name or repositories.</p>
+<fieldset class="field tv-group tv-list">
+<legend class="label">Groups (3)</legend>
+<details class="tv-item">
+<summary>Data Science &amp; Clinical Informatics</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move Data Science &amp; Clinical Informatics earlier" disabled="">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move Data Science &amp; Clinical Informatics later">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-1">
+<legend class="label">Data Science &amp; Clinical Informatics</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Owner</label>
+<input id="P0-~" class="input">
+</div>
+<fieldset class="field tv-group tv-list">
+<legend class="label">Repos (2)</legend>
+<details class="tv-item">
+<summary>Hypertension</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move Hypertension earlier" disabled="">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move Hypertension later">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-3">
+<legend class="label">Hypertension</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Name</label>
+<input id="P0-~" class="input">
+</div>
+</div>
+</fieldset>
+</details>
+<details class="tv-item">
+<summary>Dementia</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move Dementia earlier">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move Dementia later" disabled="">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-3">
+<legend class="label">Dementia</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Name</label>
+<input id="P0-~" class="input">
+</div>
+</div>
+</fieldset>
+</details>
+<button type="button" class="btn btn-quiet">Add to repos</button>
+</fieldset>
+</div>
+</fieldset>
+</details>
+<details class="tv-item">
+<summary>finerbrighterlighter</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move finerbrighterlighter earlier">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move finerbrighterlighter later">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-1">
+<legend class="label">finerbrighterlighter</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Owner</label>
+<input id="P0-~" class="input">
+</div>
+<fieldset class="field tv-group tv-list">
+<legend class="label">Repos (3)</legend>
+<details class="tv-item">
+<summary>MM-COVID19</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move MM-COVID19 earlier" disabled="">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move MM-COVID19 later">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-3">
+<legend class="label">MM-COVID19</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Name</label>
+<input id="P0-~" class="input">
+</div>
+</div>
+</fieldset>
+</details>
+<details class="tv-item">
+<summary>Hugo-TUI</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move Hugo-TUI earlier">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move Hugo-TUI later">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-3">
+<legend class="label">Hugo-TUI</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Name</label>
+<input id="P0-~" class="input">
+</div>
+</div>
+</fieldset>
+</details>
+<details class="tv-item">
+<summary>Hugo-Between</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move Hugo-Between earlier">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move Hugo-Between later" disabled="">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-3">
+<legend class="label">Hugo-Between</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Name</label>
+<input id="P0-~" class="input">
+</div>
+</div>
+</fieldset>
+</details>
+<button type="button" class="btn btn-quiet">Add to repos</button>
+</fieldset>
+</div>
+</fieldset>
+</details>
+<details class="tv-item">
+<summary>Collaborators</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move Collaborators earlier">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move Collaborators later" disabled="">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-1">
+<legend class="label">Collaborators</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Owner</label>
+<input id="P0-~" class="input">
+</div>
+<fieldset class="field tv-group tv-list">
+<legend class="label">Repos (1)</legend>
+<details class="tv-item">
+<summary>Uncertainty Imputation</summary>
+<div class="row tv-item-actions">
+<span class="mv">
+<button type="button" class="btn btn-quiet" aria-label="Move Uncertainty Imputation earlier" disabled="">↑<span class="mv-word"> Earlier</span>
+</button>
+<button type="button" class="btn btn-quiet" aria-label="Move Uncertainty Imputation later" disabled="">↓<span class="mv-word"> Later</span>
+</button>
+</span>
+<button type="button" class="btn btn-danger">Remove</button>
+</div>
+<fieldset class="field tv-group tv-depth-3">
+<legend class="label">Uncertainty Imputation</legend>
+<div class="tv-fields">
+<div class="field">
+<label class="label" for="P0-~">Label</label>
+<input id="P0-~" class="input">
+</div>
+<div class="field">
+<label class="label" for="P0-~">Name</label>
+<input id="P0-~" class="input">
+</div>
+</div>
+</fieldset>
+</details>
+<button type="button" class="btn btn-quiet">Add to repos</button>
+</fieldset>
+</div>
+</fieldset>
+</details>
+<button type="button" class="btn btn-quiet">Add to groups</button>
+</fieldset>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section class="ks " aria-labelledby="set-record">
+<div class="ks-head">
+<h2 id="set-record">History</h2>
+<p class="ks-why">Saved changes show on the site after you publish.</p>
+</div>
+<div class="ks-body">
+<details class="set-fold">
+<summary>History and Advanced</summary>
+<div class="set-fold-body">
+<div class="row">
+<a class="back" href="#/text/settings/<record-id>">Edit in Advanced</a>
+</div>
+<div class="why">
+<button type="button" class="btn btn-quiet">Why not on the site?</button>
+</div>
+<section class="history" aria-label="Version history">
+<button type="button" class="btn btn-quiet" aria-expanded="false">History</button>
+</section>
+</div>
+</details>
+</div>
+</section>
+<div class="kb-bar" data-at="bottom" data-state="idle" data-save-bar="true">
+<p class="kb-state" role="status" aria-live="polite">All changes saved</p>
+</div>
+</section>

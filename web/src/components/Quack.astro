@@ -1,0 +1,12 @@
+---
+/**
+ * The quack script (/js/quack.js, plan docs/plans/done/2026-12-05-hugo-tiles.md H22), once per page:
+ * each component that draws a quackable duck (data-quack) puts this beside it.
+ */
+// Post pages carry no quack: their budget (24 KB) is the tightest, and a reader is reading.
+const post = /^\/(?:[a-z]{2}\/)?posts\/./.test(Astro.url.pathname);
+const seen = (Astro.locals as any);
+const first = !post && !seen.__htbQuack;
+seen.__htbQuack = true;
+---
+{first && <script is:inline type="module" src="/js/quack.js"></script>}

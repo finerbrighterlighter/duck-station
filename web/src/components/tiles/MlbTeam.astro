@@ -1,0 +1,19 @@
+---
+/**
+ * MLB team (small, wide): record, division place, the last result; off season the days to spring training or opening day. Option `team` (default LAD). now.json `mlb`.
+ * Plan docs/plans/done/2026-12-05-tiles-b.md; markup lib/feed-tiles.ts (the admin board draws the same);
+ * live values public/js/tiles-feeds.js. The build writes the values of the mirrored now.json.
+ */
+import { readNow } from "../../lib/now";
+import { MLB_TEAMS, mlbHtml } from "../../lib/feed-tiles";
+import { labelOf, optionOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import FeedsScript from "./FeedsScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"MlbTeam">;
+const { tile, site, lang } = Astro.props;
+const at = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const team = String(optionOf("MlbTeam", tile.settings, "team"));
+const html = mlbHtml(readNow(), { label: labelOf(tile, lang, { team: MLB_TEAMS[team] ?? team }), lang, at, size: tile.size, team });
+---
+<InlineCss type="MlbTeam" base="_feed" /><FeedsScript /><Fragment set:html={html} />

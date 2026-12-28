@@ -1,0 +1,11 @@
+[Unit]
+Description=duck_station now.json on oslo (aurora, every 15 minutes)
+
+[Timer]
+OnCalendar=*:0/15
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=30
+
+[Install]
+WantedBy=timers.target

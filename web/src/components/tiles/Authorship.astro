@@ -1,0 +1,19 @@
+---
+/**
+ * Authorship tile (plan docs/plans/done/2026-12-05-hugo-tiles.md H16; sizes wide, large): how often the
+ * owner is first, middle or last author (and corresponding, once a work has that flag), as bars.
+ * Hugo reference: hugo_between layouts/partials/authorship-chart.html. lib/hugo-tiles.ts.
+ * Settings: scope "all" (default) | "papers" (lib/works.ts isPaper). The label links to the works list.
+ */
+import { authorshipHtml, authorshipModel } from "../../lib/hugo-tiles";
+import { isPaper } from "../../lib/works";
+import { labelOf, optionOf } from "../../lib/tile-options";
+import { localUrl } from "../../i18n/versions";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Authorship">;
+const { tile, site, lang } = Astro.props;
+const works = optionOf("Authorship", tile.settings, "scope") === "papers" ? site.works.filter(isPaper) : site.works;
+const html = authorshipHtml(authorshipModel(works), { label: labelOf(tile, lang), href: localUrl(site, lang, "/works/").href, size: tile.size, lang });
+---
+<InlineCss type="Authorship" /><Fragment set:html={html} />

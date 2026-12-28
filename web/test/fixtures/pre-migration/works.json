@@ -1,0 +1,1645 @@
+[
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "o7pm1jhxtagukwu",
+  "published": {
+   "abstract": "**Background:** Severe periodontitis affects 26% of Thai adults and 11.2% of adults globally and is characterized by the loss of alveolar bone height. Full-mouth examination by periodontal probing is the gold standard for diagnosis but is time- and resource-intensive. A screening model to identify those at high risk would offer a targeted approach and reduce workload for dentists.\n\n**Objective:** To compare the performance of screening models developed using statistical and machine learning approaches for the risk prediction of severe periodontitis.\n\n**Methods:** This study used data from the prospective Electricity Generating Authority of Thailand cohort (2008 and 2013 surveys). The outcome was severe periodontitis defined by the CDC–AAP criteria. Risk prediction models were developed using mixed-effects logistic regression (MELR), recurrent neural network, mixed-effects support vector machine, and mixed-effects decision tree, using 21 candidate features.\n\n**Results:** A total of 3,883 observations from 2,086 participants were split into development (80.1%) and validation (19.9%) sets with periodontitis prevalences of 34.4% and 34.1%, respectively. The final MELR model contained 6 features (gender, education, smoking, diabetes mellitus, number of teeth, and plaque score) with an AUC of 0.983 (95% CI 0.977–0.989) and LR+ of 11.9 (95% CI 8.8–16.3). Machine learning models yielded lower performance, with AUC values of 0.712, 0.698, and 0.662 for the recurrent neural network, support vector machine, and decision tree models, respectively.\n\n**Conclusions:** The MELR model may be more useful than machine learning for large-scale screening to identify those at high risk of severe periodontitis. External validation using data from other centres is required to evaluate generalizability.",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "attawood"
+    },
+    {
+     "highlight": false,
+     "id": "prin"
+    },
+    {
+     "highlight": false,
+     "id": "mckay"
+    },
+    {
+     "highlight": false,
+     "id": "attia"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Chronic Periodontitis"
+   ],
+   "datasource": [
+    "Thailand",
+    "EGAT study",
+    "Cohort Study"
+   ],
+   "date": "2023-12-14 00:00:00.000Z",
+   "doi": "10.2196/48351",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Mixed Effects",
+    "Logistic Regression",
+    "Machine Learning",
+    "Support Vector Machine",
+    "Decision Tree",
+    "Deep Learning",
+    "Neural Networks",
+    "Recurrent Neural Networks"
+   ],
+   "pdf_path": "/docs/2023_Development of Risk Prediction Models for Severe Periodontitis in a Thai Population Statistical and Machine-Learning Approaches.pdf",
+   "render": true,
+   "scholar": "Tyk-4Ss8FVUC",
+   "slug": "2023_development_of_risk_prediction_models_for_severe_periodontitis",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2023_Development of Risk Prediction Models for Severe Periodontitis in a Thai Population Statistical and Machine-Learning Approaches.pdf"
+    }
+   ],
+   "subtype": "journal",
+   "title": "Development of Risk Prediction Models for Severe Periodontitis in a Thai Population: Statistical and Machine-Learning Approaches",
+   "type": "journal",
+   "url": "/works/journal/2023_development_of_risk_prediction_models_for_severe_periodontitis/",
+   "url_locked": true,
+   "venue": "JMIR Formative Research",
+   "facts": {
+    "period": {
+     "value": "2008 and 2013",
+     "label": "survey years"
+    },
+    "subjects": {
+     "value": "2,086",
+     "label": "participants"
+    },
+    "outcome": {
+     "value": "34.4%",
+     "label": "prevalence of severe periodontitis"
+    },
+    "analysis": {
+     "value": "Statistical and machine learning models",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "outcome"
+    ]
+   },
+   "steps": [
+    {
+     "title": "EGAT cohort dental surveys, 2008 and 2013",
+     "detail": "Dentists performed oral examinations, pocket depth, and gingival recession in the 2008 and 2013 surveys."
+    },
+    {
+     "title": "Severe periodontitis by CDC-AAP definition",
+     "detail": "Two or more interproximal sites with CAL of 6 mm or more, and one or more sites with pocket depth of 5 mm or more."
+    },
+    {
+     "title": "21 candidate predictors",
+     "detail": "Features covered demographics, physical exams, underlying diseases, medication, risk behaviours, oral features, and laboratory tests."
+    },
+    {
+     "title": "80/20 split, statistical vs machine learning",
+     "detail": "Mixed-effects logistic regression was compared with recurrent neural network, mixed-effects SVM, and mixed-effects decision tree models."
+    }
+   ],
+   "short_title": "",
+   "pmid": "38096008"
+  },
+  "published_at": "2026-12-02 19:37:01.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "g4qjuzcelo4nxgh",
+  "published": {
+   "abstract": "**Background:** Incisional hernia (IH) manifests in 10–15% of abdominal surgeries and patients at elevated risk should be identified for prophylactic intervention. This study aimed to externally validate the Penn hernia risk calculator.\n\n**Methods:** The Ramathibodi abdominal surgery cohort was constructed by linking relevant hospital databases from 2010 to 2021. Penn hernia risk scores were calculated according to the original model and externally validated using a seven-step approach. An updated model adding four additional predictors (age, immunosuppressive medication, ostomy reversal, and transfusion) to the three original predictors (BMI, chronic liver disease, and open surgery) was also evaluated.\n\n**Results:** A total of 12,155 abdominal operations were assessed. The original Penn model yielded fair discrimination (AUC 0.645; 95% CI 0.607–0.683). The updated model achieved an acceptable AUC of 0.733 (95% CI 0.698–0.768) with an observed/expected ratio of 0.968 (0.848–1.088).\n\n**Conclusions:** The updated model achieved improved discrimination and calibration performance, and should be considered for the identification of high-risk patients for hernia prevention strategy.",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "amarit"
+    },
+    {
+     "highlight": false,
+     "id": "pawin"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "pongsathorn"
+    },
+    {
+     "highlight": false,
+     "id": "napaphat"
+    },
+    {
+     "highlight": false,
+     "id": "suphakarn"
+    },
+    {
+     "highlight": false,
+     "id": "mckay"
+    },
+    {
+     "highlight": false,
+     "id": "attia"
+    },
+    {
+     "highlight": false,
+     "id": "preeda"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Abdominal Surgery",
+    "Incisional Hernia"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2024-01-18 00:00:00.000Z",
+   "doi": "10.1016/j.surge.2023.07.008",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Logistic Regression",
+    "Validation"
+   ],
+   "pdf_path": "/docs/2023_External validation and revision of Penn incisional hernia prediction model A large-scale retrospective cohort of abdominal operations.pdf",
+   "render": true,
+   "scholar": "zYLM7Y9cAGgC",
+   "slug": "2023_external_validation_penn_hernia_model",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2023_External validation and revision of Penn incisional hernia prediction model A large-scale retrospective cohort of abdominal operations.pdf"
+    }
+   ],
+   "subtype": "journal",
+   "title": "External validation and revision of Penn incisional hernia prediction model: A large-scale retrospective cohort of abdominal operations",
+   "type": "journal",
+   "url": "/works/journal/2023_external_validation_penn_hernia_model/",
+   "url_locked": true,
+   "venue": "Surgeon",
+   "facts": {
+    "period": {
+     "value": "January 2010 to August 2021",
+     "label": "study period"
+    },
+    "subjects": {
+     "value": "12,155",
+     "label": "abdominal operations"
+    },
+    "outcome": {
+     "value": "1.5%",
+     "label": "incidence of incisional hernia"
+    },
+    "analysis": {
+     "value": "External validation of a prediction model",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "outcome"
+    ]
+   },
+   "steps": [
+    {
+     "title": "Linked hospital databases, 2010 to 2021",
+     "detail": "ICD codes, laboratory, medication, and billing data were linked by encrypted hospital and admission number."
+    },
+    {
+     "title": "Adult intra-abdominal operations by ICD-9-CM",
+     "detail": "Adults who were not pregnant and had non-hernia abdominal surgery were included. Patients with earlier hernia were excluded."
+    },
+    {
+     "title": "Hernia outcome and complete records",
+     "detail": "Hernia was found by ICD-10 diagnosis or ICD-9-CM repair code. Only records with complete Penn predictors were kept."
+    },
+    {
+     "title": "Validate, then update the Penn model",
+     "detail": "The original model was validated in seven steps. Four predictors were added, and AUC and O/E calibration were compared."
+    }
+   ],
+   "short_title": "",
+   "pmid": "37558540"
+  },
+  "published_at": "2026-12-02 19:37:01.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "jr076clvv7lgpsl",
+  "published": {
+   "abstract": "**Objective:** Systemic arterial hypertension is a major modifiable risk factor for cardiovascular disease and all-cause death. Understanding its progression from early state to late complications should lead to more timely intensification of treatment. This study aimed to construct a real-world cohort profile of hypertension and estimate transition probabilities from the uncomplicated state to chronic kidney disease (CKD), coronary artery disease (CAD), stroke, and all-cause death (ACD).\n\n**Methods:** This real-world cohort study used routine clinical practice data for all adult patients diagnosed with hypertension at Ramathibodi Hospital, Thailand, from 2010 to 2022. A multi-state model was developed with five states: uncomplicated hypertension, CKD, CAD, stroke, and ACD. Transition probabilities were estimated using the Kaplan-Meier method.\n\n**Results:** A total of 144,149 patients were initially classified as having uncomplicated hypertension. The 10-year transition probabilities from the initial state to CKD, CAD, stroke, and ACD were 19.6%, 18.2%, 7.4%, and 1.7%, respectively. Once in intermediate states, 10-year transition probabilities to death were 7.5% (from CKD), 9.0% (from CAD), and 10.8% (from stroke).\n\n**Conclusions:** In this 13-year cohort, CKD was the most common complication, followed by CAD and stroke. Among these, stroke carried the highest risk of all-cause death, followed by CAD and CKD. These findings provide improved understanding of disease progression to guide appropriate prevention measures.",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "suparee"
+    },
+    {
+     "highlight": false,
+     "id": "nattawut"
+    },
+    {
+     "highlight": false,
+     "id": "kunlawat"
+    },
+    {
+     "highlight": false,
+     "id": "thosaphol"
+    },
+    {
+     "highlight": false,
+     "id": "oraluck"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "mckay"
+    },
+    {
+     "highlight": false,
+     "id": "attia"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Hypertension",
+    "Chronic Kidney Disease",
+    "Stroke",
+    "Myocardial Infarction",
+    "All-cause Mortality"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2023-05-02 00:00:00.000Z",
+   "doi": "10.3389/fcvm.2023.1170010",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Kaplan-Meier",
+    "Multistate Model"
+   ],
+   "pdf_path": "/docs/2023_Evaluation of transitions from early hypertension to hypertensive chronic kidney disease, coronary artery disease, stroke and mortality a Thai real-world data cohort.pdf",
+   "render": true,
+   "scholar": "IjCSPb-OGe4C",
+   "slug": "2023_transitions_from_hypertension_to_cvd_outcomes",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2023_Evaluation of transitions from early hypertension to hypertensive chronic kidney disease, coronary artery disease, stroke and mortality a Thai real-world data cohort.pdf"
+    }
+   ],
+   "subtype": "journal",
+   "title": "Evaluation of transitions from early hypertension to hypertensive chronic kidney disease, coronary artery disease, stroke and mortality: A Thai real-world data cohort",
+   "type": "journal",
+   "url": "/works/journal/2023_transitions_from_hypertension_to_cvd_outcomes/",
+   "url_locked": true,
+   "venue": "Frontiers in Cardiovascular Medicine",
+   "facts": {
+    "period": {
+     "value": "January 2010 to December 2022",
+     "label": "study period"
+    },
+    "subjects": {
+     "value": "144,149",
+     "label": "patients with early hypertension"
+    },
+    "outcome": {
+     "value": "19.6%",
+     "label": "developed kidney disease within 10 years"
+    },
+    "analysis": {
+     "value": "Multi-state model",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "outcome"
+    ]
+   },
+   "steps": [
+    {
+     "title": "Ramathibodi Hospital records, 2010 to 2022",
+     "detail": "All routine electronic medical records from January 2010 to December 2022 were retrieved."
+    },
+    {
+     "title": "Hypertension found by ICD-10 codes and drugs",
+     "detail": "ICD-10 codes I10-I13 and I15 found cases. Antihypertensive prescriptions corrected for under-coding."
+    },
+    {
+     "title": "Exclusions and five-year look-back",
+     "detail": "Adults with more than one visit over 30 days were kept. A 2005-2010 look-back removed patients with earlier complications."
+    },
+    {
+     "title": "Five-state model with Kaplan-Meier",
+     "detail": "States were uncomplicated HT, CKD, CAD, stroke, and death. Transition probabilities were estimated with Kaplan-Meier."
+    }
+   ],
+   "short_title": "",
+   "pmid": "37206104"
+  },
+  "published_at": "2026-12-02 19:37:01.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "5dwsi6xb2c8gafq",
+  "published": {
+   "abstract": "**Background:** Current guidelines recommend good glycemic control in patients with type 2 diabetes (T2D) to limit the progression of associated complications. This study aimed to compare the rate of chronic kidney disease (CKD) progression between patients who did or did not receive sodium-glucose cotransporter-2 inhibitors (SGLT2i) using a multistate model with two intermediate states (CKD stage 4 and 5) and one absorbing state (death).\n\n**Methods:** Data from patients with T2D and CKD stage 3 were retrieved for analysis. Patients treated with SGLT2i were matched 1:2 by prescription date with non-SGLT2i patients. The multistate model was constructed from Cox survival regression models specific to each transition stage. Cumulative failure and transition probabilities were estimated from bootstrapping.\n\n**Results:** Data from 6,582 patients (2,194 SGLT2i and 4,388 non-SGLT2i) were analyzed. At 10-year follow-up, patients in the SGLT2i group were more likely to remain at CKD3 compared to the non-SGLT2i group: 82.3% (95% CI 79.9–84.6%) vs 60.4% (57.6–63.4%). Transition probabilities to CKD4, CKD5, and death were all lower in the SGLT2i group: 11.3% vs 19.8%, 2.4% vs 7.4%, and 4.1% vs 12.4%, respectively.\n\n**Conclusions:** SGLT2i may delay the decline in renal function and slow CKD progression compared to standard care without SGLT2i.",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "amarit"
+    },
+    {
+     "highlight": false,
+     "id": "panu"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "sarinya"
+    },
+    {
+     "highlight": false,
+     "id": "mckay"
+    },
+    {
+     "highlight": false,
+     "id": "attia"
+    },
+    {
+     "highlight": false,
+     "id": "oraluck"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Type 2 Diabetes",
+    "Chronic Kidney Disease",
+    "SGLT2 Inhibitors"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2024-11-23 00:00:00.000Z",
+   "doi": "10.1186/s13098-024-01522-6",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Cox Proportional Hazards",
+    "Multistate Model"
+   ],
+   "pdf_path": "/docs/2024_Effects of sodium-glucose cotransporter-2 inhibitors on chronic kidney disease progression a multi-state survival model.pdf",
+   "render": true,
+   "scholar": "Y0pCki6q_DkC",
+   "slug": "2024_effects_of_sglt2_inhibitors_on_ckd_progression",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2024_Effects of sodium-glucose cotransporter-2 inhibitors on chronic kidney disease progression a multi-state survival model.pdf"
+    }
+   ],
+   "subtype": "journal",
+   "title": "Effects of sodium-glucose cotransporter-2 inhibitors on chronic kidney disease progression: A multi-state parametric survival model",
+   "type": "journal",
+   "url": "/works/journal/2024_effects_of_sglt2_inhibitors_on_ckd_progression/",
+   "url_locked": true,
+   "venue": "Diabetology & Metabolic Syndrome",
+   "facts": {
+    "period": {
+     "value": "2010 to 2022",
+     "label": "study period"
+    },
+    "subjects": {
+     "value": "6,582",
+     "label": "patients with diabetes and kidney disease"
+    },
+    "outcome": {
+     "value": "11.3%",
+     "label": "SGLT2i users reaching stage 4 by 10 years"
+    },
+    "analysis": {
+     "value": "Multistate model",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "outcome"
+    ]
+   },
+   "steps": [
+    {
+     "title": "Ramathibodi diabetes patients, 2010 to 2019",
+     "detail": "Patients diagnosed with type 2 diabetes from 1 January 2010 to 2019 were followed until 31 December 2022."
+    },
+    {
+     "title": "Diabetes and stage 3 CKD defined",
+     "detail": "Diabetes came from ICD-10, glucose, HbA1c, or drugs. CKD came from ICD-10 or eGFR below 60 for 3 months or longer."
+    },
+    {
+     "title": "Linked databases and 1:2 matching",
+     "detail": "Databases were linked by encrypted hospital number. SGLT2i users were matched 1:2 to non-users by prescription date."
+    },
+    {
+     "title": "Multistate Cox models with bootstrapping",
+     "detail": "Cox models per transition gave hazard ratios. Transition probabilities used 1000-replication bootstrapping in STATA 18."
+    }
+   ],
+   "short_title": "",
+   "pmid": "39578825"
+  },
+  "published_at": "2026-12-02 19:37:01.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "7l2jr8q1smmr09j",
+  "published": {
+   "abstract": "**Background:** Data on risk factors for new-onset atrial fibrillation (NOAF) in hypertensive Asian populations are limited. This study aimed to identify predictors of NOAF in Thai adults with hypertension (HTN).\n\n**Methods:** We conducted a retrospective cohort study of adults (≥18 years) newly diagnosed with HTN at Ramathibodi Hospital, Bangkok, from 2010 to 2023. Patients with prior AF or predisposing conditions (e.g., valvular disease and hyperthyroidism) were excluded. Baseline demographics, comorbidities, and medication use were analyzed as time-varying covariates using multivariable Cox models.\n\n**Results:** Of 293,798 hypertensive patients, 168,441 met the criteria. Over a median follow-up of 3.7 years, 5,028 developed NOAF (5.7 per 1,000 person-years). A significant interaction between age and BMI was observed. In patients <60 years, low BMI increased NOAF risk (HR: 2.3; 95% CI: 1.4–3.6), while overweight and obesity did not. In those ≥60–79 years, NOAF risk increased 2- to 3-fold across all abnormal BMI categories. In patients ≥80 years, risk was 3- to 4-fold higher across all BMI categories. Male sex and comorbidities (vascular disease, stroke, heart failure, chronic kidney disease, and hyperuricemia) were associated with a 1.2–1.8-fold increased risk. Statin use reduced NOAF risk (HR: 0.8; 95% CI: 0.7–0.9), while SGLT2 inhibitors and GLP-1 receptor agonists showed a non-significant protective trend.\n\n**Conclusions:** In Thai hypertensive patients, older age, male sex, abnormal BMI, and comorbidities predict NOAF, while statin use may be protective. Further prospective studies are needed to confirm these findings.",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "varisa"
+    },
+    {
+     "highlight": false,
+     "id": "thinnakrit"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "sukanya"
+    },
+    {
+     "highlight": false,
+     "id": "suparee"
+    },
+    {
+     "highlight": false,
+     "id": "attia"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Hypertension",
+    "Atrial Fibrillation"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2025-08-09 00:00:00.000Z",
+   "doi": "10.1093/ajh/hpaf149",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Cox Proportional Hazards",
+    "Time-varying"
+   ],
+   "pdf_path": "/docs/2025_Factors Associated with New Onset Atrial Fibrillation in Thai Adults with Hypertension.pdf",
+   "render": true,
+   "scholar": "eQOLeE2rZwMC",
+   "slug": "2025_factors_associated_with_new_onset_atrial_fibrillation",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2025_Factors Associated with New Onset Atrial Fibrillation in Thai Adults with Hypertension.pdf"
+    }
+   ],
+   "subtype": "journal",
+   "title": "Factors Associated with New-Onset Atrial Fibrillation in Thai Adults with Hypertension",
+   "type": "journal",
+   "url": "/works/journal/2025_factors_associated_with_new_onset_atrial_fibrillation/",
+   "url_locked": true,
+   "venue": "American Journal of Hypertension",
+   "facts": {
+    "period": {
+     "value": "2010 to 2023",
+     "label": "study period"
+    },
+    "subjects": {
+     "value": "168,441",
+     "label": "adults with hypertension"
+    },
+    "outcome": {
+     "value": "5.7 per 1,000 person-years",
+     "label": "incidence of new atrial fibrillation"
+    },
+    "analysis": {
+     "value": "Multivariable Cox models",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "outcome"
+    ]
+   },
+   "steps": [
+    {
+     "title": "Hypertension data warehouse, 2010 to 2023",
+     "detail": "Records came from the CEB HTN Data Warehouse at Ramathibodi Hospital, 1 January 2010 to 31 December 2023."
+    },
+    {
+     "title": "Hypertension found three ways",
+     "detail": "Cases came from ICD-10 codes I10-I15, codes plus drugs, or drugs with no other indication."
+    },
+    {
+     "title": "New hypertension, no earlier AF",
+     "detail": "Adults newly diagnosed with uncomplicated HTN were kept. Prior AF, valvular disease, and hyperthyroidism were excluded."
+    },
+    {
+     "title": "AF confirmed from ECG, codes, and drugs",
+     "detail": "Records were matched by hashed hospital ID. AF needed ECG or Holter proof, or an ICD code plus anticoagulant use."
+    },
+    {
+     "title": "Cox models with time-varying covariates",
+     "detail": "Demographics, comorbidities, and medication use entered multivariable Cox models as time-varying covariates."
+    }
+   ],
+   "short_title": "",
+   "pmid": "40796195"
+  },
+  "published_at": "2026-12-02 19:37:01.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "1ubghagpk14jg0t",
+  "published": {
+   "abstract": "Missing data poses a significant challenge in clinical real-world studies, often arising from unplanned data collection, misplacement, patient loss to follow-up, and other factors. While multiple imputation by chained equations (MICE) is a widely used method, its sequential nature introduces uncertainty, potentially impacting prediction model performance. We proposed and evaluated three uncertainty-aware functions (uncertainty sampling, probability of improvement, and expected improvement) integrated with linear regression, decision tree, random forest, and XGBoost using three large datasets: chronic kidney disease (CKD, n = 31,043), hypertension cohort from Ramathibodi Hospital (HT-RAMA, n = 140,047) and Khon Kaen University Hospital (HT-KKU, n = 108,942) with high missing rates. In the CKD cohort, uncertainty-aware models significantly improved performance over standard MICE, except for XGBoost. LinearReg-EI performed best (RMSE 0.12, MAE 0.36). In HT-RAMA, LinearReg-US performed best (RMSE 0.24, MAE 8.15), and similarly in HT-KKU (RMSE 0.98, MAE 12.00). Uncertainty-aware models produced imputed distributions closely resembling the original data, unlike standard MICE. Our findings suggest that incorporating uncertainty functions can improve MICE, particularly for linear regression, random forest, and decision tree models.",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "romen"
+    },
+    {
+     "highlight": false,
+     "id": "panu"
+    },
+    {
+     "highlight": false,
+     "id": "suphachoke"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "wanchana"
+    },
+    {
+     "highlight": false,
+     "id": "mckay"
+    },
+    {
+     "highlight": false,
+     "id": "attia"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "anupol"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Hypertension",
+    "Atrial Fibrillation"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Srinagarind Hospital",
+    "Electronic Health Records"
+   ],
+   "date": "2025-04-17 00:00:00.000Z",
+   "doi": "10.1186/s40537-025-01136-3",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Imputation",
+    "Validation",
+    "Methodology",
+    "Statistics",
+    "Logistic Regression",
+    "Machine Learning",
+    "Decision Tree",
+    "Random Forest",
+    "XGBoost"
+   ],
+   "pdf_path": "/docs/2025_Uncertainty-aware approach for multiple imputation using conventional and machine learning models a real-world data study.pdf",
+   "render": true,
+   "scholar": "W7OEmFMy1HYC",
+   "slug": "2025_uncertainty_aware_approach_for_multiple_imputation",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2025_Uncertainty-aware approach for multiple imputation using conventional and machine learning models a real-world data study.pdf"
+    },
+    {
+     "text": "code",
+     "url": "https://github.com/rrwabina/uncertainty-imputation"
+    },
+    {
+     "text": "package",
+     "url": "https://pypi.org/project/uncertainty-imputation/"
+    }
+   ],
+   "subtype": "journal",
+   "title": "Uncertainty Aware Approach for Multiple Imputation Using Conventional and Machine Learning Models: A Real-World Data Study",
+   "type": "journal",
+   "url": "/works/journal/2025_uncertainty_aware_approach_for_multiple_imputation/",
+   "url_locked": true,
+   "venue": "Journal of Big Data",
+   "facts": {
+    "period": {
+     "value": "2010 to 2023",
+     "label": "study period, both hospitals"
+    },
+    "subjects": {
+     "value": "140,047",
+     "label": "Ramathibodi hypertension patients"
+    },
+    "outcome": null,
+    "analysis": {
+     "value": "Uncertainty-aware multiple imputation",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "period"
+    ]
+   },
+   "steps": [
+    {
+     "title": "Two hospitals, three cohorts",
+     "detail": "Ramathibodi gave CKD and HT cohorts (2010-2022). Khon Kaen gave an HT cohort (2015-2023)."
+    },
+    {
+     "title": "Cohorts built from eight data domains",
+     "detail": "Records were linked by hospital number and visit date. Labs were standardised to UCUM units."
+    },
+    {
+     "title": "Cases found by ICD codes, eGFR, and drugs",
+     "detail": "CKD used ICD-9/10 codes and eGFR below 60 over 90 days or more. HT used drugs and ICD-10 codes."
+    },
+    {
+     "title": "Yearly visits, truncated values",
+     "detail": "Visit data were grouped into one-year intervals. Values were truncated to clinical ranges."
+    },
+    {
+     "title": "Masked data to test imputation",
+     "detail": "Missing values were simulated in a complete subset of 8156 patients. Uncertainty-aware MICE models were compared by RMSE and MAE."
+    }
+   ],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:01.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "ffh3whikenanhoi",
+  "published": {
+   "abstract": "**Background:** There is limited evidence regarding the incidence and prognosis of apparent resistant hypertension (aRHT) in hypertensive patients. This study aimed to estimate the incidence of aRHT and assess the risk of cardiovascular and kidney complications in patients with aRHT compared to those without aRHT, using a multi-state analysis.\n\n**Methods:** This retrospective cohort study utilized real-world data from hypertensive patients treated at Ramathibodi Hospital, Bangkok, Thailand, between January 2010 and June 2024. aRHT was defined as having uncontrolled blood pressure (BP), while using ≥ 3 antihypertensive medications or having controlled BP with using ≥ 4 antihypertensive medications. The outcomes of interest were cardiovascular and kidney complications including coronary artery disease (CAD), stroke, heart failure (HF), and chronic kidney disease (CKD), and all-cause mortality. A multi-state analysis was applied to estimate the risk of disease progression from hypertension without complications to aRHT, CAD, stroke, HF, CKD, and all-cause death. Kaplan-Meier estimates with a clock-reset approach were used to calculate transition probabilities for each progression. Multivariate Cox regression analysis was applied to assess the risk factors of aRHT and assess the prognosis of aRHT.\n\n**Results:** Among 114,364 hypertensive patients, the incidence of aRHT was 2.61 per 100 person-years (95% CI, 2.56–2.65). Independent risk factors of aRHT were increasing age, male sex, obesity, type 2 diabetes mellitus, dyslipidemia, and having cardiovascular and kidney complications including CAD, stroke, CKD, and HF. Compared to non-aRHT patients, those with aRHT had significantly higher risk of CAD, CKD, HF, and all-cause mortality with hazard ratios (95% CI) of 1.80 (1.56–2.08), 1.93 (1.79–2.08), 4.24 (3.54–5.08), and 2.84 (1.89–4.27), respectively.\n\n**Conclusions:** The risk of aRHT was higher in hypertensive patients with cardiovascular and kidney complications compared to those without. Patients with aRHT had a worse prognosis than hypertensive patients without aRHT, as evidenced by higher risks of CAD, CKD, HF, and all-cause death.",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "thunyarat"
+    },
+    {
+     "highlight": false,
+     "id": "thosaphol"
+    },
+    {
+     "highlight": false,
+     "id": "amarit"
+    },
+    {
+     "highlight": false,
+     "id": "suparee"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "mckay"
+    },
+    {
+     "highlight": false,
+     "id": "attia"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Hypertension",
+    "Resistant Hypertension",
+    "Coronary Artery Disease",
+    "Chronic Kidney Disease",
+    "Stroke",
+    "Heart Failure",
+    "All-cause Mortality"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2026-02-01 00:00:00.000Z",
+   "doi": "10.5646/ch.2026.32.e5",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Kaplan-Meier",
+    "Cox Proportional Hazards",
+    "Time-varying",
+    "Multistate Model"
+   ],
+   "pdf_path": "/docs/2026_Incidence and Prognosis of Apparent Treatment Resistant Hypertension A Multi-State Analysis Using Real World Evidence.pdf",
+   "render": true,
+   "scholar": "WF5omc3nYNoC",
+   "slug": "2026_incidence-and-prognosis-of-apparent-treatment-resistant-hypertension-a-multi-state-analysis-using-real-world-evidence",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2026_Incidence and Prognosis of Apparent Treatment Resistant Hypertension A Multi-State Analysis Using Real World Evidence.pdf"
+    }
+   ],
+   "subtype": "journal",
+   "title": "Incidence and Prognosis of Apparent Treatment-Resistant Hypertension: A Multi-State Analysis Using Real-World Evidence",
+   "type": "journal",
+   "url": "/works/journal/2026_incidence-and-prognosis-of-apparent-treatment-resistant-hypertension-a-multi-state-analysis-using-real-world-evidence/",
+   "url_locked": true,
+   "venue": "Clinical Hypertension",
+   "facts": {
+    "period": {
+     "value": "January 2010 to June 2024",
+     "label": "study period"
+    },
+    "subjects": {
+     "value": "114,364",
+     "label": "patients with hypertension"
+    },
+    "outcome": {
+     "value": "2.61 per 100 person-years",
+     "label": "incidence of resistant hypertension"
+    },
+    "analysis": {
+     "value": "Multi-state analysis",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "outcome"
+    ]
+   },
+   "steps": [
+    {
+     "title": "Ramathibodi master hypertension cohort, 2010 to 2024",
+     "detail": "Patients treated from January 2010 to June 2024. The cohort was updated every 4 and 6 months."
+    },
+    {
+     "title": "Hypertension found by ICD-10 codes and drugs",
+     "detail": "Records were linked by hospital number. Cases came from codes only, codes plus drugs, or drugs only."
+    },
+    {
+     "title": "New, uncomplicated, treated adults",
+     "detail": "Adults newly diagnosed, with no earlier heart or kidney complication, on one or more drugs, with 2 or more follow-up visits."
+    },
+    {
+     "title": "Resistant hypertension defined by drug count",
+     "detail": "Uncontrolled BP on 3 or more drugs, or controlled BP on 4 or more drugs."
+    },
+    {
+     "title": "Multi-state model and Cox regression",
+     "detail": "Kaplan-Meier with clock reset gave transition probabilities. Cox regression gave risk factors and prognosis."
+    }
+   ],
+   "short_title": "",
+   "pmid": "41660672"
+  },
+  "published_at": "2026-12-02 19:37:02.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "h2mv081csqov801",
+  "published": {
+   "abstract": "Diagnosis  of  chronic  periodontitis  is  a  time  and  resource-consuming  procedure  that  require exhaustive periodontal probing for each present tooth. Risk prediction models are developed to remove the need for such parameter. Those models are commonly cross-sectional logistic regression models, enhanced by applying demographic and risk factors data. With present study, we further augment the performance by applying longitudinal data to develop the model. Considering population average and subject  specific  effects  from  longitudinal  data,  mixed  effects  model  result  in  higher  performance. Sensitivity and specificity are 89.5% and 92.5% while performing upon validation data. The model is 91.5% accurate with 0.91 discriminative power. Positive predictive value and negative predictive value are 86.2% and 94.4%. The positive likelihood ratio of the model is 11.9.",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "attawood"
+    },
+    {
+     "highlight": false,
+     "id": "prin"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Chronic Periodontitis"
+   ],
+   "datasource": [
+    "Thailand",
+    "EGAT study",
+    "Cohort Study"
+   ],
+   "date": "2021-01-16 00:00:00.000Z",
+   "doi": "",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Mixed Effects",
+    "Logistic Regression"
+   ],
+   "pdf_path": "/docs/2021_Clinical Prediction of Chronic Periodontitis.pdf",
+   "render": true,
+   "scholar": "d1gkVwhDpl0C",
+   "slug": "2021_clincal_prediction_of_chronic_periodontitis",
+   "sources": [
+    {
+     "text": "fulltext",
+     "url": "https://www.researchgate.net/publication/351563629_Clinical_Prediction_of_Chronic_Periodontitis"
+    },
+    {
+     "text": "mirror",
+     "url": "/docs/2021_Clinical Prediction of Chronic Periodontitis.pdf"
+    }
+   ],
+   "subtype": "conference-proceeding",
+   "title": "Clinical Prediction of Chronic Periodontitis",
+   "type": "conference",
+   "url": "/works/conference/2021_clincal_prediction_of_chronic_periodontitis/",
+   "url_locked": true,
+   "venue": "The 7th Regional Conference on Graduate Research 2021 — Khon Kaen, Thailand",
+   "facts": {
+    "period": {
+     "value": "2008 and 2013",
+     "label": "survey years"
+    },
+    "subjects": null,
+    "outcome": {
+     "value": "35%",
+     "label": "prevalence of severe periodontitis"
+    },
+    "analysis": {
+     "value": "Mixed effects logistic regression",
+     "label": "main analysis"
+    },
+    "show": [
+     "period",
+     "analysis"
+    ]
+   },
+   "steps": [
+    {
+     "title": "EGAT cohort, 2008 and 2013 surveys",
+     "detail": "The study used the EGAT2 cohort. The 3rd survey (2008) and the 4th survey (2013) gave a 5-year follow-up."
+    },
+    {
+     "title": "Exclusions before modelling",
+     "detail": "Subjects who refused, who needed antibiotic prophylaxis, or who had no teeth were excluded."
+    },
+    {
+     "title": "Severe periodontitis by CDC/AAP criteria",
+     "detail": "Dentists probed six sites per tooth. Severe cases had at least 2 sites with CAL of 6 mm or more and one site with PD of 5 mm or more."
+    },
+    {
+     "title": "80/20 split and mixed effects logistic regression",
+     "detail": "Data were split 80% training and 20% validation by person. A mixed effects logistic model used forward stepwise selection in STATA 16."
+    }
+   ],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:02.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "5v5j7aoonwm2s07",
+  "published": {
+   "abstract": "",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "ammarin"
+    },
+    {
+     "highlight": false,
+     "id": "sermkiat"
+    },
+    {
+     "highlight": false,
+     "id": "panu"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    }
+   ],
+   "conditions": [
+    "Type 2 Diabetes",
+    "Hypertension",
+    "Stroke"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2022-07-20 00:00:00.000Z",
+   "doi": "",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Description"
+   ],
+   "pdf_path": "/docs/mohammsc.pdf",
+   "render": true,
+   "scholar": "",
+   "slug": "2022_big_cohort_data_for_ncds",
+   "sources": [
+    {
+     "text": "event",
+     "url": "https://htunteza.com/posts/moh_ncd/#head"
+    },
+    {
+     "text": "slides",
+     "url": "/docs/mohammsc.pdf"
+    }
+   ],
+   "subtype": "conference-speaking",
+   "title": "Big Cohort Data for NCDs (NCDs: Bridging the Gaps)",
+   "type": "conference",
+   "url": "/works/conference/2022_big_cohort_data_for_ncds/",
+   "url_locked": false,
+   "venue": "Ministry of Health – Academy of Medicine of Malaysia Scientific Meeting — Selangor, Malaysia",
+   "facts": null,
+   "steps": [],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:02.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "5lqwq6kw5q55yfr",
+  "published": {
+   "abstract": "",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "attawood"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Chronic Periodontitis"
+   ],
+   "datasource": [
+    "Thailand",
+    "EGAT study",
+    "Cohort Study"
+   ],
+   "date": "2022-08-21 00:00:00.000Z",
+   "doi": "10.13140/rg.2.2.20986.77764",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Mixed Effects",
+    "Logistic Regression",
+    "Machine Learning",
+    "Support Vector Machine",
+    "Deep Learning",
+    "Neural Networks",
+    "Recurrent Neural Networks"
+   ],
+   "pdf_path": "/docs/2022_Screening models for Periodontitis.pdf",
+   "render": true,
+   "scholar": "",
+   "slug": "2022_screening_models_for_periodontitis",
+   "sources": [
+    {
+     "text": "poster",
+     "url": "https://doi.org/10.13140/RG.2.2.20986.77764"
+    },
+    {
+     "text": "book of abstracts",
+     "url": "https://iscb.international/wp-content/uploads/2022/08/ISCB_2022-PROGRAMME-final.pdf"
+    },
+    {
+     "text": "mirror",
+     "url": "/docs/2022_Screening models for Periodontitis.pdf"
+    }
+   ],
+   "subtype": "conference-poster",
+   "title": "Screening Models for Periodontitis",
+   "type": "conference",
+   "url": "/works/conference/2022_screening_models_for_periodontitis/",
+   "url_locked": false,
+   "venue": "International Society for Clinical Biostatistics Annual Conference — Newcastle, UK",
+   "facts": null,
+   "steps": [],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:02.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "nm12c1ivuztbd7d",
+  "published": {
+   "abstract": "",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "panu"
+    },
+    {
+     "highlight": false,
+     "id": "wanchana"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "cholatid"
+    },
+    {
+     "highlight": false,
+     "id": "prut"
+    },
+    {
+     "highlight": false,
+     "id": "romen"
+    }
+   ],
+   "conditions": [
+    "Type 2 Diabetes",
+    "Chronic Kidney Disease",
+    "Hypertension",
+    "Heart Failure",
+    "Atrial Fibrillation"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2023-09-20 00:00:00.000Z",
+   "doi": "",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Description",
+    "Imputation"
+   ],
+   "pdf_path": "/docs/RIAC2023/RIAC2023_itinerary.pdf",
+   "render": true,
+   "scholar": "",
+   "slug": "2023_ceb_data_warehouse_showcase",
+   "sources": [
+    {
+     "text": "schedule",
+     "url": "https://riac.onvirtual-meeting.com/Scientific%20Program%20RIAC2023_4-9-23.pdf"
+    },
+    {
+     "text": "programme",
+     "url": "/docs/RIAC2023/RIAC2023_itinerary.pdf"
+    },
+    {
+     "text": "slides1",
+     "url": "/docs/RIAC2023/RIAC2023_hypertension.pdf"
+    },
+    {
+     "text": "slides2",
+     "url": "/docs/RIAC2023/RIAC2023_imputation.pdf"
+    }
+   ],
+   "subtype": "conference-speaking",
+   "title": "CEB Data Warehouse Showcase",
+   "type": "conference",
+   "url": "/works/conference/2023_ceb_data_warehouse_showcase/",
+   "url_locked": false,
+   "venue": "Ramathibodi International Academic Conference (RIAC 2023) — Bangkok, Thailand",
+   "facts": null,
+   "steps": [],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:02.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "flyhtvdiays7qej",
+  "published": {
+   "abstract": "",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "oraluck"
+    },
+    {
+     "highlight": false,
+     "id": "suparee"
+    },
+    {
+     "highlight": false,
+     "id": "kunlawat"
+    },
+    {
+     "highlight": false,
+     "id": "thosaphol"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "nattawut"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Hypertension",
+    "Chronic Kidney Disease",
+    "Stroke",
+    "Myocardial Infarction",
+    "All-cause Mortality"
+   ],
+   "datasource": [
+    "Thailand",
+    "Ramathibodi Hospital",
+    "CEB Data Warehouse",
+    "Electronic Health Records"
+   ],
+   "date": "2023-05-07 00:00:00.000Z",
+   "doi": "",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Kaplan-Meier"
+   ],
+   "pdf_path": "/docs/2023_Hypertension and Its Associated Complications A Thai Real-World Clinical Cohort.pdf",
+   "render": true,
+   "scholar": "",
+   "slug": "2023_ispor_hypertension_real_world_cohort",
+   "sources": [
+    {
+     "text": "poster",
+     "url": "https://www.ispor.org/docs/default-source/intl2023/ispor23pattanaprateepposter-pdf.pdf"
+    },
+    {
+     "text": "mirror",
+     "url": "/docs/2023_Hypertension and Its Associated Complications A Thai Real-World Clinical Cohort.pdf"
+    }
+   ],
+   "subtype": "conference-poster",
+   "title": "Hypertension and Its Associated Complications: A Thai Real-World Clinical Cohort",
+   "type": "conference",
+   "url": "/works/conference/2023_ispor_hypertension_real_world_cohort/",
+   "url_locked": false,
+   "venue": "ISPOR—The Professional Society for Health Economics and Outcomes Research 2023 — Boston, US",
+   "facts": null,
+   "steps": [],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:03.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "d78lr0qh0bgev4l",
+  "published": {
+   "abstract": "",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "pawin"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "tint-lwin"
+    }
+   ],
+   "conditions": [
+    "Dementia",
+    "Air quality",
+    "PM 2.5"
+   ],
+   "datasource": [
+    "Thailand",
+    "National Health Security Office",
+    "Administrative Claims"
+   ],
+   "date": "2026-03-20 00:00:00.000Z",
+   "doi": "",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Cox Proportional Hazards",
+    "Time-varying"
+   ],
+   "pdf_path": "/docs/rcpt2026/2026_full_slides.pdf",
+   "render": true,
+   "scholar": "",
+   "slug": "2026_rcpt_pm25_association",
+   "sources": [
+    {
+     "text": "schedule",
+     "url": "https://www2.rcpt.org/conference/2026/media/program/Agenda-RCPT_2026_edit-100369.pdf"
+    },
+    {
+     "text": "full slides",
+     "url": "/docs/rcpt2026/2026_full_slides.pdf"
+    },
+    {
+     "text": "subsection slides",
+     "url": "/docs/rcpt2026/2026_dementia_subsection.pdf"
+    }
+   ],
+   "subtype": "conference-speaking",
+   "title": "Associations between PM2.5 Exposure and Head & Neck Cancer and Dementia (in association with The Dementia Association of Thailand)",
+   "type": "conference",
+   "url": "/works/conference/2026_rcpt_pm25_association/",
+   "url_locked": false,
+   "venue": "42nd Royal College of Physicians of Thailand Annual Meeting 2026 — Pattaya, Thailand",
+   "facts": null,
+   "steps": [],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:03.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "hgqy960fkzlg13q",
+  "published": {
+   "abstract": "Chronic periodontitis is one of the most common oral diseases worldwide, with a prevalence of 11.2% globally, 15–20% in Asians, and 26% in Thai adults. Symptoms are negligible until it is too late, resulting in tooth loss and reduced quality of life. Diagnosis requires a chairside examination measuring six sites of the gingival sulcus per available tooth — a time- and resource-intensive process. A predictive model to identify the risk of chronic periodontitis could assist in targeted screening. While logistic regression has been commonly applied using demographic and risk behaviour predictors, performance depends on feature selection and engineering. This thesis applies machine learning models — mixed-effects logistic regression (MELR), recurrent neural networks (RNN), and mixed-effects support vector machine (MESVM) — for the diagnosis of chronic periodontitis using the longitudinal Electricity Generating Authority of Thailand (EGAT) cohort. The MELR model (90.5% accuracy) performed better than conventional logistic regression as well as other machine learning models (RNN 70.0%, MESVM 72.7%) even after hyperparameter optimization. Trained models can be applicable for screening in community and public health settings as well as in electronic health record systems.",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "anuchate"
+    },
+    {
+     "highlight": false,
+     "id": "attawood"
+    },
+    {
+     "highlight": false,
+     "id": "ammarin"
+    }
+   ],
+   "conditions": [
+    "Chronic Periodontitis"
+   ],
+   "datasource": [
+    "Thailand",
+    "EGAT study",
+    "Cohort Study"
+   ],
+   "date": "2021-05-27 00:00:00.000Z",
+   "doi": "",
+   "institution": "5jbian75at74l8t",
+   "methods": [
+    "Statistics",
+    "Mixed Effects",
+    "Logistic Regression",
+    "Machine Learning",
+    "Support Vector Machine",
+    "Deep Learning",
+    "Neural Networks",
+    "Recurrent Neural Networks"
+   ],
+   "pdf_path": "/docs/2021_Risk-factor based Diagnosis for Chronic Periodontitis using Machine Learning Models.pdf",
+   "render": true,
+   "scholar": "qjMakFHDy7sC",
+   "slug": "2021_periodontitis_ml_dissertation",
+   "sources": [
+    {
+     "text": "fulltext",
+     "url": "https://www.rama.mahidol.ac.th/ceb/sites/default/files/public/pdf/Thesis/2019_Htun%20Teza.pdf"
+    },
+    {
+     "text": "mirror",
+     "url": "/docs/2021_Risk-factor based Diagnosis for Chronic Periodontitis using Machine Learning Models.pdf"
+    }
+   ],
+   "subtype": "dissertation",
+   "title": "Risk-factor based Diagnosis for Chronic Periodontitis using Machine Learning Models",
+   "type": "dissertation",
+   "url": "/works/dissertation/2021_periodontitis_ml_dissertation/",
+   "url_locked": true,
+   "venue": "Mahidol University, Bangkok",
+   "facts": {
+    "period": {
+     "value": "2008 and 2013",
+     "label": "survey years"
+    },
+    "subjects": {
+     "value": "2,271",
+     "label": "subjects in the 2008 survey"
+    },
+    "outcome": {
+     "value": "34.6%",
+     "label": "severe periodontitis in training data"
+    },
+    "analysis": {
+     "value": "Mixed effects models and neural networks",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "outcome"
+    ]
+   },
+   "steps": [
+    {
+     "title": "EGAT cohort, 2008 and 2013 surveys",
+     "detail": "The study used EGAT 2/3 (2008) and EGAT 2/4 (2013). Only subjects followed up from EGAT 2/3 were kept in EGAT 2/4."
+    },
+    {
+     "title": "Exclusions and predictor selection",
+     "detail": "Refusals, subjects who needed antibiotic prophylaxis, and subjects with no teeth were excluded. Predictors came from five groups, chosen with the advisor team."
+    },
+    {
+     "title": "Split by person, 80/20",
+     "detail": "The data were split into 1817 training subjects (80%) and 454 testing subjects (20%), with no person in both sets."
+    },
+    {
+     "title": "Three longitudinal models compared",
+     "detail": "Mixed effects logistic regression, recurrent neural networks, and mixed effects SVM were trained and compared on six performance metrics."
+    }
+   ],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:03.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "z0jf4iquwnzg20l",
+  "published": {
+   "abstract": "Coronavirus disease (COVID-19) is an infectious disease caused by a newly discovered severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). In Myanmar, first COVID-19 reported cases were identified on 23rd March 2020. There were 336 reported confirmed cases, 261 recovered, and 6 deaths through 13th July 2020. This retrospective case series included all COVID-19 confirmed cases during this period, with data extracted from daily official reports of the Ministry of Health and Sports (MOHS) and Centers for Disease Control and Prevention (CDC), Myanmar. Among 336 confirmed cases, 169 had reported transmission events. The median serial interval was 4 days (IQR 2–5) with a range of 0–26 days. The mean reproduction number was 1.44 (95% CI 1.30–1.60) by exponential growth method and 1.32 (95% CI 0.98–1.73) by maximum likelihood method. This study outlined the epidemiological characteristics and epidemic parameters of COVID-19 in Myanmar during its early phase. The estimated parameters are comparable with other studies, and the variability of these parameters should be considered when implementing disease control strategy in Myanmar.",
+   "authors": [
+    {
+     "highlight": false,
+     "id": "aung-min"
+    },
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    },
+    {
+     "highlight": false,
+     "id": "tun-tun"
+    },
+    {
+     "highlight": false,
+     "id": "ye-min"
+    },
+    {
+     "highlight": false,
+     "id": "moe-myint"
+    },
+    {
+     "highlight": false,
+     "id": "yan-naung"
+    },
+    {
+     "highlight": false,
+     "id": "kyaw-myo"
+    }
+   ],
+   "conditions": [
+    "SARS-CoV-2"
+   ],
+   "datasource": [
+    "Myanmar",
+    "Ministry of Health and Sports"
+   ],
+   "date": "2020-08-04 00:00:00.000Z",
+   "doi": "10.1101/2020.08.02.20166504",
+   "institution": "",
+   "methods": [
+    "Description"
+   ],
+   "pdf_path": "/docs/2020_Epidemiological characteristics of SARS-COV-2 in Myanmar.pdf",
+   "render": true,
+   "scholar": "u-x6o8ySG0sC",
+   "slug": "2020_sars_cov2_epidemiology_myanmar",
+   "sources": [
+    {
+     "text": "mirror",
+     "url": "/docs/2020_Epidemiological characteristics of SARS-COV-2 in Myanmar.pdf"
+    }
+   ],
+   "subtype": "preprint",
+   "title": "Epidemiological Characteristics of SARS-CoV-2 in Myanmar",
+   "type": "preprint",
+   "url": "/works/preprint/2020_sars_cov2_epidemiology_myanmar/",
+   "url_locked": true,
+   "venue": "medRxiv",
+   "facts": {
+    "period": {
+     "value": "23rd March to 13th July 2020",
+     "label": "study period"
+    },
+    "subjects": {
+     "value": "336",
+     "label": "confirmed COVID-19 cases"
+    },
+    "outcome": null,
+    "analysis": {
+     "value": "Serial interval and reproduction number",
+     "label": "main analysis"
+    },
+    "show": [
+     "subjects",
+     "period"
+    ]
+   },
+   "steps": [
+    {
+     "title": "Official daily reports, March to July 2020",
+     "detail": "Case data came from the daily official reports of the Ministry of Health and Sports and CDC, Myanmar."
+    },
+    {
+     "title": "All confirmed cases in the period",
+     "detail": "The case series included all confirmed cases from 23 March to 13 July 2020. A confirmed case had a positive real-time RT-PCR test."
+    },
+    {
+     "title": "Date of positive test used as onset",
+     "detail": "Symptom onset dates were not available, so the date of the positive test was used instead."
+    },
+    {
+     "title": "Transmission pairs and epidemic parameters",
+     "detail": "169 cases had reported transmission events. Serial interval and reproduction number were estimated with the R0 and Epicontacts packages in R."
+    }
+   ],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:04.000Z"
+ },
+ {
+  "collectionId": "pbc_1034140840",
+  "collectionName": "works",
+  "id": "yzfh8bze5fc8nyc",
+  "published": {
+   "abstract": "",
+   "authors": [
+    {
+     "highlight": true,
+     "id": "me-ceb"
+    }
+   ],
+   "conditions": [
+    "Dental Health",
+    "Chronic Periodontitis"
+   ],
+   "datasource": [
+    "Myanmar"
+   ],
+   "date": "2017-01-01 00:00:00.000Z",
+   "doi": "",
+   "institution": "noky6d5a90alcsv",
+   "methods": [
+    "Description"
+   ],
+   "pdf_path": "",
+   "render": true,
+   "scholar": "",
+   "slug": "2017_oral_health_status_taung_tha",
+   "sources": [],
+   "subtype": "report",
+   "title": "Assessment of Oral Health Status in Taung-Tha Township, Myingyan District, Mandalay Division, Myanmar: A Cross-sectional Descriptive Study",
+   "type": "report",
+   "url": "/works/report/2017_oral_health_status_taung_tha/",
+   "url_locked": false,
+   "venue": "University of Dental Medicine Yangon",
+   "facts": null,
+   "steps": [],
+   "short_title": ""
+  },
+  "published_at": "2026-12-02 19:37:04.000Z"
+ }
+]

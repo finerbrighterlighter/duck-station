@@ -1,0 +1,20 @@
+---
+/**
+ * Blood donations tile (plan docs/plans/done/2026-12-05-tiles-a.md D3-D4; size small): the count, the last
+ * donation month and the days to eligibility, from the English /blood/ record's data.blood.donations.
+ * The whole tile links to the Blood page. /js/day-tiles.js keeps the days current.
+ */
+import { bloodHtml, donationsOf } from "../../lib/tiles-a";
+import { labelOf } from "../../lib/tile-options";
+import { localUrl } from "../../i18n/versions";
+import InlineCss from "./InlineCss.astro";
+import PageScript from "./PageScript.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Blood">;
+const { tile, site, lang } = Astro.props;
+const now = process.env.HTB_NOW ? new Date(process.env.HTB_NOW) : new Date();
+const d = donationsOf(site.pages);
+if (d.count === null) console.warn(`Blood donations tile ${tile.id}: no count in the Blood page (Pages, Blood, Donations)`);
+const html = bloodHtml(d, now, { label: labelOf(tile, lang), href: localUrl(site, lang, "/blood/").href, lang });
+---
+<InlineCss type="Blood" /><Fragment set:html={html} />{d.last && d.count !== null && <PageScript src="/js/day-tiles.js" />}

@@ -1,0 +1,14 @@
+---
+/**
+ * The mark of the institution where the work was done (decisions.md "Institution marks on
+ * work pages"). The seal in its own colours on a white circle, beside the kind and venue. Not a link:
+ * it names a place, it is not a way out. Screen readers hear "Done at <name>".
+ */
+import type { InstitutionMark } from "../../lib/works";
+
+interface Props { mark: InstitutionMark }
+const { mark } = Astro.props;
+---
+<span class="inst-mark" title={`Done at ${mark.name}`}>
+  <span class="sr-only">Done at </span><img src={mark.src} alt={mark.name} width="64" height="64" loading="lazy" decoding="async" />
+</span>

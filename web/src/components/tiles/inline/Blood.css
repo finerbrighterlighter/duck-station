@@ -1,0 +1,7 @@
+/* Blood donations (lib/tiles-a.ts bloodHtml): the count, a red rule, the last month and the days */
+.t-Blood .bd { display: flex; align-items: baseline; gap: 8px; margin-top: auto; min-width: 0; }
+.t-Blood .bd-n { font-family: var(--mono); font-size: clamp(28px, 30cqh, 64px); line-height: 1; color: var(--t-hi); }
+.t-Blood .bd-rule { flex: none; height: 3px; margin: 6px 0; background: var(--red); }
+.t-Blood .status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-Blood a.stretch:hover, .t-Blood a.stretch:focus-visible { text-decoration: underline; }
+@container (max-height: 130px) { .t-Blood .bd-last { display: none; } }

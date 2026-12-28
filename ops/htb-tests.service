@@ -1,0 +1,11 @@
+[Unit]
+Description=duck_station: the full test tier at night (ops/test.sh full)
+
+[Service]
+Type=oneshot
+Slice=agents.slice
+Nice=19
+IOSchedulingClass=idle
+MemoryMax=8G
+MemorySwapMax=0
+ExecStart=/usr/bin/bash %h/Sandbox/duck_station/ops/test.sh full --log %h/Sandbox/duck_station/var/tests-nightly.log

@@ -1,0 +1,1919 @@
+{
+ "_doc": "Dated roles (decisions.md 'Dated roles', 2026-12-18): shared cases of web/src/lib/dated-profile.ts profileAt and py/htb/dated.py profile_at. Each case: the profile data, the settings data (Based in), the instant `at`, the date the entries use (`day`), the ids that apply (`active`), the resolved identity and picks, and the problems by list index. Examples only: no real contact data.",
+ "cases": [
+  {
+   "name": "no dated list: the saved data",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    }
+   },
+   "settings": {},
+   "at": "2027-02-01T00:00:00Z",
+   "day": "2027-02-01",
+   "active": [],
+   "identity": {
+    "name": "A Person",
+    "job_title": "Research Assistant",
+    "affiliation": "Old University",
+    "department": "Old Department",
+    "faculty": "Old Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em1",
+     "phone": "ph1",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em1",
+     "phone": "ph1",
+     "address": "ad1",
+     "links": [
+      "ln2"
+     ]
+    },
+    "vcard": [
+     "em1",
+     "ph1",
+     "ad1",
+     "ln1",
+     "ln2"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {}
+  },
+  {
+   "name": "Bangkok (no Based in): the day before",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "from": "2027-01-19",
+      "id": "ntnu",
+      "note": "The move",
+      "identity": {
+       "job_title": "PhD Candidate",
+       "affiliation": "New University",
+       "department": "",
+       "faculty": "New Faculty"
+      },
+      "picks": {
+       "about": {
+        "email": "em3",
+        "phone": ""
+       },
+       "tile": {
+        "email": "em3",
+        "phone": "",
+        "address": "",
+        "links": [
+         "ln3"
+        ]
+       },
+       "vcard": [
+        "em3",
+        "ln1",
+        "ln3"
+       ]
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "at": "2027-01-18T16:59:00Z",
+   "day": "2027-01-18",
+   "active": [],
+   "identity": {
+    "name": "A Person",
+    "job_title": "Research Assistant",
+    "affiliation": "Old University",
+    "department": "Old Department",
+    "faculty": "Old Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em1",
+     "phone": "ph1",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em1",
+     "phone": "ph1",
+     "address": "ad1",
+     "links": [
+      "ln2"
+     ]
+    },
+    "vcard": [
+     "em1",
+     "ph1",
+     "ad1",
+     "ln1",
+     "ln2"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {}
+  },
+  {
+   "name": "Bangkok (no Based in): midnight in Bangkok",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "from": "2027-01-19",
+      "id": "ntnu",
+      "note": "The move",
+      "identity": {
+       "job_title": "PhD Candidate",
+       "affiliation": "New University",
+       "department": "",
+       "faculty": "New Faculty"
+      },
+      "picks": {
+       "about": {
+        "email": "em3",
+        "phone": ""
+       },
+       "tile": {
+        "email": "em3",
+        "phone": "",
+        "address": "",
+        "links": [
+         "ln3"
+        ]
+       },
+       "vcard": [
+        "em3",
+        "ln1",
+        "ln3"
+       ]
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "at": "2027-01-18T17:00:00Z",
+   "day": "2027-01-19",
+   "active": [
+    "ntnu"
+   ],
+   "identity": {
+    "name": "A Person",
+    "job_title": "PhD Candidate",
+    "affiliation": "New University",
+    "department": "",
+    "faculty": "New Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em3",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em3",
+     "phone": "",
+     "address": "",
+     "links": [
+      "ln3"
+     ]
+    },
+    "vcard": [
+     "em3",
+     "ln1",
+     "ln3"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {}
+  },
+  {
+   "name": "Based in moves to Oslo that day: the date in Oslo counts",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "from": "2027-01-19",
+      "id": "ntnu",
+      "note": "The move",
+      "identity": {
+       "job_title": "PhD Candidate",
+       "affiliation": "New University",
+       "department": "",
+       "faculty": "New Faculty"
+      },
+      "picks": {
+       "about": {
+        "email": "em3",
+        "phone": ""
+       },
+       "tile": {
+        "email": "em3",
+        "phone": "",
+        "address": "",
+        "links": [
+         "ln3"
+        ]
+       },
+       "vcard": [
+        "em3",
+        "ln1",
+        "ln3"
+       ]
+      }
+     }
+    ]
+   },
+   "settings": {
+    "based_in": {
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "moves": [
+      {
+       "from": "2027-01-19",
+       "zone": "Europe/Oslo",
+       "city": "Trondheim"
+      }
+     ]
+    }
+   },
+   "at": "2027-01-18T17:00:00Z",
+   "day": "2027-01-18",
+   "active": [],
+   "identity": {
+    "name": "A Person",
+    "job_title": "Research Assistant",
+    "affiliation": "Old University",
+    "department": "Old Department",
+    "faculty": "Old Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em1",
+     "phone": "ph1",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em1",
+     "phone": "ph1",
+     "address": "ad1",
+     "links": [
+      "ln2"
+     ]
+    },
+    "vcard": [
+     "em1",
+     "ph1",
+     "ad1",
+     "ln1",
+     "ln2"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {}
+  },
+  {
+   "name": "Based in moves to Oslo that day: midnight in Oslo",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "from": "2027-01-19",
+      "id": "ntnu",
+      "note": "The move",
+      "identity": {
+       "job_title": "PhD Candidate",
+       "affiliation": "New University",
+       "department": "",
+       "faculty": "New Faculty"
+      },
+      "picks": {
+       "about": {
+        "email": "em3",
+        "phone": ""
+       },
+       "tile": {
+        "email": "em3",
+        "phone": "",
+        "address": "",
+        "links": [
+         "ln3"
+        ]
+       },
+       "vcard": [
+        "em3",
+        "ln1",
+        "ln3"
+       ]
+      }
+     }
+    ]
+   },
+   "settings": {
+    "based_in": {
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "moves": [
+      {
+       "from": "2027-01-19",
+       "zone": "Europe/Oslo",
+       "city": "Trondheim"
+      }
+     ]
+    }
+   },
+   "at": "2027-01-18T23:00:00Z",
+   "day": "2027-01-19",
+   "active": [
+    "ntnu"
+   ],
+   "identity": {
+    "name": "A Person",
+    "job_title": "PhD Candidate",
+    "affiliation": "New University",
+    "department": "",
+    "faculty": "New Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em3",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em3",
+     "phone": "",
+     "address": "",
+     "links": [
+      "ln3"
+     ]
+    },
+    "vcard": [
+     "em3",
+     "ln1",
+     "ln3"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {}
+  },
+  {
+   "name": "two entries in date order (list order is not date order)",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "id": "title2",
+      "from": "2027-09-01",
+      "identity": {
+       "job_title": "PhD Research Fellow"
+      },
+      "picks": {
+       "tile": {
+        "links": [
+         "ln1",
+         "ln3"
+        ]
+       }
+      }
+     },
+     {
+      "from": "2027-01-19",
+      "id": "ntnu",
+      "note": "The move",
+      "identity": {
+       "job_title": "PhD Candidate",
+       "affiliation": "New University",
+       "department": "",
+       "faculty": "New Faculty"
+      },
+      "picks": {
+       "about": {
+        "email": "em3",
+        "phone": ""
+       },
+       "tile": {
+        "email": "em3",
+        "phone": "",
+        "address": "",
+        "links": [
+         "ln3"
+        ]
+       },
+       "vcard": [
+        "em3",
+        "ln1",
+        "ln3"
+       ]
+      }
+     }
+    ]
+   },
+   "settings": {
+    "based_in": {
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "moves": [
+      {
+       "from": "2027-01-19",
+       "zone": "Europe/Oslo",
+       "city": "Trondheim"
+      }
+     ]
+    }
+   },
+   "at": "2027-09-01T12:00:00Z",
+   "day": "2027-09-01",
+   "active": [
+    "ntnu",
+    "title2"
+   ],
+   "identity": {
+    "name": "A Person",
+    "job_title": "PhD Research Fellow",
+    "affiliation": "New University",
+    "department": "",
+    "faculty": "New Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em3",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em3",
+     "phone": "",
+     "address": "",
+     "links": [
+      "ln1",
+      "ln3"
+     ]
+    },
+    "vcard": [
+     "em3",
+     "ln1",
+     "ln3"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {}
+  },
+  {
+   "name": "two entries: only the first has started",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "id": "title2",
+      "from": "2027-09-01",
+      "identity": {
+       "job_title": "PhD Research Fellow"
+      },
+      "picks": {
+       "tile": {
+        "links": [
+         "ln1",
+         "ln3"
+        ]
+       }
+      }
+     },
+     {
+      "from": "2027-01-19",
+      "id": "ntnu",
+      "note": "The move",
+      "identity": {
+       "job_title": "PhD Candidate",
+       "affiliation": "New University",
+       "department": "",
+       "faculty": "New Faculty"
+      },
+      "picks": {
+       "about": {
+        "email": "em3",
+        "phone": ""
+       },
+       "tile": {
+        "email": "em3",
+        "phone": "",
+        "address": "",
+        "links": [
+         "ln3"
+        ]
+       },
+       "vcard": [
+        "em3",
+        "ln1",
+        "ln3"
+       ]
+      }
+     }
+    ]
+   },
+   "settings": {
+    "based_in": {
+     "zone": "Asia/Bangkok",
+     "city": "Bangkok",
+     "moves": [
+      {
+       "from": "2027-01-19",
+       "zone": "Europe/Oslo",
+       "city": "Trondheim"
+      }
+     ]
+    }
+   },
+   "at": "2027-03-01T12:00:00Z",
+   "day": "2027-03-01",
+   "active": [
+    "ntnu"
+   ],
+   "identity": {
+    "name": "A Person",
+    "job_title": "PhD Candidate",
+    "affiliation": "New University",
+    "department": "",
+    "faculty": "New Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em3",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em3",
+     "phone": "",
+     "address": "",
+     "links": [
+      "ln3"
+     ]
+    },
+    "vcard": [
+     "em3",
+     "ln1",
+     "ln3"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {}
+  },
+  {
+   "name": "problems: the bad entries are left out; a missing contact only warns",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": {
+      "email": "em1",
+      "phone": "ph1",
+      "address": "ad1",
+      "links": [
+       "ln2"
+      ]
+     },
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "id": "",
+      "from": "2026-01-01",
+      "identity": {
+       "job_title": "No ID"
+      }
+     },
+     {
+      "id": "b",
+      "from": "2026-1-1",
+      "identity": {
+       "job_title": "Bad date"
+      }
+     },
+     {
+      "id": "c",
+      "from": "2026-01-01",
+      "identity": {
+       "title": "Unknown field"
+      }
+     },
+     {
+      "id": "d",
+      "from": "2026-01-01",
+      "picks": {
+       "homepage": {
+        "email": "em3"
+       }
+      }
+     },
+     {
+      "id": "e",
+      "from": "2026-01-01",
+      "identity": {
+       "job_title": 7
+      }
+     },
+     "text",
+     {
+      "id": "f",
+      "from": "2026-01-02",
+      "picks": {
+       "tile": {
+        "email": "em9"
+       }
+      }
+     },
+     {
+      "id": "f",
+      "from": "2026-01-03",
+      "identity": {
+       "job_title": "A second f"
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "at": "2026-06-01T00:00:00Z",
+   "day": "2026-06-01",
+   "active": [
+    "f"
+   ],
+   "identity": {
+    "name": "A Person",
+    "job_title": "Research Assistant",
+    "affiliation": "Old University",
+    "department": "Old Department",
+    "faculty": "Old Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em1",
+     "phone": "ph1",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em9",
+     "phone": "ph1",
+     "address": "ad1",
+     "links": [
+      "ln2"
+     ]
+    },
+    "vcard": [
+     "em1",
+     "ph1",
+     "ad1",
+     "ln1",
+     "ln2"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0,
+     "y": 0,
+     "size": 1
+    }
+   },
+   "problems": {
+    "0": [
+     "The change has no ID."
+    ],
+    "1": [
+     "Write the start date as YYYY-MM-DD."
+    ],
+    "2": [
+     "identity.title is not a profile field."
+    ],
+    "3": [
+     "picks.homepage is not an output."
+    ],
+    "4": [
+     "identity.job_title is not a text."
+    ],
+    "5": [
+     "The change is not an object."
+    ],
+    "6": [
+     "Not in the contact list: em9."
+    ],
+    "7": [
+     "A second change has the ID “f”."
+    ]
+   }
+  },
+  {
+   "name": "an older tile pick (a list of ids) reads by type before the merge; a crop replaces",
+   "profile": {
+    "identity": {
+     "name": "A Person",
+     "job_title": "Research Assistant",
+     "affiliation": "Old University",
+     "department": "Old Department",
+     "faculty": "Old Faculty"
+    },
+    "contacts": [
+     {
+      "id": "em1",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@old.example"
+     },
+     {
+      "id": "em2",
+      "kind": "email",
+      "label": "Personal",
+      "value": "a.person@mail.example"
+     },
+     {
+      "id": "em3",
+      "kind": "email",
+      "label": "Work",
+      "value": "a.person@new.example"
+     },
+     {
+      "id": "ph1",
+      "kind": "phone",
+      "label": "Work",
+      "value": "+6622010000",
+      "display": "+66 2 201 0000"
+     },
+     {
+      "id": "ad1",
+      "kind": "address",
+      "label": "Work",
+      "parts": {
+       "street": "1 Old Road",
+       "city": "Bangkok",
+       "country": "Thailand"
+      }
+     },
+     {
+      "id": "ln1",
+      "kind": "link",
+      "label": "Website",
+      "value": "example.org"
+     },
+     {
+      "id": "ln2",
+      "kind": "link",
+      "label": "Work site",
+      "value": "old.example"
+     },
+     {
+      "id": "ln3",
+      "kind": "link",
+      "label": "Work site",
+      "value": "new.example"
+     }
+    ],
+    "picks": {
+     "about": {
+      "email": "em1",
+      "phone": "ph1",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_full": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ]
+     },
+     "cv_short": {
+      "email": "em2",
+      "phone": "",
+      "links": [
+       "ln1"
+      ],
+      "same_as_full": true
+     },
+     "tile": [
+      "em1",
+      "ph1",
+      "ln2"
+     ],
+     "vcard": [
+      "em1",
+      "ph1",
+      "ad1",
+      "ln1",
+      "ln2"
+     ],
+     "vcard_photo": "/general/v.jpg",
+     "vcard_photo_crop": {
+      "x": 0,
+      "y": 0,
+      "size": 1
+     }
+    },
+    "cv": {
+     "show_qs_rankings": false
+    },
+    "dated": [
+     {
+      "id": "t",
+      "from": "2026-01-01",
+      "picks": {
+       "tile": {
+        "email": "em3"
+       },
+       "vcard_photo_crop": {
+        "x": 0.1
+       }
+      }
+     }
+    ]
+   },
+   "settings": {},
+   "at": "2026-02-01T00:00:00Z",
+   "day": "2026-02-01",
+   "active": [
+    "t"
+   ],
+   "identity": {
+    "name": "A Person",
+    "job_title": "Research Assistant",
+    "affiliation": "Old University",
+    "department": "Old Department",
+    "faculty": "Old Faculty"
+   },
+   "picks": {
+    "about": {
+     "email": "em1",
+     "phone": "ph1",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_full": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ]
+    },
+    "cv_short": {
+     "email": "em2",
+     "phone": "",
+     "links": [
+      "ln1"
+     ],
+     "same_as_full": true
+    },
+    "tile": {
+     "email": "em3",
+     "phone": "ph1",
+     "address": "",
+     "links": [
+      "ln2"
+     ]
+    },
+    "vcard": [
+     "em1",
+     "ph1",
+     "ad1",
+     "ln1",
+     "ln2"
+    ],
+    "vcard_photo": "/general/v.jpg",
+    "vcard_photo_crop": {
+     "x": 0.1
+    }
+   },
+   "problems": {}
+  }
+ ]
+}

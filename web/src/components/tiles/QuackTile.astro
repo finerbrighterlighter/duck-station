@@ -1,0 +1,23 @@
+---
+/**
+ * Quack button tile (plan docs/plans/done/2026-12-05-tiles-a.md D13-D14; sizes small, wide): the kit quack
+ * duck (web/src/assets/quack/, ops/sync_ducks.py) and a "Quack." button. The duck is a <use> of
+ * /ducks/quack-tile/<variant>.svg#qk (pages/ducks/quack-tile/[variant].svg.ts), so it costs the page
+ * almost nothing and the beak still moves (custom properties reach into the <use> tree). /js/quack.js plays the sound (data-quack);
+ * /js/quack-tile.js opens the beak and keeps the count (build setting HTB_QUACK_URL, default empty: no
+ * request, "many").
+ */
+import { boardColour, type TileProps } from "../../lib/tiles";
+import { quackHtml, quackVariant } from "../../lib/tiles-a";
+import { labelOf, optionOf } from "../../lib/tile-options";
+import InlineCss from "./InlineCss.astro";
+import PageScript from "./PageScript.astro";
+import QuackScript from "../Quack.astro";
+type Props = TileProps<"Quack">;
+const { tile, lang } = Astro.props;
+const variant = quackVariant(boardColour(tile));
+// the counter is a route on the site's own host (ops/quack/); until the Worker is deployed /quack
+// answers 404 and the tile says "many". HTB_QUACK_URL overrides it; set it empty to turn the count off.
+const url = process.env.HTB_QUACK_URL ?? "/quack";
+---
+<InlineCss type="Quack" /><Fragment set:html={quackHtml({ label: labelOf(tile, lang), href: `/ducks/quack-tile/${variant}.svg#qk`, url: url.trim(), lang, valign: optionOf("Quack", tile.settings, "valign") })} /><QuackScript /><PageScript src="/js/quack-tile.js" />

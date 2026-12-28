@@ -1,0 +1,15 @@
+# gitleaks config for this repo: the default rules, plus an allow list for test values that
+# the generic-api-key rule reads as secrets. Each entry is a known, non-secret test value.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures and throwaway test credentials"
+regexTarget = "line"
+regexes = [
+  # protected-document verifiers: the live pages publish the same value in data-verifier
+  '''password_hash''',
+  # the throwaway test PocketBase and the fake deploy token of the publish tests
+  '''pass-12345678''',
+  '''tok-SECRET-123''',
+]

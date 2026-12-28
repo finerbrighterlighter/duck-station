@@ -1,0 +1,14 @@
+/* Countdown tile (components/tiles/Countdown.astro): on a page only where the tile is drawn (InlineCss; page weight 2026-12-08,
+   moved from the component's global style, which every board page carried) */
+/* the label stays on one line (the height budgets count one line) */
+.t-Countdown .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.t-Countdown .lay { --cd-sub: calc(var(--kline) + 6px); }
+.t-Countdown .lay:not(:has(.cd-sub:not([hidden]))) { --cd-sub: 0px; }
+.t-Countdown .k, .t-Countdown .cd-sub { flex: none; }
+.t-Countdown .k + .flap { --flap-h: calc(100cqh - var(--kline) - 6px - var(--cd-sub) - 2px); }
+.t-Countdown .cd-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--mono); }
+.t-Countdown .cd-none { flex: none; font-weight: 700; font-size: var(--step-0); }
+@container (max-height: 110px) {
+  .t-Countdown .cd-sub { display: none; }
+  .t-Countdown .lay { --cd-sub: 0px; }
+}

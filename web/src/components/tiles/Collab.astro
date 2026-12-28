@@ -1,0 +1,16 @@
+---
+/**
+ * Collaborators tile (plan docs/plans/done/2026-12-05-hugo-tiles.md H20; sizes small, wide): co-authors,
+ * institutions and countries across the works, from the works and researchers records. Wide adds
+ * the three countries with the most co-authors. Hugo reference: collab-summary.html.
+ */
+import { collabHtml, collabModel } from "../../lib/hugo-tiles";
+import { labelOf } from "../../lib/tile-options";
+import { localUrl } from "../../i18n/versions";
+import InlineCss from "./InlineCss.astro";
+import type { TileProps } from "../../lib/tiles";
+type Props = TileProps<"Collab">;
+const { tile, site, lang } = Astro.props;
+const html = collabHtml(collabModel(site.works, site.researchers as any), { label: labelOf(tile, lang), href: localUrl(site, lang, "/works/").href, size: tile.size, lang });
+---
+<InlineCss type="Collab" /><Fragment set:html={html} />

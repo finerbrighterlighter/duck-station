@@ -1,0 +1,19 @@
+// Worker `htunteza-beta`: the beta site as Cloudflare static assets (no Worker script).
+// Publish and rollback deploy a release folder with
+//   wrangler deploy --config ops/wrangler.jsonc --assets releases/<release>
+// (py/htb/publish/deploy.py), so `directory` below is only the default for a manual deploy.
+// The custom domain beta.htunteza.com is attached once (ops/attach_beta_domain.py) and is
+// not listed here: the deploy token has Workers Scripts Write only, no zone permission.
+// workers.dev and preview URLs stay off, so the site is reachable only through Access.
+// The account comes from CLOUDFLARE_ACCOUNT_ID (~/.config/duck_station/cloudflare.env), not from this file.
+{
+  "name": "htunteza-beta",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../releases/current",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

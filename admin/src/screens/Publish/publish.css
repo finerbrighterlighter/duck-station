@@ -1,0 +1,98 @@
+/* Publish screen (Metro 2026-12-27 distances). Tokens come from styles.css. */
+.publish h1 { margin: 0 0 4px; }
+.publish .chg { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 0; }
+.publish .chg-main { min-width: 0; flex: 1 1 0; display: grid; gap: 4px; }
+.publish .chg-title { display: block; font-weight: 700; overflow-wrap: anywhere; text-decoration: none; }
+.publish .chg-title:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.publish .chg-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.publish .chg small { color: var(--muted); font-size: 14px; }
+.publish .chg-side { display: flex; gap: 12px; align-items: center; justify-content: flex-end; flex: none; }
+/* the question under a row takes the full width */
+.publish .chg:has(.chg-ask) { flex-wrap: wrap; align-items: flex-start; }
+.publish .chg:has(.chg-ask) .chg-side { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; }
+.publish .count { font-weight: 700; font-size: 18px; margin: 16px 0 8px; }
+.publish .go { margin-top: 16px; display: grid; gap: 8px; justify-items: start; }
+.publish .result { margin-top: 16px; padding: 16px; background: var(--grey); border-left: 4px solid var(--navy); display: grid; gap: 8px; }
+.publish .result-fail { border-color: var(--red); }
+.publish .result-fail h2 { color: var(--red); }
+.publish .result h2 { font-size: 18px; margin: 0; display: flex; align-items: center; gap: 12px; }
+.publish .result ul { margin: 4px 0; padding-left: 24px; display: grid; gap: 8px; }
+.publish .pub-note-more { margin-top: 8px; }
+.publish .pub-note-more summary, .publish .pub-warn-fold summary { cursor: pointer; font-weight: 700; color: var(--navy); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.publish .pub-warn-fold { margin-top: 4px; }
+.publish .pub-tools { margin-top: 16px; display: grid; gap: 12px; justify-items: start; }
+.publish .pub-discard-all { margin-left: 12px; }
+@media (max-width: 760px) {
+  .publish { padding-bottom: 16px; }
+  .publish .go { justify-items: stretch; }
+  .publish .chg:has(.chg-ask) .chg-side { align-items: stretch; }
+  .publish .chg-ask .muted { flex: 1 1 100%; }
+}
+
+/* warnings: a quiet block with a navy side line, never red (red is for failures) */
+.publish .warnings { border-left: 4px solid var(--navy); background: var(--grey); padding: 16px; margin: 24px 0; color: var(--navy); }
+.publish .warnings h2 { font-size: 16px; margin: 0 0 4px; }
+.publish .warnings ul, .publish .run-warnings { margin: 8px 0 0; padding-left: 24px; }
+.publish .bulk { gap: 12px; flex-wrap: wrap; align-items: center; margin: 0; }
+.publish .chg-pick { margin-top: 0; width: 20px; height: 20px; flex: none; }
+/* select publish: why a row was ticked, the confirmation list, a refused selection */
+.publish .chg-note { display: block; color: var(--navy); font-style: italic; }
+.publish .ask { margin: 12px 0; padding: 16px; background: var(--grey); border-left: 4px solid var(--navy); display: grid; gap: 8px; }
+.publish .ask ul { margin: 0; padding-left: 24px; max-height: 40vh; overflow: auto; overflow-wrap: anywhere; }
+.publish .refused { border-left: 4px solid var(--red); padding: 8px 12px; margin: 12px 0; }
+
+/* publish progress: navy bar on grey, yellow edge; red = the failed step */
+.publish .pub-progress { display: grid; gap: 8px; margin: 4px 0 8px; }
+.publish .pub-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 0; }
+.publish .pub-step { font-size: 16px; flex: 1 1 12rem; }
+.publish .pub-pct, .publish .pub-time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.publish .pub-pct { font-weight: 700; }
+.publish .pub-time { color: var(--muted); font-size: 14px; }
+.publish .pub-bar { height: 14px; background: var(--grey); border: 2px solid var(--navy); overflow: hidden; }
+.publish .pub-fill { display: block; height: 100%; background: var(--navy); border-right: 4px solid var(--yellow); transition: width 0.4s ease; }
+.publish .is-ok .pub-fill { border-right: 0; }
+.publish .is-failed .pub-bar { border-color: var(--red); }
+.publish .is-failed .pub-fill { background: var(--red); border-right: 0; }
+.publish .is-failed .pub-step { color: var(--red); }
+.publish .pub-log summary { cursor: pointer; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.publish .pub-log ol { margin: 4px 0 0; padding: 8px 12px; list-style: none; background: var(--quiet-2); max-height: 14rem; overflow: auto;
+  font-family: var(--mono); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.publish .pub-log time { color: var(--muted); margin-right: 8px; }
+@media (prefers-reduced-motion: reduce) { .publish .pub-fill { transition: none; } }
+
+/* ---- Round B: publish history ---- */
+.publish .pub-view { margin: 12px 0 4px; }
+.ph { margin-top: 16px; display: grid; gap: 12px; }
+.ph-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ph-item { background: var(--grey); padding: 16px; display: grid; gap: 8px; }
+.ph-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.ph-changes ul, .ph-lost { margin: 4px 0; padding-left: 24px; }
+.ph-changes summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+.ph-log { max-height: 60vh; overflow: auto; background: var(--quiet-2); padding: 12px; font: 14px/1.5 var(--mono); white-space: pre-wrap; }
+
+/* ---- primary Publish strip ---- */
+.publish .pub-how { margin: 8px 0; max-width: 70ch; }
+.publish .pub-go { margin: 12px 0; gap: 12px; }
+.publish .pub-main { font-size: 17px; min-height: 48px; padding: 8px 24px; }
+.publish .pub-list { margin-top: 12px; }
+.publish .pub-promote { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); display: grid; gap: 8px; justify-items: start; }
+.publish .pub-sched { margin: 24px 0; }
+.publish .pub-sched h2 { font-size: 16px; margin: 0 0 4px; }
+@media (max-width: 760px) {
+  .publish .pub-go { display: grid; }
+  .publish .pub-main { width: 100%; }
+}
+
+.publish .pub-running { display: flex; gap: 12px; align-items: flex-start; }
+.publish .pub-running .pub-progress { flex: 1 1 auto; min-width: 0; }
+.publish .pub-duck { flex: none; }
+.publish .pub-same { border-left: 4px solid var(--navy); background: var(--grey); padding: 12px 16px; margin: 12px 0; color: var(--navy); }
+.publish .ph-progress { margin: 8px 0; }
+.publish .warnings ul.pub-warns { padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.pub-warns li { display: flex; align-items: flex-start; gap: 8px; }
+.pub-warns li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.publish .pub-help { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0; font-size: 14px; }
+.publish .pub-help dt { font-weight: 700; }
+.publish .pub-help dd { margin: 0; }
+.publish .pub-out { margin: 0; }
+.publish .pub-out-list, .publish .pub-out-each { margin: 8px 0; padding-left: 24px; }

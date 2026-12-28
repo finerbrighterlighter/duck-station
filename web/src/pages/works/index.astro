@@ -1,0 +1,9 @@
+---
+/** /works/. Default language; the template is templates/works/index.astro (localisation S5). */
+import Page from "../../templates/works/index.astro";
+import { loadAll } from "../../lib/pb";
+import { defaultLanguage } from "../../i18n/languages";
+
+const site = await loadAll();
+---
+<Page lang={defaultLanguage(site.settings)} site={site} />

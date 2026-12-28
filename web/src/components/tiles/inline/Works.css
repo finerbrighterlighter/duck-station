@@ -1,0 +1,10 @@
+/* Works tile (Works.astro). Inline only where a Works tile is drawn (moved from tiles.css 2026-12-14: the home board has none). */
+.tile.t-Works { justify-content: flex-start; }
+.t-Works .e-title { font-size: 15px; line-height: 1.25; -webkit-line-clamp: 4; line-clamp: 4; max-height: calc(4 * 1.25em); }
+/* a free span sets the Works title lines per layout (spancaps.json, tiles.listPlan) */
+@media (min-width: 761px) {
+  .t-Works ul.entries.tl-d .e-title { -webkit-line-clamp: var(--tld, 4); line-clamp: var(--tld, 4); max-height: calc(var(--tld, 4) * 1.25em); }
+}
+@media (max-width: 760px) {
+  .t-Works ul.entries.tl-p .e-title { -webkit-line-clamp: var(--tlp, 4); line-clamp: var(--tlp, 4); max-height: calc(var(--tlp, 4) * 1.25em); }
+}

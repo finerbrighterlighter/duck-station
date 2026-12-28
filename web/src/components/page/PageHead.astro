@@ -1,0 +1,43 @@
+---
+/**
+ * Title block for plain pages (Task 8: about, blood, general, credits, 404).
+ * Yellow block, navy title, optional intro line under it. data-head names the colour;
+ * the top bar follows it (styles/base.css "Block tones").
+ * Duck pass (2026-12-04): `duck` (a /ducks/ file) puts a decorative duck beside the title and
+ * the intro, never under them: `large` on Credits (the blueprint hero), `small` on Blood.
+ * Large: above the fold, loads at once. Small: lazy.
+ * Phone duck pass (2026-12-04): on a phone the small duck (56 px) sits beside the title only,
+ * and the intro runs the full width under both, so the duck never narrows the text.
+ */
+interface Props { title: string; intro?: string; kicker?: string; duck?: string; duckSize?: "large" | "small" }
+const { title, intro, kicker, duck, duckSize = "small" } = Astro.props;
+---
+<header class:list={["page-head", { "has-duck": duck }]} data-head="yellow">
+  {kicker && <p class="kicker mono">{kicker}</p>}
+  <h1>{title}</h1>
+  {intro && <p class="intro">{intro}</p>}
+  <slot />
+  {duck && <img class:list={["head-duck", duckSize]} src={duck} alt="" width="512" height="512" loading={duckSize === "small" ? "lazy" : undefined} />}
+</header>
+
+<style>
+  .page-head { background: var(--head-bg); color: var(--head-fg); padding: 48px var(--pad-r) 40px var(--pad-l); }
+  .page-head h1 { max-width: 22ch; }
+  .kicker { font-size: var(--step--1); margin-bottom: 10px; }
+  .intro { margin-top: 14px; max-width: 60ch; font-size: var(--step-1); color: var(--ink); }
+  .has-duck { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; }
+  .has-duck > * { grid-column: 1; }
+  .has-duck > .head-duck { grid-column: 2; grid-row: 1 / span 4; height: auto; }
+  .head-duck.large { width: clamp(112px, 20vw, 280px); margin-block: -24px; }
+  .head-duck.small { width: clamp(72px, 11vw, 150px); margin-block: -12px; }
+  @media (max-width: 760px) {
+    .page-head { padding: 28px 18px 24px; }
+    .head-duck.large { margin-block: -12px; }
+    /* small duck: beside the title only; kicker above, intro and the rest full width below */
+    .has-duck:has(.head-duck.small) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+    .has-duck:has(.head-duck.small) > * { flex: 0 0 100%; order: 3; }
+    .has-duck:has(.head-duck.small) > .kicker { order: 0; }
+    .has-duck:has(.head-duck.small) > h1 { flex: 1 1 0; min-width: 0; order: 1; }
+    .has-duck:has(.head-duck.small) > .head-duck.small { flex: none; order: 2; width: 56px; margin: 0; }
+  }
+</style>

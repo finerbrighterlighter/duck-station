@@ -1,0 +1,5 @@
+/* Aurora verdict (lib/tiles-a.ts auroraHtml): one large word, one small line */
+.t-Aurora .ar { margin: auto 0 0; display: flex; flex-direction: column; min-width: 0; }
+.t-Aurora .ar b { font-size: clamp(28px, 34cqh, 72px); line-height: 1; }
+.t-Aurora .ar.yes b { color: var(--t-hi); }
+.t-Aurora .ar small { font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

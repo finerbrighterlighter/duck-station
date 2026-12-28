@@ -1,0 +1,691 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     2
+    ]
+   ],
+   "date-time": "2026-11-02T16:55:13Z",
+   "timestamp": 1793638513117,
+   "version": "4.5.1"
+  },
+  "reference-count": 29,
+  "publisher": "XMLink",
+  "issue": "1",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2026,
+       1,
+       1
+      ]
+     ],
+     "date-time": "2026-01-01T00:00:00Z",
+     "timestamp": 1767225600000
+    },
+    "content-version": "tdm",
+    "delay-in-days": 0,
+    "URL": "https://creativecommons.org/licenses/by-nc/4.0"
+   }
+  ],
+  "funder": [
+   {
+    "DOI": "10.13039/501100004704",
+    "name": "National Research Council of Thailand",
+    "doi-asserted-by": "publisher",
+    "award": [
+     "N42A640323"
+    ],
+    "award-info": [
+     {
+      "award-number": [
+       "N42A640323"
+      ]
+     }
+    ],
+    "id": [
+     {
+      "id": "10.13039/501100004704",
+      "id-type": "DOI",
+      "asserted-by": "publisher"
+     }
+    ]
+   }
+  ],
+  "content-domain": {
+   "domain": [
+    "clinicalhypertension.org"
+   ],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "Clin Hypertens"
+  ],
+  "DOI": "10.5646/ch.2026.32.e5",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2026,
+     1,
+     15
+    ]
+   ],
+   "date-time": "2026-01-15T04:25:45Z",
+   "timestamp": 1768451145000
+  },
+  "update-policy": "https://doi.org/10.5646/crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 2,
+  "title": [
+   "Incidence and prognosis of apparent-treatment resistant hypertension: a multi-state analysis using real world evidence"
+  ],
+  "prefix": "10.5646",
+  "volume": "32",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-1076-9513",
+    "authenticated-orcid": false,
+    "given": "Htun",
+    "family": "Teza",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-1002-8536",
+    "authenticated-orcid": false,
+    "given": "Thunyarat",
+    "family": "Anothaisintawee",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-1457-350X",
+    "authenticated-orcid": false,
+    "given": "Thosaphol",
+    "family": "Limpijankit",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Cardiology Unit, Department of Medicine, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-2040-7970",
+    "authenticated-orcid": false,
+    "given": "Amarit",
+    "family": "Tansawet",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Research and Medical Innovation, Faculty of Medicine Vajira Hospital, Navamindradhiraj University, Bangkok, Thailand."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-0474-9986",
+    "authenticated-orcid": false,
+    "given": "Suparee",
+    "family": "Boonmanunt",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-1246-9482",
+    "authenticated-orcid": false,
+    "given": "Anuchate",
+    "family": "Pattanateepapon",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-8197-6280",
+    "authenticated-orcid": false,
+    "given": "Gareth J",
+    "family": "McKay",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Centre for Public Health, School of Medicine, Dentistry, and Biomedical Sciences, Queen's University Belfast, Belfast, Northern Ireland, UK."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-9800-1308",
+    "authenticated-orcid": false,
+    "given": "John",
+    "family": "Attia",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Centre for Clinical Epidemiology and Biostatistics, School of Medicine and Public Health, Hunter Medical Research Institute, University of Newcastle, New Lambton, NSW, Australia."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-9991-386X",
+    "authenticated-orcid": false,
+    "given": "Ammarin",
+    "family": "Thakkinstian",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Clinical Epidemiology and Biostatistics, Faculty of Medicine Ramathibodi Hospital, Mahidol University, Bangkok, Thailand."
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "18617",
+  "published-online": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "reference": [
+   {
+    "key": "10.5646/ch.2026.32.e5_ref1",
+    "doi-asserted-by": "crossref",
+    "first-page": "1448",
+    "DOI": "10.1016/S0140-6736(16)31743-3",
+    "volume": "388",
+    "author": "Reddy",
+    "year": "2016",
+    "journal-title": "Lancet"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref2",
+    "doi-asserted-by": "crossref",
+    "first-page": "100319",
+    "DOI": "10.1016/j.lansea.2023.100319",
+    "volume": "21",
+    "author": "Sakboonyarat",
+    "year": "2023",
+    "journal-title": "Lancet Reg Health Southeast Asia"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref3",
+    "doi-asserted-by": "crossref",
+    "first-page": "435",
+    "DOI": "10.1016/S0140-6736(15)00805-3",
+    "volume": "387",
+    "author": "Xie",
+    "year": "2016",
+    "journal-title": "Lancet"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref4",
+    "doi-asserted-by": "crossref",
+    "first-page": "1971",
+    "DOI": "10.1161/HYPERTENSIONAHA.122.19222",
+    "volume": "79",
+    "author": "Muntner",
+    "year": "2022",
+    "journal-title": "Hypertension"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref5",
+    "doi-asserted-by": "crossref",
+    "first-page": "e53",
+    "DOI": "10.1161/HYP.0000000000000084",
+    "volume": "72",
+    "author": "Carey",
+    "year": "2018",
+    "journal-title": "Hypertension"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref6",
+    "doi-asserted-by": "crossref",
+    "first-page": "98",
+    "DOI": "10.1136/heartjnl-2018-313599",
+    "volume": "105",
+    "author": "Noubiap",
+    "year": "2019",
+    "journal-title": "Heart"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref7",
+    "doi-asserted-by": "crossref",
+    "first-page": "405",
+    "DOI": "10.1016/j.jash.2014.03.003",
+    "volume": "8",
+    "author": "Irvin",
+    "year": "2014",
+    "journal-title": "J Am Soc Hypertens"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref8",
+    "doi-asserted-by": "crossref",
+    "first-page": "622",
+    "DOI": "10.1038/ki.2015.142",
+    "volume": "88",
+    "author": "Sim",
+    "year": "2015",
+    "journal-title": "Kidney Int"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref9",
+    "doi-asserted-by": "crossref",
+    "first-page": "415",
+    "DOI": "10.1097/HJH.0000000000000023",
+    "volume": "32",
+    "author": "Tsioufis",
+    "year": "2014",
+    "journal-title": "J Hypertens"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref10",
+    "doi-asserted-by": "crossref",
+    "first-page": "2461",
+    "DOI": "10.1016/j.jacc.2012.12.061",
+    "volume": "61",
+    "author": "De Nicola",
+    "year": "2013",
+    "journal-title": "J Am Coll Cardiol"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref11",
+    "doi-asserted-by": "crossref",
+    "first-page": "1588",
+    "DOI": "10.1016/S0140-6736(15)00418-3",
+    "volume": "386",
+    "author": "Rossignol",
+    "year": "2015",
+    "journal-title": "Lancet"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref12",
+    "doi-asserted-by": "crossref",
+    "first-page": "1170010",
+    "DOI": "10.3389/fcvm.2023.1170010",
+    "volume": "10",
+    "author": "Teza",
+    "year": "2023",
+    "journal-title": "Front Cardiovasc Med"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref13",
+    "doi-asserted-by": "crossref",
+    "first-page": "2447",
+    "DOI": "10.1038/s41440-024-01785-6",
+    "volume": "47",
+    "author": "Chattranukulchai",
+    "year": "2024",
+    "journal-title": "Hypertens Res"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref14",
+    "doi-asserted-by": "crossref",
+    "first-page": "32",
+    "DOI": "10.1053/j.ajkd.2010.02.344",
+    "volume": "56",
+    "author": "Horio",
+    "year": "2010",
+    "journal-title": "Am J Kidney Dis"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref15",
+    "doi-asserted-by": "crossref",
+    "first-page": "1317",
+    "DOI": "10.21105/joss.01317",
+    "volume": "4",
+    "author": "Davidson-Pilon",
+    "year": "2019",
+    "journal-title": "J Open Source Softw"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref16",
+    "volume-title": "Python reference manual",
+    "author": "Van Rossum",
+    "year": "1995"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref17",
+    "volume-title": "Visual studio code v. 1.96.4",
+    "author": "Microsoft",
+    "year": "2023"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref18",
+    "doi-asserted-by": "crossref",
+    "first-page": "j3984",
+    "DOI": "10.1136/bmj.j3984",
+    "volume": "358",
+    "author": "Sinnott",
+    "year": "2017",
+    "journal-title": "BMJ"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref19",
+    "doi-asserted-by": "crossref",
+    "first-page": "1635",
+    "DOI": "10.1161/CIRCULATIONAHA.111.068064",
+    "volume": "125",
+    "author": "Daugherty",
+    "year": "2012",
+    "journal-title": "Circulation"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref20",
+    "doi-asserted-by": "crossref",
+    "first-page": "825",
+    "DOI": "10.1111/jch.13550",
+    "volume": "21",
+    "author": "Smith",
+    "year": "2019",
+    "journal-title": "J Clin Hypertens (Greenwich)"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref21",
+    "doi-asserted-by": "crossref",
+    "first-page": "2004",
+    "DOI": "10.1097/HJH.0b013e32834a8a42",
+    "volume": "29",
+    "author": "Gupta",
+    "year": "2011",
+    "journal-title": "J Hypertens"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref22",
+    "doi-asserted-by": "crossref",
+    "first-page": "635",
+    "DOI": "10.1097/HJH.0000000000000051",
+    "volume": "32",
+    "author": "Smith",
+    "year": "2014",
+    "journal-title": "J Hypertens"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref23",
+    "doi-asserted-by": "crossref",
+    "first-page": "1951",
+    "DOI": "10.1007/s11739-023-03376-8",
+    "volume": "18",
+    "author": "Romano",
+    "year": "2023",
+    "journal-title": "Intern Emerg Med"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref24",
+    "doi-asserted-by": "crossref",
+    "first-page": "e104362",
+    "DOI": "10.1371/journal.pone.0104362",
+    "volume": "9",
+    "author": "Hung",
+    "year": "2014",
+    "journal-title": "PLoS One"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref25",
+    "doi-asserted-by": "crossref",
+    "first-page": "1408",
+    "DOI": "10.1046/j.1523-1755.2000.00983.x",
+    "volume": "57",
+    "author": "Delyani",
+    "year": "2000",
+    "journal-title": "Kidney Int"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref26",
+    "doi-asserted-by": "crossref",
+    "first-page": "2236",
+    "DOI": "10.1038/sj.ki.5000307",
+    "volume": "69",
+    "author": "Studinger",
+    "year": "2006",
+    "journal-title": "Kidney Int"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref27",
+    "doi-asserted-by": "crossref",
+    "first-page": "1050",
+    "DOI": "10.1161/CIRCRESAHA.122.321762",
+    "volume": "132",
+    "author": "Burnier",
+    "year": "2023",
+    "journal-title": "Circ Res"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref28",
+    "doi-asserted-by": "crossref",
+    "first-page": "108",
+    "DOI": "10.1093/cvr/cvad165",
+    "volume": "120",
+    "author": "Tian",
+    "year": "2024",
+    "journal-title": "Cardiovasc Res"
+   },
+   {
+    "key": "10.5646/ch.2026.32.e5_ref29",
+    "doi-asserted-by": "crossref",
+    "first-page": "257",
+    "DOI": "10.1080/10641963.2016.1246564",
+    "volume": "39",
+    "author": "Liu",
+    "year": "2017",
+    "journal-title": "Clin Exp Hypertens"
+   }
+  ],
+  "container-title": [
+   "Clinical Hypertension"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://clinicalhypertension.org/pdf/10.5646/ch.2026.32.e5",
+    "content-type": "application/pdf",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   },
+   {
+    "URL": "https://clinicalhypertension.org/DOIx.php?id=10.5646/ch.2026.32.e5",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   },
+   {
+    "URL": "https://clinicalhypertension.org/DOIx.php?id=10.5646/ch.2026.32.e5",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2026,
+     1,
+     30
+    ]
+   ],
+   "date-time": "2026-01-30T04:08:01Z",
+   "timestamp": 1769746081000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://clinicalhypertension.org/DOIx.php?id=10.5646/ch.2026.32.e5"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "references-count": 29,
+  "journal-issue": {
+   "issue": "1",
+   "published-online": {
+    "date-parts": [
+     [
+      2026
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.5646/ch.2026.32.e5",
+  "relation": {},
+  "ISSN": [
+   "2056-5909"
+  ],
+  "issn-type": [
+   {
+    "value": "2056-5909",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "assertion": [
+   {
+    "value": "2025-08-26",
+    "name": "received",
+    "label": "Received",
+    "group": {
+     "name": "publication_history",
+     "label": "Publication History"
+    }
+   },
+   {
+    "value": "2025-11-27",
+    "name": "revised",
+    "label": "Revised",
+    "group": {
+     "name": "publication_history",
+     "label": "Publication History"
+    }
+   },
+   {
+    "value": "2025-12-22",
+    "name": "accepted",
+    "label": "Accepted",
+    "group": {
+     "name": "publication_history",
+     "label": "Publication History"
+    }
+   },
+   {
+    "value": "2026-02-01",
+    "name": "published_online",
+    "label": "Published online",
+    "group": {
+     "name": "publication_history",
+     "label": "Publication History"
+    }
+   },
+   {
+    "value": "Copyright © 2026 The Korean Society of Hypertension",
+    "name": "copyright",
+    "label": "Copyright",
+    "group": {
+     "name": "Copyright_and_licensing",
+     "label": "Copyright and Licensing"
+    }
+   },
+   {
+    "value": "This is an Open Access article distributed under the terms of the Creative Commons Attribution Non-Commercial License (https://creativecommons.org/licenses/by-nc/4.0) which permits unrestricted noncommercial use, distribution, and reproduction in any medium, provided the original work is properly cited.",
+    "name": "license",
+    "label": "License",
+    "explanation": {
+     "URL": "https://creativecommons.org/licenses/by-nc/4.0"
+    },
+    "group": {
+     "name": "Copyright_and_licensing",
+     "label": "Copyright and Licensing"
+    }
+   }
+  ],
+  "article-number": "e5"
+ }
+}

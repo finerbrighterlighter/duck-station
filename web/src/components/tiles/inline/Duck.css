@@ -1,0 +1,11 @@
+/* Duck tile (Duck.astro). Inline only where a Duck tile is drawn (moved 2026-12-14: the home board has none). */
+/* No justify-content here: the tile keeps flex-end (tiles.css .tile), so the duck stays at the bottom as before 2026-12-14. */
+.t-Duck { align-items: center; }
+/* the duck is square: its width also stays within the tile height (100cqh), less two
+   label lines and the gap when the tile has a line (2026-12-03, wide phone tiles) */
+.t-Duck .lay { --dk-h: 100cqh; }
+.t-Duck .lay:has(.line) { --dk-h: calc(100cqh - 2 * var(--kline) - 6px); }
+.t-Duck .duck { width: min(62%, var(--dk-h)); max-width: 310px; }
+.t-Duck .s-small .duck, .t-Duck.filler .duck { width: min(50%, var(--dk-h)); }
+.t-Duck .line { align-self: flex-start; font-size: var(--step--1); }
+.t-Duck a.stretch:hover, .t-Duck a.stretch:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
